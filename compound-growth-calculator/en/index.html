@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection | Web Tools</title>
+  <meta name="description" content="Enter an initial investment, monthly contribution and expected annual return to see the projected balance after 5, 10, 20 and 30 years — total invested, net profit and total return. Free compound interest simulator with inflation, tax, saved scenarios and shareable result links.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection">
+  <meta property="og:description" content="See your projected balance after 5, 10, 20 and 30 years. Inflation, tax, saved scenarios and shareable result links included.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection">
+  <meta name="twitter:description" content="See your projected balance after 5, 10, 20 and 30 years — free, no sign-up.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Compound Growth Calculator",
+      "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/",
+      "description": "Free compound interest and monthly investment simulator: projected balance after 5, 10, 20 and 30 years with total invested, net profit and total return.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much will ₩500,000 a month become in 10 years with compound growth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you invest ₩500,000 at the end of every month for 10 years (120 months) with no initial lump sum, you will have contributed ₩60,000,000. With this calculator's assumptions (monthly compounding), a 6% annual return grows it to about ₩81.94 million (profit ≈ ₩21.94 million, +36.6%), and a 9% annual return to about ₩96.76 million (profit ≈ ₩36.76 million, +61.3%). Set the initial investment to 0, monthly to ₩500,000 and the period to 10 years, then try different return rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between simple interest and compound interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With compound interest, returns are added back to the balance so they earn returns in later periods; with simple interest, returns are withdrawn each year and only the principal earns. Investing ₩500,000 a month for 20 years (₩120 million contributed) at 6% gives about ₩231.0 million with monthly compounding versus ₩191.7 million with simple interest — a difference of roughly ₩39.3 million. Turn off the ‘Reinvest dividends & returns (compound)’ option to compare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my real value when inflation is included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Even with a 6% nominal annual return, 2.5% annual inflation leaves a real return of about 3.4% in today's money. For example, the nominal balance of about ₩231.0 million from investing ₩500,000 a month for 20 years at 6% is worth about ₩141.0 million after 2.5% inflation. Turn on the ‘Inflation-adjusted’ option to show the real value in the result card and the yearly table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What annual return should I assume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The presets (savings 3.5%, dividend/balanced 6%, S&P 500 long-run reference 9%, Nasdaq 100/growth 12%) are illustrative assumptions based on long-term averages and do not guarantee future returns. Adjust for taxes (e.g. 15.4% Korean dividend income tax, 22% overseas stock capital gains tax) and inflation, and save several return rates as scenarios to compare."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="../../en/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M7.5 15.5 11 11.5l3 2 4-5.5"/>
+            <path d="M14.5 8H18v3.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Compound Growth Calculator</span>
+          <span class="brand-tagline">Web Tools · Free web tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · No install</p>
+        <h1>Compound Growth &amp; Monthly Investment Calculator</h1>
+        <p class="hero-sub">Enter an initial investment, monthly contribution and expected annual return to see your projected balance after <strong>5, 10, 20 and 30 years</strong>, along with total principal, net profit and total return. Adjust compounding, tax and inflation to match your own assumptions.</p>
+      </section>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Your assumptions</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-initial">Initial investment</label>
+            <div class="input-unit">
+              <input id="in-initial" type="number" min="0" step="100000" value="10000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">KRW</span>
+            </div>
+            <div class="chips" role="group" aria-label="Quick initial amounts">
+              <button type="button" class="chip" data-set="initial" data-value="0">₩0</button>
+              <button type="button" class="chip" data-set="initial" data-value="10000000">₩10M</button>
+              <button type="button" class="chip" data-set="initial" data-value="50000000">₩50M</button>
+              <button type="button" class="chip" data-set="initial" data-value="100000000">₩100M</button>
+            </div>
+            <p class="field-help" id="help-initial">= ₩10,000,000</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-monthly">Monthly contribution</label>
+            <div class="input-unit">
+              <input id="in-monthly" type="number" min="0" step="10000" value="500000" inputmode="numeric" autocomplete="off">
+              <span class="unit">KRW</span>
+            </div>
+            <div class="chips" role="group" aria-label="Quick monthly amounts">
+              <button type="button" class="chip" data-set="monthly" data-value="0">₩0</button>
+              <button type="button" class="chip" data-set="monthly" data-value="300000">₩300k</button>
+              <button type="button" class="chip" data-set="monthly" data-value="500000">₩500k</button>
+              <button type="button" class="chip" data-set="monthly" data-value="1000000">₩1M</button>
+            </div>
+            <p class="field-help" id="help-monthly">= ₩500,000</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">Expected annual return</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="6" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="Return presets">
+              <button type="button" class="chip" data-preset-rate="3.5">Savings · conservative <b>3.5%</b></button>
+              <button type="button" class="chip" data-preset-rate="6">Dividend / balanced <b>6%</b></button>
+              <button type="button" class="chip" data-preset-rate="9">S&amp;P 500 long-run ref. <b>9%</b></button>
+              <button type="button" class="chip" data-preset-rate="12">Nasdaq 100 / growth <b>12%</b></button>
+              <button type="button" class="chip" data-preset-custom="1">Custom</button>
+            </div>
+            <p class="field-help">Presets are illustrative assumptions, not guaranteed returns.</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-comp">Compounding</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-comp">
+              <label class="seg-opt"><input type="radio" name="comp" value="monthly" checked><span>Monthly</span></label>
+              <label class="seg-opt"><input type="radio" name="comp" value="annual"><span>Annual</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-years-range">Period</label>
+              <output class="range-out" id="out-years" for="in-years-range">20 yr</output>
+            </div>
+            <div class="tabs" role="group" aria-label="Quick period selection">
+              <button type="button" class="tab" data-years="5" aria-pressed="false">5 yr</button>
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10 yr</button>
+              <button type="button" class="tab is-active" data-years="20" aria-pressed="true">20 yr</button>
+              <button type="button" class="tab" data-years="30" aria-pressed="false">30 yr</button>
+            </div>
+            <input id="in-years-range" type="range" min="1" max="40" step="1" value="20" aria-label="Period (1–40 years)">
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">Advanced options</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-reinvest">
+                <input type="checkbox" id="opt-reinvest" checked>
+                <span class="opt-text"><strong>Reinvest dividends &amp; returns (compound)</strong><em>Turn off to withdraw returns each year (simple interest).</em></span>
+              </label>
+            </div>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-tax">
+                <input type="checkbox" id="opt-tax">
+                <span><strong>Include tax</strong></span>
+              </label>
+              <div class="opt-inline">
+                <label class="sr-only" for="in-tax">Tax rate (%)</label>
+                <input id="in-tax" type="number" min="0" max="100" step="0.1" value="15.4" inputmode="decimal" disabled>
+                <span class="unit">%</span>
+              </div>
+              <p class="field-help">Applies the tax rate to each year’s return (after-tax return = return × (1 − tax rate)). e.g. 15.4% dividend income tax, 22% overseas stock capital gains tax in Korea.</p>
+            </div>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-infl">
+                <input type="checkbox" id="opt-infl">
+                <span><strong>Inflation-adjusted (real value)</strong></span>
+              </label>
+              <div class="opt-inline">
+                <label class="sr-only" for="in-infl">Inflation rate (%)</label>
+                <input id="in-infl" type="number" min="0" max="30" step="0.1" value="2.5" inputmode="decimal" disabled>
+                <span class="unit">%</span>
+              </div>
+              <p class="field-help">Also shows today’s-money value by dividing the nominal balance by inflation.</p>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </section>
+
+        <section class="card result-card" aria-labelledby="h-result" id="result">
+          <div class="result-head">
+            <h2 class="result-title" id="h-result">Projected value after 20 years</h2>
+            <div class="badges">
+              <span class="badge" id="badge-comp">Monthly compounding</span>
+              <span class="badge" id="badge-tax">Before tax</span>
+              <span class="badge badge-infl" id="badge-infl" hidden>Inflation 2.5%</span>
+            </div>
+          </div>
+          <p class="result-total" id="res-total">₩0</p>
+          <p class="result-real" id="res-real" hidden><span id="res-real-label">Inflation-adjusted value</span> <strong id="res-real-value">₩0</strong></p>
+          <dl class="stat-grid">
+            <div class="stat">
+              <dt>Total invested</dt>
+              <dd id="res-principal">₩0</dd>
+            </div>
+            <div class="stat">
+              <dt>Net profit</dt>
+              <dd class="profit-txt"><span id="res-profit">₩0</span><small class="stat-sub" id="res-profit-real"></small></dd>
+            </div>
+            <div class="stat">
+              <dt>Total return</dt>
+              <dd id="res-return">0%</dd>
+            </div>
+            <div class="stat">
+              <dt>Multiple of principal</dt>
+              <dd id="res-multiple">0.00×</dd>
+            </div>
+          </dl>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-share">Copy result link</button>
+            <button type="button" class="btn" id="btn-copy">Copy summary</button>
+          </div>
+          <p class="result-hint">‘Copy result link’ packs these exact inputs into the URL — paste it into a chat or community post, and opening it restores the same numbers.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">5 · 10 · 20 · 30 years side by side</h2>
+            <p class="section-sub">Click a card to switch to that period.</p>
+          </div>
+        </div>
+        <div class="compare-grid" id="compare-grid"></div>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="h-chart">
+        <div class="chart-head">
+          <div>
+            <h2 class="section-title" id="h-chart">Cumulative balance by year — principal vs profit</h2>
+            <p class="section-sub" id="chart-sub">Click a bar to select that year.</p>
+          </div>
+          <div class="view-toggle">
+            <button type="button" class="view-btn is-active" id="view-chart" aria-pressed="true">Chart</button>
+            <button type="button" class="view-btn" id="view-table" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <div class="chart-y" aria-hidden="true">
+            <span id="y-max">₩0</span>
+            <span id="y-mid">₩0</span>
+            <span>0</span>
+          </div>
+          <div class="chart-main">
+            <div class="chart-bars" id="chart-bars" role="group" aria-label="Cumulative balance chart by year"></div>
+            <div class="chart-x" id="chart-x" aria-hidden="true"></div>
+            <p class="x-caption">Year</p>
+          </div>
+        </div>
+        <div class="legend" id="legend">
+          <span class="legend-item"><i class="dot dot-principal"></i>Total invested</span>
+          <span class="legend-item"><i class="dot dot-profit"></i>Cumulative profit</span>
+        </div>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col" class="num">Total invested</th>
+                <th scope="col" class="num">Cumulative profit</th>
+                <th scope="col" class="num">Total value</th>
+                <th scope="col" class="num">Total return</th>
+                <th scope="col" class="num" id="th-real" hidden>Inflation-adjusted</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-scenarios">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-scenarios">Saved scenarios</h2>
+            <p class="section-sub">Save up to 3 plans to compare them side by side. Stored in this browser only.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-save-scenario">Save current plan <span class="count" id="scenario-count">0/3</span></button>
+        </div>
+        <div class="scenario-grid" id="scenario-grid"></div>
+        <p class="scenario-empty" id="scenario-empty">No saved scenarios yet. Set your numbers, press ‘Save current plan’, and compare up to 3 plans.</p>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">More free investment tools</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free Web Tools Hub — calculators &amp; converters</strong>
+            <span class="related-desc">Every free tool in one place, including this compound calculator. No sign-up, no install — new tools added daily.</span>
+            <span class="related-cta">Browse all tools →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/en/">
+            <span class="related-tag">Dividends · Loans</span>
+            <strong>Dividend ETF · Loan Interest Cash Flow Calculator</strong>
+            <span class="related-desc">Estimate after-tax monthly dividend income, net cash flow after loan interest, and the Korean comprehensive financial income tax threshold.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+
+          <a class="related-card" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/">
+            <span class="related-tag">Dividends · Stocks</span>
+            <strong>Stock Dividend Calculator</strong>
+            <span class="related-desc">Estimate after-tax monthly dividends, per-payment income, taxable income share, and the investment needed for a target monthly dividend across stocks and ETFs.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How much will ₩500,000 a month become in 10 years with compound growth?</summary>
+            <div class="faq-a">
+              <p>If you invest ₩500,000 at the end of every month for 10 years (120 months) with no initial lump sum, you will have contributed ₩60,000,000. With this calculator's assumptions (monthly compounding), a 6% annual return grows it to about ₩81.94 million (profit ≈ ₩21.94 million, +36.6%), and a 9% annual return to about ₩96.76 million (profit ≈ ₩36.76 million, +61.3%). Set the initial investment to 0, monthly to ₩500,000 and the period to 10 years, then try different return rates.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between simple interest and compound interest?</summary>
+            <div class="faq-a">
+              <p>With compound interest, returns are added back to the balance so they earn returns in later periods; with simple interest, returns are withdrawn each year and only the principal earns. Investing ₩500,000 a month for 20 years (₩120 million contributed) at 6% gives about ₩231.0 million with monthly compounding versus ₩191.7 million with simple interest — a difference of roughly ₩39.3 million. Turn off the ‘Reinvest dividends &amp; returns (compound)’ option to compare.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens to my real value when inflation is included?</summary>
+            <div class="faq-a">
+              <p>Even with a 6% nominal annual return, 2.5% annual inflation leaves a real return of about 3.4% in today's money. For example, the nominal balance of about ₩231.0 million from investing ₩500,000 a month for 20 years at 6% is worth about ₩141.0 million after 2.5% inflation. Turn on the ‘Inflation-adjusted’ option to show the real value in the result card and the yearly table.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What annual return should I assume?</summary>
+            <div class="faq-a">
+              <p>The presets (savings 3.5%, dividend/balanced 6%, S&amp;P 500 long-run reference 9%, Nasdaq 100/growth 12%) are illustrative assumptions based on long-term averages and do not guarantee future returns. Adjust for taxes (e.g. 15.4% Korean dividend income tax, 22% overseas stock capital gains tax) and inflation, and save several return rates as scenarios to compare.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">How this is calculated</h2>
+        <ul>
+          <li>Assumes a constant annual return for the entire period.</li>
+          <li>Monthly compounding: monthly rate = annual return ÷ 12; contributions are made at the end of each month.</li>
+          <li>Annual compounding: interest is applied at year end to the starting balance, then the year’s contributions (monthly × 12) are added — no interest for that year’s contributions (conservative).</li>
+          <li>Tax: after-tax return = return × (1 − tax rate), applied every year.</li>
+          <li>Inflation: real value = nominal balance ÷ (1 + inflation)<sup>years</sup>.</li>
+          <li>Reinvestment off: each deposit earns simple interest for the time remaining.</li>
+          <li>Nothing is sent to a server; values stay in this browser (localStorage) and in the share link.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is a simple compounding simulation. Actual returns, taxes and fees will vary, and it is <b>not investment advice</b>.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · Everything runs in your browser.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

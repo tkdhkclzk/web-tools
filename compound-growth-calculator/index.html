@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산 | Web Tools</title>
+  <meta name="description" content="초기 투자금·월 적립금·연 예상 수익률을 입력하면 5년·10년·20년·30년 후 예상 자산과 누적 원금, 순수익, 수익률을 바로 계산하는 무료 복리 시뮬레이터. 물가상승률·세율 반영, 시나리오 저장, 결과 링크 공유를 지원합니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산">
+  <meta property="og:description" content="초기 투자금·월 적립금·연 예상 수익률만 입력하면 5년·10년·20년·30년 후 예상 자산을 바로. 물가·세금 반영, 시나리오 저장, 결과 링크 공유.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산">
+  <meta name="twitter:description" content="초기 투자금·월 적립금·연 예상 수익률만 입력하면 5년·10년·20년·30년 후 예상 자산을 바로 계산합니다.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "복리 · 적립식 투자 시뮬레이터",
+      "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/",
+      "description": "초기 투자금·월 적립금·연 예상 수익률을 입력하면 5년·10년·20년·30년 후 예상 자산과 누적 원금, 순수익, 수익률을 계산하는 무료 복리 시뮬레이터.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "매월 50만 원씩 10년 복리 투자하면 얼마가 될까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "초기 투자금 없이 매월 50만 원씩 10년(120개월) 적립한다고 가정하면 납입 원금은 6,000만 원입니다. 이 계산기 기준으로 연 6% 수익률(월 복리)이면 약 8,194만 원(수익 약 2,194만 원, +36.6%), 연 9%면 약 9,676만 원(수익 약 3,676만 원, +61.3%)이 됩니다. 초기 투자금 0원, 월 적립금 50만 원, 기간 10년으로 설정하고 수익률을 바꿔 직접 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단리와 복리는 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "복리는 이자·배당 등 수익이 원금에 더해져 다음 기간에 다시 수익을 내는 구조이고, 단리는 수익을 매년 인출해 원금에만 수익이 붙는 구조입니다. 매월 50만 원씩 20년(원금 1억 2,000만 원), 연 6%를 가정하면 복리(월 복리)는 약 2억 3,102만 원, 단리는 약 1억 9,170만 원으로 약 3,932만 원 차이가 납니다. ‘배당·수익 재투자(복리)’ 옵션을 끄면 단리로 바로 비교할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물가상승률을 반영하면 실질 가치는 어떻게 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "명목 수익률이 연 6%여도 물가가 매년 2.5% 오르면 오늘 화폐 기준 실질 수익률은 약 3.4%로 줄어듭니다. 예를 들어 매월 50만 원씩 20년, 연 6%의 명목 자산 약 2억 3,102만 원은 물가 2.5%를 반영하면 약 1억 4,099만 원의 가치가 됩니다. ‘물가상승률 반영’ 옵션을 켜면 결과 카드와 연도별 표에 실질 가치가 함께 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "예상 수익률은 몇 %로 잡는 게 좋을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "프리셋(예적금 보수형 3.5%, 배당/혼합형 6%, S&P 500 장기 참고 9%, 나스닥100/성장형 12%)은 장기 평균 수익률을 참고한 임의의 가정이며 미래 수익을 보장하지 않습니다. 세금(배당소득세 15.4%, 해외주식 양도소득세 22% 등)과 물가상승률을 함께 반영해 보수적으로 잡고, 여러 수익률을 시나리오로 저장해 비교해 보세요."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M7.5 15.5 11 11.5l3 2 4-5.5"/>
+            <path d="M14.5 8H18v3.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">복리 · 적립식 시뮬레이터</span>
+          <span class="brand-tagline">Web Tools · 무료 웹 도구</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="언어 선택">
+          <a href="./" class="is-active" aria-current="page" lang="ko" hreflang="ko">KO</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+          <a href="ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../">← 허브</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="라이트/다크 테마 전환" title="라이트/다크 테마 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">무료 · 가입 불필요 · 설치 불필요</p>
+        <h1>복리 · 적립식 투자 시뮬레이터</h1>
+        <p class="hero-sub">초기 투자금, 월 적립금, 연 예상 수익률을 입력하면 <strong>5년 · 10년 · 20년 · 30년</strong> 후 예상 자산과 누적 원금, 순수익, 수익률을 바로 보여 드립니다. 물가와 세금, 복리 주기까지 반영해 보세요.</p>
+      </section>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">투자 조건</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-initial">초기 투자금</label>
+            <div class="input-unit">
+              <input id="in-initial" type="number" min="0" step="100000" value="10000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="초기 투자금 빠른 선택">
+              <button type="button" class="chip" data-set="initial" data-value="0">0원</button>
+              <button type="button" class="chip" data-set="initial" data-value="10000000">1,000만</button>
+              <button type="button" class="chip" data-set="initial" data-value="50000000">5,000만</button>
+              <button type="button" class="chip" data-set="initial" data-value="100000000">1억</button>
+            </div>
+            <p class="field-help" id="help-initial">= ₩10,000,000</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-monthly">월 적립금</label>
+            <div class="input-unit">
+              <input id="in-monthly" type="number" min="0" step="10000" value="500000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="월 적립금 빠른 선택">
+              <button type="button" class="chip" data-set="monthly" data-value="0">0원</button>
+              <button type="button" class="chip" data-set="monthly" data-value="300000">30만</button>
+              <button type="button" class="chip" data-set="monthly" data-value="500000">50만</button>
+              <button type="button" class="chip" data-set="monthly" data-value="1000000">100만</button>
+            </div>
+            <p class="field-help" id="help-monthly">= ₩500,000</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">연 예상 수익률</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="6" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="수익률 프리셋">
+              <button type="button" class="chip" data-preset-rate="3.5">예적금 보수형 <b>3.5%</b></button>
+              <button type="button" class="chip" data-preset-rate="6">배당/혼합형 <b>6%</b></button>
+              <button type="button" class="chip" data-preset-rate="9">S&amp;P 500 장기 참고 <b>9%</b></button>
+              <button type="button" class="chip" data-preset-rate="12">나스닥100/성장형 <b>12%</b></button>
+              <button type="button" class="chip" data-preset-custom="1">직접 입력</button>
+            </div>
+            <p class="field-help">프리셋은 참고용 가정이며 실제 수익률을 보장하지 않습니다.</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-comp">복리 주기</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-comp">
+              <label class="seg-opt"><input type="radio" name="comp" value="monthly" checked><span>월 복리</span></label>
+              <label class="seg-opt"><input type="radio" name="comp" value="annual"><span>연 복리</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-years-range">기간</label>
+              <output class="range-out" id="out-years" for="in-years-range">20년</output>
+            </div>
+            <div class="tabs" role="group" aria-label="기간 빠른 선택">
+              <button type="button" class="tab" data-years="5" aria-pressed="false">5년</button>
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10년</button>
+              <button type="button" class="tab is-active" data-years="20" aria-pressed="true">20년</button>
+              <button type="button" class="tab" data-years="30" aria-pressed="false">30년</button>
+            </div>
+            <input id="in-years-range" type="range" min="1" max="40" step="1" value="20" aria-label="기간 (1~40년)">
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">고급 옵션</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-reinvest">
+                <input type="checkbox" id="opt-reinvest" checked>
+                <span class="opt-text"><strong>배당·수익 재투자 (복리)</strong><em>끄면 수익을 매년 인출하는 단리로 계산합니다.</em></span>
+              </label>
+            </div>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-tax">
+                <input type="checkbox" id="opt-tax">
+                <span><strong>세금 반영</strong></span>
+              </label>
+              <div class="opt-inline">
+                <label class="sr-only" for="in-tax">세율 (%)</label>
+                <input id="in-tax" type="number" min="0" max="100" step="0.1" value="15.4" inputmode="decimal" disabled>
+                <span class="unit">%</span>
+              </div>
+              <p class="field-help">매년 수익에 세율을 적용합니다 (세후 수익률 = 수익률 × (1 − 세율)). 예: 배당소득세 15.4%, 해외주식 양도소득세 22%.</p>
+            </div>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-infl">
+                <input type="checkbox" id="opt-infl">
+                <span><strong>물가상승률 반영</strong></span>
+              </label>
+              <div class="opt-inline">
+                <label class="sr-only" for="in-infl">물가상승률 (%)</label>
+                <input id="in-infl" type="number" min="0" max="30" step="0.1" value="2.5" inputmode="decimal" disabled>
+                <span class="unit">%</span>
+              </div>
+              <p class="field-help">명목 자산을 물가로 나눈 ‘오늘 화폐 가치(실질)’를 함께 보여 줍니다.</p>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">초기화</button>
+          </div>
+        </section>
+
+        <section class="card result-card" aria-labelledby="h-result" id="result">
+          <div class="result-head">
+            <h2 class="result-title" id="h-result">20년 후 예상 자산</h2>
+            <div class="badges">
+              <span class="badge" id="badge-comp">월 복리</span>
+              <span class="badge" id="badge-tax">세전</span>
+              <span class="badge badge-infl" id="badge-infl" hidden>물가 2.5% 반영</span>
+            </div>
+          </div>
+          <p class="result-total" id="res-total">₩0</p>
+          <p class="result-real" id="res-real" hidden><span id="res-real-label">물가 반영 실질 가치</span> <strong id="res-real-value">₩0</strong></p>
+          <dl class="stat-grid">
+            <div class="stat">
+              <dt>누적 원금</dt>
+              <dd id="res-principal">₩0</dd>
+            </div>
+            <div class="stat">
+              <dt>순수익</dt>
+              <dd class="profit-txt"><span id="res-profit">₩0</span><small class="stat-sub" id="res-profit-real"></small></dd>
+            </div>
+            <div class="stat">
+              <dt>누적 수익률</dt>
+              <dd id="res-return">0%</dd>
+            </div>
+            <div class="stat">
+              <dt>원금 대비 배수</dt>
+              <dd id="res-multiple">0.00×</dd>
+            </div>
+          </dl>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-share">결과 링크 복사</button>
+            <button type="button" class="btn" id="btn-copy">요약 복사</button>
+          </div>
+          <p class="result-hint">‘결과 링크 복사’로 지금 조건을 링크에 담아 카카오톡·커뮤니티에 공유할 수 있습니다. 링크를 열면 같은 숫자가 그대로 복원됩니다.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">5 · 10 · 20 · 30년 한눈에 비교</h2>
+            <p class="section-sub">카드를 누르면 해당 기간으로 이동합니다.</p>
+          </div>
+        </div>
+        <div class="compare-grid" id="compare-grid"></div>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="h-chart">
+        <div class="chart-head">
+          <div>
+            <h2 class="section-title" id="h-chart">연도별 누적 자산 — 원금 vs 수익</h2>
+            <p class="section-sub" id="chart-sub">막대를 누르면 해당 연도로 선택됩니다.</p>
+          </div>
+          <div class="view-toggle">
+            <button type="button" class="view-btn is-active" id="view-chart" aria-pressed="true">차트</button>
+            <button type="button" class="view-btn" id="view-table" aria-pressed="false">표</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <div class="chart-y" aria-hidden="true">
+            <span id="y-max">₩0</span>
+            <span id="y-mid">₩0</span>
+            <span>0</span>
+          </div>
+          <div class="chart-main">
+            <div class="chart-bars" id="chart-bars" role="group" aria-label="연도별 누적 자산 차트"></div>
+            <div class="chart-x" id="chart-x" aria-hidden="true"></div>
+            <p class="x-caption">연도</p>
+          </div>
+        </div>
+        <div class="legend" id="legend">
+          <span class="legend-item"><i class="dot dot-principal"></i>누적 원금</span>
+          <span class="legend-item"><i class="dot dot-profit"></i>누적 수익</span>
+        </div>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">연도</th>
+                <th scope="col" class="num">누적 원금</th>
+                <th scope="col" class="num">누적 수익</th>
+                <th scope="col" class="num">총 자산</th>
+                <th scope="col" class="num">누적 수익률</th>
+                <th scope="col" class="num" id="th-real" hidden>실질 가치</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-scenarios">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-scenarios">저장한 시나리오 비교</h2>
+            <p class="section-sub">최대 3개까지 저장해 조건별 결과를 나란히 비교해 보세요. 이 브라우저에만 저장됩니다.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-save-scenario">현재 조건 저장 <span class="count" id="scenario-count">0/3</span></button>
+        </div>
+        <div class="scenario-grid" id="scenario-grid"></div>
+        <p class="scenario-empty" id="scenario-empty">아직 저장한 시나리오가 없습니다. 조건을 입력한 뒤 ‘현재 조건 저장’을 누르면 최대 3개까지 저장해 비교할 수 있습니다.</p>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">함께 쓰면 좋은 무료 투자 도구</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../">
+            <span class="related-tag">Web Tools 허브</span>
+            <strong>무료 웹 도구 허브 — 계산기·변환기 모음</strong>
+            <span class="related-desc">복리 시뮬레이터를 포함한 모든 무료 도구를 한곳에서. 가입·설치 없이 바로 쓰고, 새로운 도구가 매일 추가됩니다.</span>
+            <span class="related-cta">도구 모아 보기 →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/">
+            <span class="related-tag">배당 · 대출</span>
+            <strong>배당 ETF · 대출이자 현금흐름 계산기</strong>
+            <span class="related-desc">배당 ETF의 세후 월 실수령액과 대출이자 차감 후 순현금흐름, 금융소득종합과세 기준을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+
+          <a class="related-card" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/">
+            <span class="related-tag">배당 · 종목</span>
+            <strong>종목별 예상 배당금 계산기</strong>
+            <span class="related-desc">삼성전자·현대차·SK하이닉스·커버드콜 ETF 등 종목별 세후 월배당, 배당 1회 수령액, 금융소득종합과세 비중, 목표 월배당 필요 투자금을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">자주 묻는 질문 (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>매월 50만 원씩 10년 복리 투자하면 얼마가 될까요?</summary>
+            <div class="faq-a">
+              <p>초기 투자금 없이 매월 50만 원씩 10년(120개월) 적립한다고 가정하면 납입 원금은 6,000만 원입니다. 이 계산기 기준으로 연 6% 수익률(월 복리)이면 약 8,194만 원(수익 약 2,194만 원, +36.6%), 연 9%면 약 9,676만 원(수익 약 3,676만 원, +61.3%)이 됩니다. 초기 투자금 0원, 월 적립금 50만 원, 기간 10년으로 설정하고 수익률을 바꿔 직접 확인해 보세요.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>단리와 복리는 어떻게 다른가요?</summary>
+            <div class="faq-a">
+              <p>복리는 이자·배당 등 수익이 원금에 더해져 다음 기간에 다시 수익을 내는 구조이고, 단리는 수익을 매년 인출해 원금에만 수익이 붙는 구조입니다. 매월 50만 원씩 20년(원금 1억 2,000만 원), 연 6%를 가정하면 복리(월 복리)는 약 2억 3,102만 원, 단리는 약 1억 9,170만 원으로 약 3,932만 원 차이가 납니다. ‘배당·수익 재투자(복리)’ 옵션을 끄면 단리로 바로 비교할 수 있습니다.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>물가상승률을 반영하면 실질 가치는 어떻게 달라지나요?</summary>
+            <div class="faq-a">
+              <p>명목 수익률이 연 6%여도 물가가 매년 2.5% 오르면 오늘 화폐 기준 실질 수익률은 약 3.4%로 줄어듭니다. 예를 들어 매월 50만 원씩 20년, 연 6%의 명목 자산 약 2억 3,102만 원은 물가 2.5%를 반영하면 약 1억 4,099만 원의 가치가 됩니다. ‘물가상승률 반영’ 옵션을 켜면 결과 카드와 연도별 표에 실질 가치가 함께 표시됩니다.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>예상 수익률은 몇 %로 잡는 게 좋을까요?</summary>
+            <div class="faq-a">
+              <p>프리셋(예적금 보수형 3.5%, 배당/혼합형 6%, S&amp;P 500 장기 참고 9%, 나스닥100/성장형 12%)은 장기 평균 수익률을 참고한 임의의 가정이며 미래 수익을 보장하지 않습니다. 세금(배당소득세 15.4%, 해외주식 양도소득세 22% 등)과 물가상승률을 함께 반영해 보수적으로 잡고, 여러 수익률을 시나리오로 저장해 비교해 보세요.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">계산 가정</h2>
+        <ul>
+          <li>수익률은 기간 내내 매년 일정한 연 수익률을 가정합니다.</li>
+          <li>월 복리: 월 수익률 = 연 수익률 ÷ 12, 적립금은 매월 말 납입합니다.</li>
+          <li>연 복리: 매년 말 기존 잔액에 연 수익률을 적용한 뒤 연간 적립금(월 적립금 × 12)을 더합니다(그해 적립금은 이자 미반영, 보수적 가정).</li>
+          <li>세금 반영: 세후 수익률 = 수익률 × (1 − 세율)로 매년 과세한다고 가정합니다.</li>
+          <li>물가 반영: 실질 가치 = 명목 자산 ÷ (1 + 물가상승률)<sup>기간</sup>.</li>
+          <li>재투자 끔: 각 납입금에 남은 기간만큼 단리 이자를 붙입니다.</li>
+          <li>입력한 값은 서버로 전송되지 않으며 이 브라우저(localStorage)와 공유 링크에만 담깁니다.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">이 계산기는 단순 복리 가정 시뮬레이션이며 실제 수익률·세금·수수료는 변동될 수 있고 <b>투자 권유가 아닙니다</b>.</p>
+      <p class="footer-meta">© 2026 Web Tools · 쿠키·추적 없음 · 모든 계산은 브라우저에서만 실행됩니다.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

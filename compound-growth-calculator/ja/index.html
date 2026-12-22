@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産 | Web Tools</title>
+  <meta name="description" content="初期投資額・毎月の積立額・予想年利回りを入力すると、5年・10年・20年・30年後の予想資産と累計元本、純利益、利益率をすぐに計算できる無料の複利シミュレーター。物価上昇率・税率の反映、シナリオ保存、結果リンクの共有に対応しています。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産">
+  <meta property="og:description" content="初期投資額・毎月の積立額・予想年利回りだけ入力して5年・10年・20年・30年後の予想資産をすぐに。物価・税金の反映、シナリオ保存、結果リンク共有。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産">
+  <meta name="twitter:description" content="5年・10年・20年・30年後の予想資産を無料で計算。登録不要。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "複利・積立投資シミュレーター",
+      "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/",
+      "description": "初期投資額・毎月の積立額・予想年利回りを入力すると、5年・10年・20年・30年後の予想資産と累計元本、純利益、利益率を計算する無料の複利シミュレーター。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "毎月50万ウォンを10年複利で積み立てると？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "初期投資なしで毎月50万ウォンを10年（120か月）積み立てると、元本は6,000万ウォンです。この計算機の前提（月複利）では、年6%なら約8,194万ウォン（利益約2,194万ウォン、+36.6%）、年9%なら約9,676万ウォン（利益約3,676万ウォン、+61.3%）になります。初期投資0ウォン・毎月50万ウォン・期間10年に設定して、利回りを変えて確認してみてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "単利と複利の違いは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "複利は利息・配当などの収益が元本に加算され、次の期間にも収益を生む仕組みです。単利は収益を毎年受け取るため、元本にだけ収益が付きます。毎月50万ウォンを20年（元本1億2,000万ウォン）、年6%で運用すると、複利（月複利）は約2億3,102万ウォン、単利は約1億9,170万ウォンで、約3,932万ウォンの差になります。「配当・収益の再投資（複利）」をオフにすると単利で比較できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "物価上昇率を反映すると実質価値はどうなりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "名目利回りが年6%でも、物価が毎年2.5%上がると、現在の貨幣価値での実質利回りは約3.4%に下がります。たとえば毎月50万ウォンを20年、年6%で運用した名目資産 約2億3,102万ウォンは、物価上昇率2.5%を反映すると約1億4,099万ウォンの価値になります。「物価上昇率を反映」をオンにすると、結果カードと年別の表に実質価値が表示されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "期待利回りは何%に設定すればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "プリセット（預貯金・保守型 3.5%、配当・混合型 6%、S&P 500 長期参考 9%、ナスダック100・成長型 12%）は長期平均利回りを参考にした仮定であり、将来の利益を保証するものではありません。税金（配当所得税 15.4%、海外株式の譲渡所得税 22% など）と物価上昇率も反映して保守的に設定し、複数の利回りをシナリオとして保存して比較してみてください。"
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="../../ja/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M7.5 15.5 11 11.5l3 2 4-5.5"/>
+            <path d="M14.5 8H18v3.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">複利・積立投資シミュレーター</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語切替">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ハブ</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト/ダークテーマ切替" title="ライト/ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · インストール不要</p>
+        <h1>複利・積立投資シミュレーター</h1>
+        <p class="hero-sub">初期投資額、毎月の積立額、予想年利回りを入力すると、<strong>5年・10年・20年・30年</strong>後の予想資産と累計元本、純利益、利益率をすぐに表示します。物価上昇率や税金、複利の計算単位も反映して試してみてください。</p>
+      </section>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">投資条件</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-initial">初期投資額</label>
+            <div class="input-unit">
+              <input id="in-initial" type="number" min="0" step="100000" value="10000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" role="group" aria-label="初期投資額のクイック選択">
+              <button type="button" class="chip" data-set="initial" data-value="0">0ウォン</button>
+              <button type="button" class="chip" data-set="initial" data-value="10000000">1,000万</button>
+              <button type="button" class="chip" data-set="initial" data-value="50000000">5,000万</button>
+              <button type="button" class="chip" data-set="initial" data-value="100000000">1億</button>
+            </div>
+            <p class="field-help" id="help-initial">= ₩10,000,000</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-monthly">毎月の積立額</label>
+            <div class="input-unit">
+              <input id="in-monthly" type="number" min="0" step="10000" value="500000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" role="group" aria-label="毎月の積立額のクイック選択">
+              <button type="button" class="chip" data-set="monthly" data-value="0">0ウォン</button>
+              <button type="button" class="chip" data-set="monthly" data-value="300000">30万</button>
+              <button type="button" class="chip" data-set="monthly" data-value="500000">50万</button>
+              <button type="button" class="chip" data-set="monthly" data-value="1000000">100万</button>
+            </div>
+            <p class="field-help" id="help-monthly">= ₩500,000</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">予想年利回り</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="6" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="利回りプリセット">
+              <button type="button" class="chip" data-preset-rate="3.5">預貯金・保守型 <b>3.5%</b></button>
+              <button type="button" class="chip" data-preset-rate="6">配当/混合型 <b>6%</b></button>
+              <button type="button" class="chip" data-preset-rate="9">S&amp;P 500 長期参考 <b>9%</b></button>
+              <button type="button" class="chip" data-preset-rate="12">ナスダック100/成長型 <b>12%</b></button>
+              <button type="button" class="chip" data-preset-custom="1">直接入力</button>
+            </div>
+            <p class="field-help">プリセットは参考の仮定であり、実際の利回りを保証するものではありません。</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-comp">複利の計算単位</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-comp">
+              <label class="seg-opt"><input type="radio" name="comp" value="monthly" checked><span>月複利</span></label>
+              <label class="seg-opt"><input type="radio" name="comp" value="annual"><span>年複利</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-years-range">期間</label>
+              <output class="range-out" id="out-years" for="in-years-range">20年</output>
+            </div>
+            <div class="tabs" role="group" aria-label="期間のクイック選択">
+              <button type="button" class="tab" data-years="5" aria-pressed="false">5年</button>
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10年</button>
+              <button type="button" class="tab is-active" data-years="20" aria-pressed="true">20年</button>
+              <button type="button" class="tab" data-years="30" aria-pressed="false">30年</button>
+            </div>
+            <input id="in-years-range" type="range" min="1" max="40" step="1" value="20" aria-label="期間（1〜40年）">
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">詳細オプション</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-reinvest">
+                <input type="checkbox" id="opt-reinvest" checked>
+                <span class="opt-text"><strong>配当・収益の再投資（複利）</strong><em>オフにすると収益を毎年受け取る単利で計算します。</em></span>
+              </label>
+            </div>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-tax">
+                <input type="checkbox" id="opt-tax">
+                <span><strong>税金を反映</strong></span>
+              </label>
+              <div class="opt-inline">
+                <label class="sr-only" for="in-tax">税率（%）</label>
+                <input id="in-tax" type="number" min="0" max="100" step="0.1" value="15.4" inputmode="decimal" disabled>
+                <span class="unit">%</span>
+              </div>
+              <p class="field-help">毎年の収益に税率を適用します（税引後利回り = 利回り × (1 − 税率)）。例：配当所得税 15.4%、海外株式の譲渡所得税 22%。</p>
+            </div>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-infl">
+                <input type="checkbox" id="opt-infl">
+                <span><strong>物価上昇率を反映</strong></span>
+              </label>
+              <div class="opt-inline">
+                <label class="sr-only" for="in-infl">物価上昇率（%）</label>
+                <input id="in-infl" type="number" min="0" max="30" step="0.1" value="2.5" inputmode="decimal" disabled>
+                <span class="unit">%</span>
+              </div>
+              <p class="field-help">名目資産を物価で割った「現在の貨幣価値（実質）」も表示します。</p>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">リセット</button>
+          </div>
+        </section>
+
+        <section class="card result-card" aria-labelledby="h-result" id="result">
+          <div class="result-head">
+            <h2 class="result-title" id="h-result">20年後の予想資産</h2>
+            <div class="badges">
+              <span class="badge" id="badge-comp">月複利</span>
+              <span class="badge" id="badge-tax">税引前</span>
+              <span class="badge badge-infl" id="badge-infl" hidden>物価2.5%反映</span>
+            </div>
+          </div>
+          <p class="result-total" id="res-total">₩0</p>
+          <p class="result-real" id="res-real" hidden><span id="res-real-label">物価を反映した実質価値</span> <strong id="res-real-value">₩0</strong></p>
+          <dl class="stat-grid">
+            <div class="stat">
+              <dt>累計元本</dt>
+              <dd id="res-principal">₩0</dd>
+            </div>
+            <div class="stat">
+              <dt>純利益</dt>
+              <dd class="profit-txt"><span id="res-profit">₩0</span><small class="stat-sub" id="res-profit-real"></small></dd>
+            </div>
+            <div class="stat">
+              <dt>累計利益率</dt>
+              <dd id="res-return">0%</dd>
+            </div>
+            <div class="stat">
+              <dt>元本比倍率</dt>
+              <dd id="res-multiple">0.00×</dd>
+            </div>
+          </dl>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-share">結果リンクをコピー</button>
+            <button type="button" class="btn" id="btn-copy">概要をコピー</button>
+          </div>
+          <p class="result-hint">「結果リンクをコピー」は今の条件をURLに埋め込みます。チャットやコミュニティに貼り付けると、同じ数字がそのまま復元されます。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">5・10・20・30年をひと目で比較</h2>
+            <p class="section-sub">カードを押すとその期間に移動します。</p>
+          </div>
+        </div>
+        <div class="compare-grid" id="compare-grid"></div>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="h-chart">
+        <div class="chart-head">
+          <div>
+            <h2 class="section-title" id="h-chart">年別の累計資産 — 元本 vs 収益</h2>
+            <p class="section-sub" id="chart-sub">棒を押すとその年が選択されます。</p>
+          </div>
+          <div class="view-toggle">
+            <button type="button" class="view-btn is-active" id="view-chart" aria-pressed="true">グラフ</button>
+            <button type="button" class="view-btn" id="view-table" aria-pressed="false">表</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap">
+          <div class="chart-y" aria-hidden="true">
+            <span id="y-max">₩0</span>
+            <span id="y-mid">₩0</span>
+            <span>0</span>
+          </div>
+          <div class="chart-main">
+            <div class="chart-bars" id="chart-bars" role="group" aria-label="年別の累計資産グラフ"></div>
+            <div class="chart-x" id="chart-x" aria-hidden="true"></div>
+            <p class="x-caption">年</p>
+          </div>
+        </div>
+        <div class="legend" id="legend">
+          <span class="legend-item"><i class="dot dot-principal"></i>累計元本</span>
+          <span class="legend-item"><i class="dot dot-profit"></i>累計収益</span>
+        </div>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">年</th>
+                <th scope="col" class="num">累計元本</th>
+                <th scope="col" class="num">累計収益</th>
+                <th scope="col" class="num">総資産</th>
+                <th scope="col" class="num">累計利益率</th>
+                <th scope="col" class="num" id="th-real" hidden>実質価値</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-scenarios">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-scenarios">保存したシナリオの比較</h2>
+            <p class="section-sub">最大3件まで保存して条件別の結果を並べて比較できます。このブラウザにのみ保存されます。</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-save-scenario">現在の条件を保存 <span class="count" id="scenario-count">0/3</span></button>
+        </div>
+        <div class="scenario-grid" id="scenario-grid"></div>
+        <p class="scenario-empty" id="scenario-empty">まだ保存したシナリオはありません。条件を入力して「現在の条件を保存」を押すと、最大3件まで保存して比較できます。</p>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">あわせて使いたい無料の投資ツール</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ハブ</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール集</strong>
+            <span class="related-desc">この複利シミュレーターを含むすべての無料ツールを一か所に。登録・インストール不要で、新しいツールを毎日追加しています。</span>
+            <span class="related-cta">ツール一覧を見る →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/ja/">
+            <span class="related-tag">配当・ローン</span>
+            <strong>配当ETF・ローン利息 キャッシュフロー計算機</strong>
+            <span class="related-desc">配当ETFの税引後月間受取額、ローン利息差引後の純キャッシュフロー、金融所得総合課税（年2,000万ウォン）基準を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+
+          <a class="related-card" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/ja/">
+            <span class="related-tag">配当・銘柄</span>
+            <strong>銘柄別 配当金シミュレーター</strong>
+            <span class="related-desc">サムスン電子・現代自動車・SKハイニックス・カバードコールETFなどの税引後月額配当、1回あたり受取額、金融所得総合課税の割合、目標月額配当に必要な投資額を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問（FAQ）</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>毎月50万ウォンを10年複利で積み立てると？</summary>
+            <div class="faq-a">
+              <p>初期投資なしで毎月50万ウォンを10年（120か月）積み立てると、元本は6,000万ウォンです。この計算機の前提（月複利）では、年6%なら約8,194万ウォン（利益約2,194万ウォン、+36.6%）、年9%なら約9,676万ウォン（利益約3,676万ウォン、+61.3%）になります。初期投資0ウォン・毎月50万ウォン・期間10年に設定して、利回りを変えて確認してみてください。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>単利と複利の違いは何ですか？</summary>
+            <div class="faq-a">
+              <p>複利は利息・配当などの収益が元本に加算され、次の期間にも収益を生む仕組みです。単利は収益を毎年受け取るため、元本にだけ収益が付きます。毎月50万ウォンを20年（元本1億2,000万ウォン）、年6%で運用すると、複利（月複利）は約2億3,102万ウォン、単利は約1億9,170万ウォンで、約3,932万ウォンの差になります。「配当・収益の再投資（複利）」をオフにすると単利で比較できます。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>物価上昇率を反映すると実質価値はどうなりますか？</summary>
+            <div class="faq-a">
+              <p>名目利回りが年6%でも、物価が毎年2.5%上がると、現在の貨幣価値での実質利回りは約3.4%に下がります。たとえば毎月50万ウォンを20年、年6%で運用した名目資産 約2億3,102万ウォンは、物価上昇率2.5%を反映すると約1億4,099万ウォンの価値になります。「物価上昇率を反映」をオンにすると、結果カードと年別の表に実質価値が表示されます。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>期待利回りは何%に設定すればいいですか？</summary>
+            <div class="faq-a">
+              <p>プリセット（預貯金・保守型 3.5%、配当・混合型 6%、S&amp;P 500 長期参考 9%、ナスダック100・成長型 12%）は長期平均利回りを参考にした仮定であり、将来の利益を保証するものではありません。税金（配当所得税 15.4%、海外株式の譲渡所得税 22% など）と物価上昇率も反映して保守的に設定し、複数の利回りをシナリオとして保存して比較してみてください。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提</h2>
+        <ul>
+          <li>期間中は毎年一定の年利回りを仮定しています。</li>
+          <li>月複利：月利回り = 年利回り ÷ 12、積立金は毎月末に入金すると仮定します。</li>
+          <li>年複利：毎年末に既存残高へ年利回りを適用した後、年間積立額（毎月の積立額 × 12）を加えます（その年の積立金には利息が付かない保守的な仮定）。</li>
+          <li>税金を反映：税引後利回り = 利回り × (1 − 税率)として毎年課税されると仮定します。</li>
+          <li>物価を反映：実質価値 = 名目資産 ÷ (1 + 物価上昇率)<sup>期間</sup>。</li>
+          <li>再投資オフ：各入金に残りの期間分の単利を付けます。</li>
+          <li>入力値はサーバーに送信されず、このブラウザ（localStorage）と共有リンクにのみ保存されます。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">この計算機は単純な複利を仮定したシミュレーションであり、実際の利回り・税金・手数料は変動します。<b>投資勧誘ではありません</b>。</p>
+      <p class="footer-meta">© 2026 Web Tools · Cookie・追跡なし · すべての計算はブラウザ内で実行されます。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
