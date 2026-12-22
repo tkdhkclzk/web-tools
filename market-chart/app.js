@@ -18,7 +18,7 @@
   };
   var DEFAULT_SYMBOL = 'kospi';
   var DEFAULT_RANGE = '1Y';
-  var SYMBOL_ALIASES = { realtyincome: 'o', realty: 'o', realty-income: 'o' };
+  var SYMBOL_ALIASES = { realtyincome: 'o', realty: 'o', 'realty-income': 'o' };
 
   var MSG = {
     ko: {
