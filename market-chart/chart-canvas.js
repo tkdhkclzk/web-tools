@@ -210,7 +210,6 @@
       var pb = priceBounds();
       var maxAbs = Math.max(Math.abs(pb.lo), Math.abs(pb.hi));
       var digits = decimalsFor(maxAbs);
-      priceFmtDigits = digits;
 
       var volMax = 0;
       for (var i = view.i0; i < view.i1; i++) {
@@ -498,6 +497,7 @@
       bars = parseBars(arr || []);
       rangeKey = rk || '1Y';
       hover = null;
+      readTheme();
       measure();
       resetView();
     }
