@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL | Web Tools</title>
-  <meta name="description" content="Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq 100, S&amp;P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.">
+  <meta name="description" content="Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nikkei 225, Shanghai Composite, NVIDIA, Toyota, Tencent, Nasdaq 100, S&amp;P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL">
-  <meta property="og:description" content="Switch 14 indices and stocks — KOSPI, Samsung, Nasdaq, S&amp;P 500, Realty Income, gold, oil and more — between 1D, 1W, 1M, 1Y, 5Y and ALL. Free.">
+  <meta property="og:description" content="Switch 19 indices and stocks — KOSPI, Samsung, Nikkei 225, Shanghai Composite, NVIDIA, Toyota, Tencent, Nasdaq, S&amp;P 500, Realty Income, gold, oil and more — between 1D, 1W, 1M, 1Y, 5Y and ALL. Free.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/market-chart/en/">
   <meta property="og:site_name" content="Web Tools">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL">
-  <meta name="twitter:description" content="Switch 14 indices and stocks — KOSPI, Samsung, Nasdaq, S&amp;P 500, Realty Income, gold, oil and more — between 1D, 1W, 1M, 1Y, 5Y and ALL. Free.">
+  <meta name="twitter:description" content="Switch 19 indices and stocks — KOSPI, Samsung, Nikkei 225, Shanghai Composite, NVIDIA, Toyota, Tencent, Nasdaq, S&amp;P 500, Realty Income, gold, oil and more — between 1D, 1W, 1M, 1Y, 5Y and ALL. Free.">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/">
   <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/market-chart/">
   <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/">
@@ -44,7 +44,7 @@
   "@type": "WebApplication",
   "name": "Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL",
   "url": "https://tkdhkclzk.github.io/web-tools/market-chart/en/",
-  "description": "Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq 100, S&P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.",
+  "description": "Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nikkei 225, Shanghai Composite, NVIDIA, Toyota, Tencent, Nasdaq 100, S&P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "en",
@@ -80,10 +80,10 @@
     },
     {
       "@type": "Question",
-      "name": "Do Korean symbols (Samsung Electronics, KODEX, etc.) work?",
+      "name": "Do Korean, Japanese, Chinese and US symbols (Samsung Electronics, Nikkei 225, NVIDIA, etc.) work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — but TradingView's free widget does not carry Korea Exchange (KRX) data, so KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution and KODEX 200 Target Weekly Covered Call (6 symbols) are drawn with a built-in chart using Yahoo Finance daily data (as of 2026-12-22). Range switching, zoom, drag panning and the crosshair all work."
+        "text": "Yes — but TradingView's free widget does not carry Korea Exchange (KRX) data or these indices and stocks, so KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nikkei 225, Shanghai Composite, NVIDIA, Toyota and Tencent (11 symbols) are drawn with a built-in chart using Yahoo Finance daily data (as of 2026-12-22). Range switching, zoom, drag panning and the crosshair all work."
       }
     },
     {
@@ -99,7 +99,7 @@
       "name": "Can I share a specific symbol or period as a link?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &range=1M or &range=5Y to set the period too."
+        "text": "Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=nikkei225, ?symbol=shanghai, ?symbol=nvidia, ?symbol=toyota, ?symbol=tencent, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &range=1M or &range=5Y to set the period too."
       }
     }
   ]
@@ -145,7 +145,7 @@
       <section class="hero">
         <p class="hero-eyebrow">Free · No sign-up · Official TradingView chart</p>
         <h1>Interactive market chart — 1D · 1W · 1M · 1Y · 5Y · ALL</h1>
-        <p class="hero-sub">Pick one of 14 major indices and stocks — KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, Nasdaq 100, S&amp;P 500, Realty Income, gold, oil and more — and switch the period with one click between <strong>1D, 1W, 1M, 1Y, 5Y and ALL</strong>. Zoom, pan, crosshair, volume and light/dark theme included, free.</p>
+        <p class="hero-sub">Pick one of 19 major indices and stocks — KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, Nikkei 225, Shanghai Composite, NVIDIA, Toyota, Tencent, Nasdaq 100, S&amp;P 500, Realty Income, gold, oil and more — and switch the period with one click between <strong>1D, 1W, 1M, 1Y, 5Y and ALL</strong>. Zoom, pan, crosshair, volume and light/dark theme included, free.</p>
       </section>
 
       <section class="controls card" aria-label="Chart settings">
@@ -161,6 +161,11 @@
             <button type="button" class="sym-btn" data-symbol="skhynix" data-tv="KRX:000660" data-name="SK hynix" data-yahoo="000660.KS" data-mode="static" aria-pressed="false"><span class="sym-name">SK hynix</span><span class="sym-code">KRX:000660</span></button>
             <button type="button" class="sym-btn" data-symbol="lgensol" data-tv="KRX:373220" data-name="LG Energy Solution" data-yahoo="373220.KS" data-mode="static" aria-pressed="false"><span class="sym-name">LG Energy Solution</span><span class="sym-code">KRX:373220</span></button>
             <button type="button" class="sym-btn" data-symbol="kodex200weekly" data-tv="KRX:498400" data-name="KODEX 200 Target Weekly Covered Call" data-yahoo="498400.KS" data-mode="static" aria-pressed="false"><span class="sym-name">KODEX 200 Target Weekly Covered Call</span><span class="sym-code">KRX:498400</span></button>
+            <button type="button" class="sym-btn" data-symbol="nikkei225" data-tv="TVC:NI225" data-name="Nikkei 225" data-yahoo="^N225" data-mode="static" aria-pressed="false"><span class="sym-name">Nikkei 225</span><span class="sym-code">TVC:NI225</span></button>
+            <button type="button" class="sym-btn" data-symbol="shanghai" data-tv="SSE:000001" data-name="Shanghai Composite" data-yahoo="000001.SS" data-mode="static" aria-pressed="false"><span class="sym-name">Shanghai Composite</span><span class="sym-code">SSE:000001</span></button>
+            <button type="button" class="sym-btn" data-symbol="nvidia" data-tv="NASDAQ:NVDA" data-name="NVIDIA (NVDA)" data-yahoo="NVDA" data-mode="static" aria-pressed="false"><span class="sym-name">NVIDIA (NVDA)</span><span class="sym-code">NASDAQ:NVDA</span></button>
+            <button type="button" class="sym-btn" data-symbol="toyota" data-tv="TSE:7203" data-name="Toyota Motor (7203)" data-yahoo="7203.T" data-mode="static" aria-pressed="false"><span class="sym-name">Toyota Motor (7203)</span><span class="sym-code">TSE:7203</span></button>
+            <button type="button" class="sym-btn" data-symbol="tencent" data-tv="HKEX:700" data-name="Tencent (0700)" data-yahoo="0700.HK" data-mode="static" aria-pressed="false"><span class="sym-name">Tencent (0700)</span><span class="sym-code">HKEX:700</span></button>
             <button type="button" class="sym-btn" data-symbol="nasdaq" data-tv="OANDA:NAS100USD" data-name="Nasdaq 100 (NAS100)" data-yahoo="^NDX" data-mode="tv" aria-pressed="false"><span class="sym-name">Nasdaq 100 (NAS100)</span><span class="sym-code">OANDA:NAS100USD</span></button>
             <button type="button" class="sym-btn" data-symbol="sp500" data-tv="OANDA:SPX500USD" data-name="S&amp;P 500" data-yahoo="^GSPC" data-mode="tv" aria-pressed="false"><span class="sym-name">S&amp;P 500</span><span class="sym-code">OANDA:SPX500USD</span></button>
             <button type="button" class="sym-btn" data-symbol="qld" data-tv="AMEX:QLD" data-name="QLD (2x Nasdaq-100)" data-yahoo="QLD" data-mode="tv" aria-pressed="false"><span class="sym-name">QLD (2x Nasdaq-100)</span><span class="sym-code">AMEX:QLD</span></button>
@@ -211,7 +216,7 @@
           </div>
         </div>
         <p class="chart-note" id="chart-note-tv">Charts are rendered by the official free TradingView widget: US stocks and ETFs are delayed prices, and indices and commodities use OANDA CFD indicative data. You can also type another symbol in the widget's own symbol search.</p>
-        <p class="chart-note" id="chart-note-static" hidden>Data as of <span id="cv-asof">2026-12-22</span> close · Yahoo Finance. TradingView's free widget does not provide Korea Exchange (KRX) data, so this symbol is drawn with the built-in chart — wheel/pinch to zoom, drag to pan, double-click to reset. Check TradingView or Yahoo for live quotes.</p>
+        <p class="chart-note" id="chart-note-static" hidden>Data as of <span id="cv-asof">2026-12-22</span> close · Yahoo Finance. This index or stock is drawn with the built-in chart from Yahoo Finance daily data (as of 2026-12-22) — wheel/pinch to zoom, drag to pan, double-click to reset. Check TradingView or Yahoo for live quotes.</p>
       </section>
 
       <section class="section" aria-labelledby="h-related">
@@ -240,7 +245,7 @@
           <li>Click a range button (1D, 1W, 1M, 1Y, 5Y, ALL) to redraw the same symbol for that period.</li>
           <li>In the TradingView widget, scroll or pinch to zoom, drag to pan, and hover with the crosshair to read OHLC and volume. The built-in KRX chart also supports wheel zoom, drag panning, crosshair and double-click reset.</li>
           <li>The sun/moon button at the top right switches both the page and the chart between light and dark theme.</li>
-          <li>The six Korean symbols (KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call) use a built-in chart drawn from Yahoo Finance daily data, because TradingView's free widget does not carry KRX data.</li>
+          <li>The six Korean symbols (KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call), Nikkei 225, Shanghai Composite, NVIDIA, Toyota and Tencent use a built-in chart drawn from Yahoo Finance daily data (as of 2026-12-22).</li>
           <li>Nasdaq 100, S&amp;P 500, gold, silver and oil use OANDA CFD indicative prices; QLD and TQQQ are leveraged ETFs; Realty Income (O) is a US REIT.</li>
           <li>Copy the ?symbol=… part of the address to share the exact same chart with someone else.</li>
         </ul>
@@ -264,9 +269,9 @@
             </div>
           </details>
           <details class="faq-item">
-            <summary>Do Korean symbols (Samsung Electronics, KODEX, etc.) work?</summary>
+            <summary>Do Korean, Japanese, Chinese and US symbols (Samsung Electronics, Nikkei 225, NVIDIA, etc.) work?</summary>
             <div class="faq-a">
-              <p>Yes — but TradingView's free widget does not carry Korea Exchange (KRX) data, so KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution and KODEX 200 Target Weekly Covered Call (6 symbols) are drawn with a built-in chart using Yahoo Finance daily data (as of 2026-12-22). Range switching, zoom, drag panning and the crosshair all work.</p>
+              <p>Yes — but TradingView's free widget does not carry Korea Exchange (KRX) data or these indices and stocks, so KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nikkei 225, Shanghai Composite, NVIDIA, Toyota and Tencent (11 symbols) are drawn with a built-in chart using Yahoo Finance daily data (as of 2026-12-22). Range switching, zoom, drag panning and the crosshair all work.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -278,7 +283,7 @@
           <details class="faq-item">
             <summary>Can I share a specific symbol or period as a link?</summary>
             <div class="faq-a">
-              <p>Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &amp;range=1M or &amp;range=5Y to set the period too.</p>
+              <p>Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=nikkei225, ?symbol=shanghai, ?symbol=nvidia, ?symbol=toyota, ?symbol=tencent, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &amp;range=1M or &amp;range=5Y to set the period too.</p>
             </div>
           </details>
         </div>
