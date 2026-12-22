@@ -91,4 +91,34 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/"/>
   </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/market-chart/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/market-chart/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/market-chart/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/market-chart/"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/market-chart/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/market-chart/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/market-chart/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/market-chart/"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/market-chart/ja/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/market-chart/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/market-chart/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/market-chart/"/>
+  </url>
 </urlset>

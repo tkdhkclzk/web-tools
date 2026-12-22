@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL | Web Tools</title>
+  <meta name="description" content="Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq Composite, S&amp;P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL">
+  <meta property="og:description" content="Switch 14 indices and stocks — KOSPI, Samsung, Nasdaq, S&amp;P 500, Realty Income, gold, oil and more — between 1D, 1W, 1M, 1Y, 5Y and ALL. Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/market-chart/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL">
+  <meta name="twitter:description" content="Switch 14 indices and stocks — KOSPI, Samsung, Nasdaq, S&amp;P 500, Realty Income, gold, oil and more — between 1D, 1W, 1M, 1Y, 5Y and ALL. Free.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/market-chart/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/market-chart/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/market-chart/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/market-chart/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL",
+  "url": "https://tkdhkclzk.github.io/web-tools/market-chart/en/",
+  "description": "Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq Composite, S&P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the chart real-time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free TradingView widget shows the quotes the exchange provides. Data may be real-time or delayed depending on the exchange and symbol — the status is shown next to the symbol at the top left of the chart. Check your broker or the exchange's official quote before placing an order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I switch the period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the 1D, 1W, 1M, 1Y, 5Y or ALL buttons above the chart and the chart is redrawn with the matching interval and range. The range and interval controls in the chart toolbar work too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do KRX symbols (Samsung Electronics, KODEX, etc.) load?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. KOSPI (KRX:KOSPI), Samsung Electronics (005930), Hyundai Motor (005380), SK hynix (000660), LG Energy Solution (373220) and KODEX 200 Target Weekly Covered Call (498400) are shown with their KRX symbols."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share a specific symbol or period as a link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &range=1M or &range=5Y to set the period too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are QLD, TQQQ and Realty Income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QLD aims to deliver 2x and TQQQ 3x the daily return of the Nasdaq-100 index, so they are volatile leveraged ETFs. Realty Income (NYSE:O) is a US REIT that invests in commercial real estate and pays monthly dividends. Read each product's prospectus before investing."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-lang="en">
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M7.5 15.5 11 11.5l3 2 4-5.5"/>
+            <path d="M14.5 8H18v3.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Market Chart</span>
+          <span class="brand-tagline">Web Tools · Free web tools</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../">← Hub</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · Official TradingView chart</p>
+        <h1>Interactive market chart — 1D · 1W · 1M · 1Y · 5Y · ALL</h1>
+        <p class="hero-sub">Pick one of 14 major indices and stocks — KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, Nasdaq Composite, S&amp;P 500, Realty Income, gold, oil and more — and switch the period with one click between <strong>1D, 1W, 1M, 1Y, 5Y and ALL</strong>. Zoom, pan, crosshair, volume and light/dark theme included, free.</p>
+      </section>
+
+      <section class="controls card" aria-label="Chart settings">
+        <div class="control-block">
+          <div class="control-head">
+            <span class="control-label" id="lbl-symbol">Symbol</span>
+            <span class="control-hint">Tap a button to switch the chart</span>
+          </div>
+          <div class="sym-grid" role="group" aria-labelledby="lbl-symbol">
+            <button type="button" class="sym-btn" data-symbol="kospi" data-tv="KRX:KOSPI" data-name="KOSPI" data-yahoo="^KS11" aria-pressed="false"><span class="sym-name">KOSPI</span><span class="sym-code">KRX:KOSPI</span></button>
+            <button type="button" class="sym-btn" data-symbol="samsung" data-tv="KRX:005930" data-name="Samsung Electronics" data-yahoo="005930.KS" aria-pressed="false"><span class="sym-name">Samsung Electronics</span><span class="sym-code">KRX:005930</span></button>
+            <button type="button" class="sym-btn" data-symbol="hyundai" data-tv="KRX:005380" data-name="Hyundai Motor" data-yahoo="005380.KS" aria-pressed="false"><span class="sym-name">Hyundai Motor</span><span class="sym-code">KRX:005380</span></button>
+            <button type="button" class="sym-btn" data-symbol="skhynix" data-tv="KRX:000660" data-name="SK hynix" data-yahoo="000660.KS" aria-pressed="false"><span class="sym-name">SK hynix</span><span class="sym-code">KRX:000660</span></button>
+            <button type="button" class="sym-btn" data-symbol="lgensol" data-tv="KRX:373220" data-name="LG Energy Solution" data-yahoo="373220.KS" aria-pressed="false"><span class="sym-name">LG Energy Solution</span><span class="sym-code">KRX:373220</span></button>
+            <button type="button" class="sym-btn" data-symbol="kodex200weekly" data-tv="KRX:498400" data-name="KODEX 200 Target Weekly Covered Call" data-yahoo="498400.KS" aria-pressed="false"><span class="sym-name">KODEX 200 Target Weekly Covered Call</span><span class="sym-code">KRX:498400</span></button>
+            <button type="button" class="sym-btn" data-symbol="nasdaq" data-tv="NASDAQ:IXIC" data-name="Nasdaq Composite (IXIC)" data-yahoo="^IXIC" aria-pressed="false"><span class="sym-name">Nasdaq Composite (IXIC)</span><span class="sym-code">NASDAQ:IXIC</span></button>
+            <button type="button" class="sym-btn" data-symbol="sp500" data-tv="SP:SPX" data-name="S&amp;P 500" data-yahoo="^GSPC" aria-pressed="false"><span class="sym-name">S&amp;P 500</span><span class="sym-code">SP:SPX</span></button>
+            <button type="button" class="sym-btn" data-symbol="qld" data-tv="AMEX:QLD" data-name="QLD (2x Nasdaq-100)" data-yahoo="QLD" aria-pressed="false"><span class="sym-name">QLD (2x Nasdaq-100)</span><span class="sym-code">AMEX:QLD</span></button>
+            <button type="button" class="sym-btn" data-symbol="tqqq" data-tv="AMEX:TQQQ" data-name="TQQQ (3x Nasdaq-100)" data-yahoo="TQQQ" aria-pressed="false"><span class="sym-name">TQQQ (3x Nasdaq-100)</span><span class="sym-code">AMEX:TQQQ</span></button>
+            <button type="button" class="sym-btn" data-symbol="o" data-tv="NYSE:O" data-name="Realty Income (O)" data-yahoo="O" aria-pressed="false"><span class="sym-name">Realty Income (O)</span><span class="sym-code">NYSE:O</span></button>
+            <button type="button" class="sym-btn" data-symbol="gold" data-tv="TVC:GOLD" data-name="Gold" data-yahoo="GC=F" aria-pressed="false"><span class="sym-name">Gold</span><span class="sym-code">TVC:GOLD</span></button>
+            <button type="button" class="sym-btn" data-symbol="silver" data-tv="TVC:SILVER" data-name="Silver" data-yahoo="SI=F" aria-pressed="false"><span class="sym-name">Silver</span><span class="sym-code">TVC:SILVER</span></button>
+            <button type="button" class="sym-btn" data-symbol="oil" data-tv="TVC:USOIL" data-name="WTI Crude Oil" data-yahoo="CL=F" aria-pressed="false"><span class="sym-name">WTI Crude Oil</span><span class="sym-code">TVC:USOIL</span></button>
+          </div>
+        </div>
+        <div class="control-block">
+          <div class="control-head">
+            <span class="control-label" id="lbl-range">Range</span>
+            <span class="control-hint">Click to switch 1D · 1W · 1M · 1Y</span>
+          </div>
+          <div class="range-group" role="group" aria-labelledby="lbl-range">
+            <button type="button" class="range-btn" data-range="1D" aria-pressed="false">1D</button>
+            <button type="button" class="range-btn" data-range="1W" aria-pressed="false">1W</button>
+            <button type="button" class="range-btn" data-range="1M" aria-pressed="false">1M</button>
+            <button type="button" class="range-btn" data-range="1Y" aria-pressed="false">1Y</button>
+            <button type="button" class="range-btn" data-range="5Y" aria-pressed="false">5Y</button>
+            <button type="button" class="range-btn" data-range="ALL" aria-pressed="false">ALL</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-card card" aria-labelledby="chart-title">
+        <div class="chart-head">
+          <div class="chart-title-wrap">
+            <h2 class="chart-title" id="chart-title">KOSPI</h2>
+            <span class="chart-symbol" id="chart-code">KRX:KOSPI</span>
+          </div>
+          <div class="chart-links">
+            <a class="ext-link" id="link-tv" href="https://www.tradingview.com/chart/?symbol=KRX%3AKOSPI" target="_blank" rel="noopener">Open on TradingView ↗</a>
+            <a class="ext-link" id="link-yahoo" href="https://finance.yahoo.com/quote/%5EKS11/" target="_blank" rel="noopener">Yahoo Finance quote ↗</a>
+          </div>
+        </div>
+        <div class="chart-stage" id="chart-stage">
+          <div class="chart-wrap" id="chart-wrap"></div>
+          <div class="chart-status" id="chart-status" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="status-text" id="status-text">Loading chart…</span>
+            <a class="status-link" id="status-link" href="https://www.tradingview.com/chart/?symbol=KRX%3AKOSPI" target="_blank" rel="noopener">Open on TradingView ↗</a>
+          </div>
+        </div>
+        <p class="chart-note">Charts are rendered by the official free TradingView widget. Quotes may be delayed depending on the exchange and TradingView. You can also type another symbol in the widget's own symbol search.</p>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">Keep calculating — free tools</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../stock-dividend-calculator/en/">
+            <span class="related-tag">Dividend · Stocks</span>
+            <strong>Stock Dividend Calculator</strong>
+            <span class="related-desc">Estimate after-tax monthly dividends, per-payment income and the investment needed for a target monthly dividend across Samsung Electronics, Hyundai Motor, SK hynix and covered-call ETFs.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../compound-growth-calculator/en/">
+            <span class="related-tag">Compound · Simulator</span>
+            <strong>Compound Growth Calculator</strong>
+            <span class="related-desc">Enter an initial amount, monthly contribution and expected annual return to project the balance after 5, 10, 20 and 30 years.</span>
+            <span class="related-cta">Open simulator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-tips">
+        <h2 id="h-tips">Chart tips</h2>
+        <ul>
+          <li>Click a range button (1D, 1W, 1M, 1Y, 5Y, ALL) to redraw the same symbol for that period.</li>
+          <li>Scroll or pinch to zoom, drag to pan, and hover with the crosshair to read the open, high, low, close and volume at any point.</li>
+          <li>The sun/moon button at the top right switches both the page and the chart between light and dark theme.</li>
+          <li>Indices (KOSPI, S&amp;P 500, Nasdaq) show the index level; QLD and TQQQ are leveraged ETFs; gold, silver and oil follow international spot prices. Realty Income (NYSE:O) is a US REIT that pays monthly dividends.</li>
+          <li>Copy the ?symbol=… part of the address to share the exact same chart with someone else.</li>
+        </ul>
+      </section>
+
+      <section class="faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is the chart real-time?</summary>
+            <div class="faq-a">
+              <p>The free TradingView widget shows the quotes the exchange provides. Data may be real-time or delayed depending on the exchange and symbol — the status is shown next to the symbol at the top left of the chart. Check your broker or the exchange's official quote before placing an order.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I switch the period?</summary>
+            <div class="faq-a">
+              <p>Click the 1D, 1W, 1M, 1Y, 5Y or ALL buttons above the chart and the chart is redrawn with the matching interval and range. The range and interval controls in the chart toolbar work too.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do KRX symbols (Samsung Electronics, KODEX, etc.) load?</summary>
+            <div class="faq-a">
+              <p>Yes. KOSPI (KRX:KOSPI), Samsung Electronics (005930), Hyundai Motor (005380), SK hynix (000660), LG Energy Solution (373220) and KODEX 200 Target Weekly Covered Call (498400) are shown with their KRX symbols.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I share a specific symbol or period as a link?</summary>
+            <div class="faq-a">
+              <p>Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &amp;range=1M or &amp;range=5Y to set the period too.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What are QLD, TQQQ and Realty Income?</summary>
+            <div class="faq-a">
+              <p>QLD aims to deliver 2x and TQQQ 3x the daily return of the Nasdaq-100 index, so they are volatile leveraged ETFs. Realty Income (NYSE:O) is a US REIT that invests in commercial real estate and pays monthly dividends. Read each product's prospectus before investing.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">Public market data for reference only. Not real-time execution data and not investment advice.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · Charts rendered by the free TradingView widget.</p>
+    </footer>
+  </div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
