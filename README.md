@@ -17,6 +17,7 @@ A static hub of free, browser-based web tools — no sign-up, no install, and **
 | # | Tool | KO | EN | JA |
 |---|------|----|----|----|
 | 1 | Dividend ETF · Loan Interest Cash Flow Calculator | [열기](https://tkdhkclzk.github.io/dividend-loan-calculator/) | [Open](https://tkdhkclzk.github.io/dividend-loan-calculator/en/) | [開く](https://tkdhkclzk.github.io/dividend-loan-calculator/ja/) |
+| 2 | Stock Dividend Calculator (종목별 예상 배당금 계산기) | [열기](https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/) | [Open](https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/ja/) |
 
 New tools are added daily under `/{tool-slug}/` (e.g. `/some-tool/`, with `/en/` and `/ja/` variants when available).
 

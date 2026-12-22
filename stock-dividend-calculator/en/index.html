@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stock Dividend Calculator — After-Tax Monthly Income &amp; Target Reverse | Web Tools</title>
+  <meta name="description" content="Enter a stock, dividend yield and investment amount to instantly estimate pre-tax and after-tax annual and monthly dividends, per-payment income, the Korean comprehensive financial income tax threshold, and the investment needed for a target monthly dividend.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f2f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#071411" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Stock Dividend Calculator — After-Tax Monthly Income &amp; Target Reverse | Web Tools">
+  <meta property="og:description" content="Enter a stock, dividend yield and investment amount to instantly estimate pre-tax and after-tax annual and monthly dividends, per-payment income, the Korean comprehensive financial income tax threshold, and the investment needed for a target monthly dividend.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/">
+  <meta property="og:site_name" content="Web Tools Hub">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Stock Dividend Calculator — After-Tax Monthly Income &amp; Target Reverse | Web Tools">
+  <meta name="twitter:description" content="Enter a stock, dividend yield and investment amount to instantly estimate pre-tax and after-tax annual and monthly dividends, per-payment income, the Korean comprehensive financial income tax threshold, and the investment needed for a target monthly dividend.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M16 44 L27 31 L37 37 L48 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Stock Dividend Calculator",
+      "url": "https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/",
+      "inLanguage": "en",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "description": "Enter a stock, dividend yield and investment amount to instantly estimate pre-tax and after-tax annual and monthly dividends, per-payment income, the Korean comprehensive financial income tax threshold, and the investment needed for a target monthly dividend.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="https://tkdhkclzk.github.io/web-tools/en/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M8 16v-5M12.5 16V8M17 16V5.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Dividend Calculator</span>
+          <span class="brand-tagline">Free investing tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="hub-link" href="https://tkdhkclzk.github.io/web-tools/en/" aria-label="Tool hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/><path d="M9 12h10"/></svg>
+          <span class="hub-label">Tool hub</span>
+        </a>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a><a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a><a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · Runs in your browser</p>
+        <h1>Stock Dividend Calculator</h1>
+        <p class="hero-sub">Choose a stock or enter your own, add an investment amount, and see pre-tax and after-tax annual and monthly dividends plus the per-payment estimate. You can also reverse-calculate the investment needed for your target monthly dividend.</p>
+      </section>
+
+      <noscript><p class="noscript">Please enable JavaScript to use this calculator.</p></noscript>
+
+      <div class="tool-layout">
+        <div class="inputs-col">
+          <section class="card" aria-labelledby="preset-heading">
+            <div class="card-head">
+              <div>
+                <h2 id="preset-heading">Choose a stock</h2>
+                <p class="card-sub">Load a reference yield for popular dividend stocks and ETFs.</p>
+              </div>
+              <span class="pill-soft">Reference yields</span>
+            </div>
+            <div id="preset-grid" class="preset-grid"></div>
+            <p class="preset-info" id="preset-info"></p>
+          </section>
+
+          <section class="card" aria-labelledby="input-heading">
+            <div class="card-head">
+              <h2 id="input-heading">Investment details</h2>
+              <span class="hint">Editable</span>
+            </div>
+            <div class="field-grid">
+              <label class="field field-wide" for="stock-name">
+                <span>Stock name</span>
+                <input id="stock-name" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+              </label>
+              <label class="field" for="investment">
+                <span>Investment amount (₩10,000 units)</span>
+                <span class="input-wrap">
+                  <input id="investment" type="number" min="0" step="10" inputmode="numeric" value="1000">
+                  <span class="unit">× ₩10,000</span>
+                </span>
+                <span class="readout" id="investment-readout">= ₩10,000,000</span>
+              </label>
+              <label class="field" for="yield">
+                <span>Annual dividend yield</span>
+                <span class="input-wrap">
+                  <input id="yield" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="10.3">
+                  <span class="unit">%</span>
+                </span>
+              </label>
+              <label class="field" for="frequency">
+                <span>Payout frequency</span>
+                <select id="frequency">
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly" selected>Quarterly</option>
+                  <option value="annual">Annual</option>
+                </select>
+              </label>
+              <label class="field" for="tax-mode">
+                <span>Tax treatment</span>
+                <select id="tax-mode">
+                  <option value="domestic" selected>Korean dividend 15.4%</option>
+                  <option value="foreign">Foreign dividend 15.4%</option>
+                  <option value="covered">Korean target covered call (taxable share)</option>
+                  <option value="exempt">Tax-exempt (reference)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="quick-row" id="quick-amounts" role="group" aria-label="Quick investment amounts">
+              <button type="button" class="chip-btn" data-amount="100">₩1M</button><button type="button" class="chip-btn" data-amount="500">₩5M</button><button type="button" class="chip-btn" data-amount="1000">₩10M</button><button type="button" class="chip-btn" data-amount="5000">₩50M</button><button type="button" class="chip-btn" data-amount="10000">₩100M</button>
+            </div>
+
+            <div class="covered-box" id="covered-box" hidden>
+              <div class="covered-head">
+                <label for="covered-share">Taxable share</label>
+                <output id="covered-readout" for="covered-share">15%</output>
+              </div>
+              <input id="covered-share" type="range" min="0" max="100" step="1" value="15" aria-label="Taxable share">
+              <p class="field-help">Share of a Korean target covered-call ETF&#x27;s distribution treated as taxable. The default 15% is a reference assumption; actual taxable share may vary by product and period.</p>
+            </div>
+
+            <p class="micro-note">Preset yields are rough references based on public data and market estimates as of December 2026. Actual dividends and distribution yields can change.</p>
+          </section>
+        </div>
+
+        <aside class="results-col" aria-label="Calculation results">
+          <section class="card result-hero" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <span class="eyebrow">After-tax monthly dividend (equivalent)</span>
+                <span class="result-name" id="result-name"></span>
+              </div>
+              <span class="tax-pill" id="tax-pill"></span>
+            </div>
+            <strong class="result-value" id="net-monthly">₩0</strong>
+            <p class="result-sub" id="result-sub"></p>
+            <div class="result-split">
+              <div><span>Pre-tax annual dividend</span><strong id="gross-annual">₩0</strong></div>
+              <div><span>After-tax annual dividend</span><strong id="net-annual">₩0</strong></div>
+              <div><span>Pre-tax monthly equivalent</span><strong id="gross-monthly">₩0</strong></div>
+            </div>
+          </section>
+
+          <section class="card payout-card" aria-labelledby="payout-heading">
+            <div class="card-head">
+              <h2 id="payout-heading">Estimated income per payout</h2>
+              <span class="tag" id="frequency-badge"></span>
+            </div>
+            <div class="payout-grid">
+              <div><span>After tax per payout</span><strong id="net-per-payment">₩0</strong></div>
+              <div><span>Pre-tax per payout</span><strong id="gross-per-payment">₩0</strong></div>
+            </div>
+            <p class="field-help" id="payout-note"></p>
+          </section>
+
+          <section class="card tax-card" aria-labelledby="tax-heading">
+            <div class="card-head">
+              <h2 id="tax-heading">Comprehensive financial income tax share</h2>
+              <span class="tag">₩20M annual threshold</span>
+            </div>
+            <div class="tax-head">
+              <div><span>Taxable annual dividend income</span><strong id="taxable-annual">₩0</strong></div>
+              <div><span>Share of threshold</span><strong id="fin-ratio">0%</strong></div>
+            </div>
+            <div class="gauge" id="fin-gauge" role="progressbar" aria-label="Comprehensive financial income tax share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="gauge-fill" id="gauge-fill"></div>
+            </div>
+            <div class="gauge-scale"><span>0</span><span>₩10M</span><span>₩20M</span></div>
+            <p class="tax-status" id="tax-status"></p>
+            <p class="field-help" id="tax-detail"></p>
+          </section>
+
+          <section class="card target-card" aria-labelledby="target-heading">
+            <div class="card-head">
+              <h2 id="target-heading">Target monthly dividend reverse calculator</h2>
+              <span class="tag">After-tax basis</span>
+            </div>
+            <label class="field" for="target-monthly">
+              <span>Target monthly dividend (₩10,000 units)</span>
+              <span class="input-wrap">
+                <input id="target-monthly" type="number" min="0" step="10" inputmode="numeric" value="100">
+                <span class="unit">× ₩10,000</span>
+              </span>
+            </label>
+            <div class="quick-row target-quick" role="group" aria-label="Quick target monthly dividends">
+              <button type="button" class="chip-btn" data-target="50">₩500K</button><button type="button" class="chip-btn" data-target="100">₩1M</button><button type="button" class="chip-btn" data-target="200">₩2M</button><button type="button" class="chip-btn" data-target="300">₩3M</button>
+            </div>
+            <div class="target-result">
+              <span>After-tax investment needed</span>
+              <strong id="target-principal">₩0</strong>
+              <p id="target-diff"></p>
+              <p class="field-help" id="target-note"></p>
+            </div>
+          </section>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </aside>
+      </div>
+
+      <details class="card how-card">
+        <summary>How it is calculated</summary>
+        <ul>
+          <li>Korean and foreign dividends: pre-tax dividend × 15.4% (simplified; foreign withholding credits, local tax, health insurance and fees are not included).</li>
+          <li>Korean target covered call: pre-tax dividend × taxable share × 15.4%. The default 15% taxable share is an editable reference assumption.</li>
+          <li>Tax-exempt (reference): no tax and excluded from financial income.</li>
+          <li>Comprehensive financial income tax: this stock&#x27;s taxable annual dividend income compared with the ₩20 million threshold.</li>
+          <li>Target monthly dividend: target after-tax monthly dividend × 12 ÷ after-tax annual dividend yield.</li>
+        </ul>
+      </details>
+
+      <section class="cross-links" aria-labelledby="cross-heading">
+        <h2 id="cross-heading">More free investing tools</h2>
+        <div class="cross-grid">
+          <a class="cross-card" href="https://tkdhkclzk.github.io/web-tools/en/">
+            <span class="cross-tag">Web Tools</span>
+            <strong>Free Web Tools Hub</strong>
+            <span class="cross-desc">A growing collection of free browser-based calculators and converters.</span>
+            <span class="cross-cta">Open hub <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cross-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/en/">
+            <span class="cross-tag">Finance calculator</span>
+            <strong>Dividend ETF · Loan Interest Cash Flow Calculator</strong>
+            <span class="cross-desc">Estimate after-tax monthly ETF income and net cash flow after loan interest.</span>
+            <span class="cross-cta">Open calculator <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="disclaimer" aria-labelledby="disc-heading">
+        <h2 id="disc-heading">Disclaimer</h2>
+        <p>This calculator is a reference simulation only. Actual dividends, yields and taxes may change, and this is not investment advice. Tax figures use simplified assumptions and do not reflect actual tax treatment, health insurance premiums or fees.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Web Tools Hub</p>
+      <p>Calculated in your browser · Inputs stay on your device</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js"></script>
+</body>
+</html>
