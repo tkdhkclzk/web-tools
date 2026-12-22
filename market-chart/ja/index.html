@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>日・週・月・年のインタラクティブ・チャート — KOSPI・サムスン電子・ナスダック・金・原油 | Web Tools</title>
-  <meta name="description" content="KOSPI、サムスン電子、現代自動車、SKハイニックス、LGエナジーソリューション、KODEX 200 ターゲット・ウィークリー・カバードコール、ナスダック総合、S&amp;P 500、QLD、TQQQ、リアルティインカム (O)、金・銀、WTI原油のチャートを1日・1週・1か月・1年・5年・全期間で切り替えて見られる無料インタラクティブチャート。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマ対応。">
+  <meta name="description" content="KOSPI、サムスン電子、現代自動車、SKハイニックス、LGエナジーソリューション、KODEX 200 ターゲット・ウィークリー・カバードコール、ナスダック100、S&amp;P 500、QLD、TQQQ、リアルティインカム (O)、金・銀、WTI原油のチャートを1日・1週・1か月・1年・5年・全期間で切り替えて見られる無料インタラクティブチャート。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマ対応。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
@@ -36,7 +36,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=3">
   <script type="module" src="https://widgets.tradingview-widget.com/w/ja/tv-advanced-chart.js" onerror="window.__mcWcError=true"></script>
   <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
   "@type": "WebApplication",
   "name": "日・週・月・年のインタラクティブ・チャート",
   "url": "https://tkdhkclzk.github.io/web-tools/market-chart/ja/",
-  "description": "KOSPI、サムスン電子、現代自動車、SKハイニックス、LGエナジーソリューション、KODEX 200 ターゲット・ウィークリー・カバードコール、ナスダック総合、S&P 500、QLD、TQQQ、リアルティインカム (O)、金・銀、WTI原油のチャートを1日・1週・1か月・1年・5年・全期間で切り替えて見られる無料インタラクティブチャート。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマ対応。",
+  "description": "KOSPI、サムスン電子、現代自動車、SKハイニックス、LGエナジーソリューション、KODEX 200 ターゲット・ウィークリー・カバードコール、ナスダック100、S&P 500、QLD、TQQQ、リアルティインカム (O)、金・銀、WTI原油のチャートを1日・1週・1か月・1年・5年・全期間で切り替えて見られる無料インタラクティブチャート。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマ対応。",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "ja",
@@ -67,7 +67,7 @@
       "name": "チャートはリアルタイムですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TradingViewの無料ウィジェットが取引所の相場を表示します。取引所・銘柄によりリアルタイムまたは遅延相場が適用され、遅延の有無はチャート左上の銘柄名の横に表示されます。発注の前には証券会社のHTSや取引所の公式相場をご確認ください。"
+        "text": "TradingViewの無料ウィジェットとYahoo Financeのデータで表示しています。米国株・ETFは遅延相場、指数・商品はOANDA CFDの参考値（Indicative）、韓国（KRX）銘柄は表示の基準日時点の日次データです。発注の前には証券会社のHTSや取引所の公式相場をご確認ください。"
       }
     },
     {
@@ -75,15 +75,23 @@
       "name": "期間の切り替え方は？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "チャート上の1日・1週・1か月・1年・5年・全期間ボタンを押すと、その期間に合った足と範囲でチャートが描き直されます。チャート上部ツールバーの期間・足種ボタンも一緒に使えます。"
+        "text": "チャート上の1日・1週・1か月・1年・5年・全期間ボタンを押すと、同じ銘柄のチャートがその期間に切り替わります。TradingViewウィジェットの銘柄はチャート上部ツールバーの期間・足種ボタンも使えます。"
       }
     },
     {
       "@type": "Question",
-      "name": "KRX銘柄（サムスン電子、KODEXなど）も表示されますか？",
+      "name": "韓国の銘柄（サムスン電子、KODEXなど）も表示されますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。KOSPI（KRX:KOSPI）、サムスン電子（005930）、現代自動車（005380）、SKハイニックス（000660）、LGエナジーソリューション（373220）、KODEX 200 ターゲット・ウィークリー・カバードコール（498400）をKRXシンボルで表示します。"
+        "text": "はい。ただしTradingViewの無料ウィジェットは韓国取引所（KRX）のデータを提供していないため、KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコールの6銘柄は、Yahoo Financeの日次データ（基準日 2026-12-22）で描いた内蔵チャートで表示します。期間切替、拡大・縮小、ドラッグ移動、十字カーソルに対応しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ナスダック100・S&P 500・金・銀・原油はどの相場ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TradingViewの無料ウィジェットが提供するOANDA CFDの参考値（Indicative）です。実際の指数・スポット・先物相場とは少し異なる場合があります。投資判断の前には取引所の公式相場をご確認ください。"
       }
     },
     {
@@ -93,20 +101,12 @@
         "@type": "Answer",
         "text": "はい。URLの末尾に?symbol=samsung、?symbol=kodex200weekly、?symbol=o、?symbol=nasdaq、?symbol=goldのように銘柄キーを付けると、その銘柄が選択された状態で開きます。&range=1Mや&range=5Yのように期間も指定できます。"
       }
-    },
-    {
-      "@type": "Question",
-      "name": "QLD・TQQQ・リアルティインカムはどんな商品ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "QLDはナスダック100指数の日次リターンを2倍、TQQQは3倍で追従することを目指すレバレッジETFです。リアルティインカム（NYSE:O）は米国の商業用不動産に投資するREITで、毎月配当を支払います。投資前に各商品の目論見書をご確認ください。"
-      }
     }
   ]
 }
   </script>
 </head>
-<body data-lang="ja">
+<body data-lang="ja" data-data-base="../data/">
   <div class="page">
     <header class="site-header">
       <a class="brand" href="../">
@@ -145,7 +145,7 @@
       <section class="hero">
         <p class="hero-eyebrow">無料・登録不要・TradingView公式チャート</p>
         <h1>日・週・月・年 インタラクティブ・チャート</h1>
-        <p class="hero-sub">KOSPI、サムスン電子、現代自動車、SKハイニックス、ナスダック総合、S&amp;P 500、リアルティインカム、金、原油など14の主要指数・銘柄をクリック一つで選び、<strong>1日・1週・1か月・1年・5年・全期間</strong>で切り替えられます。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマも無料です。</p>
+        <p class="hero-sub">KOSPI、サムスン電子、現代自動車、SKハイニックス、ナスダック100、S&amp;P 500、リアルティインカム、金、原油など14の主要指数・銘柄をクリック一つで選び、<strong>1日・1週・1か月・1年・5年・全期間</strong>で切り替えられます。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマも無料です。</p>
       </section>
 
       <section class="controls card" aria-label="チャート設定">
@@ -155,20 +155,20 @@
             <span class="control-hint">ボタンを押すとチャートが切り替わります</span>
           </div>
           <div class="sym-grid" role="group" aria-labelledby="lbl-symbol">
-            <button type="button" class="sym-btn" data-symbol="kospi" data-tv="KRX:KOSPI" data-name="KOSPI" data-yahoo="^KS11" aria-pressed="false"><span class="sym-name">KOSPI</span><span class="sym-code">KRX:KOSPI</span></button>
-            <button type="button" class="sym-btn" data-symbol="samsung" data-tv="KRX:005930" data-name="サムスン電子" data-yahoo="005930.KS" aria-pressed="false"><span class="sym-name">サムスン電子</span><span class="sym-code">KRX:005930</span></button>
-            <button type="button" class="sym-btn" data-symbol="hyundai" data-tv="KRX:005380" data-name="現代自動車" data-yahoo="005380.KS" aria-pressed="false"><span class="sym-name">現代自動車</span><span class="sym-code">KRX:005380</span></button>
-            <button type="button" class="sym-btn" data-symbol="skhynix" data-tv="KRX:000660" data-name="SKハイニックス" data-yahoo="000660.KS" aria-pressed="false"><span class="sym-name">SKハイニックス</span><span class="sym-code">KRX:000660</span></button>
-            <button type="button" class="sym-btn" data-symbol="lgensol" data-tv="KRX:373220" data-name="LGエナジーソリューション" data-yahoo="373220.KS" aria-pressed="false"><span class="sym-name">LGエナジーソリューション</span><span class="sym-code">KRX:373220</span></button>
-            <button type="button" class="sym-btn" data-symbol="kodex200weekly" data-tv="KRX:498400" data-name="KODEX 200 ターゲット・ウィークリー・カバードコール" data-yahoo="498400.KS" aria-pressed="false"><span class="sym-name">KODEX 200 ターゲット・ウィークリー・カバードコール</span><span class="sym-code">KRX:498400</span></button>
-            <button type="button" class="sym-btn" data-symbol="nasdaq" data-tv="NASDAQ:IXIC" data-name="ナスダック総合 (IXIC)" data-yahoo="^IXIC" aria-pressed="false"><span class="sym-name">ナスダック総合 (IXIC)</span><span class="sym-code">NASDAQ:IXIC</span></button>
-            <button type="button" class="sym-btn" data-symbol="sp500" data-tv="SP:SPX" data-name="S&amp;P 500" data-yahoo="^GSPC" aria-pressed="false"><span class="sym-name">S&amp;P 500</span><span class="sym-code">SP:SPX</span></button>
-            <button type="button" class="sym-btn" data-symbol="qld" data-tv="AMEX:QLD" data-name="QLD (ナスダック100・2倍)" data-yahoo="QLD" aria-pressed="false"><span class="sym-name">QLD (ナスダック100・2倍)</span><span class="sym-code">AMEX:QLD</span></button>
-            <button type="button" class="sym-btn" data-symbol="tqqq" data-tv="AMEX:TQQQ" data-name="TQQQ (ナスダック100・3倍)" data-yahoo="TQQQ" aria-pressed="false"><span class="sym-name">TQQQ (ナスダック100・3倍)</span><span class="sym-code">AMEX:TQQQ</span></button>
-            <button type="button" class="sym-btn" data-symbol="o" data-tv="NYSE:O" data-name="リアルティインカム (O)" data-yahoo="O" aria-pressed="false"><span class="sym-name">リアルティインカム (O)</span><span class="sym-code">NYSE:O</span></button>
-            <button type="button" class="sym-btn" data-symbol="gold" data-tv="TVC:GOLD" data-name="金" data-yahoo="GC=F" aria-pressed="false"><span class="sym-name">金</span><span class="sym-code">TVC:GOLD</span></button>
-            <button type="button" class="sym-btn" data-symbol="silver" data-tv="TVC:SILVER" data-name="銀" data-yahoo="SI=F" aria-pressed="false"><span class="sym-name">銀</span><span class="sym-code">TVC:SILVER</span></button>
-            <button type="button" class="sym-btn" data-symbol="oil" data-tv="TVC:USOIL" data-name="WTI原油" data-yahoo="CL=F" aria-pressed="false"><span class="sym-name">WTI原油</span><span class="sym-code">TVC:USOIL</span></button>
+            <button type="button" class="sym-btn" data-symbol="kospi" data-tv="KRX:KOSPI" data-name="KOSPI" data-yahoo="^KS11" data-mode="static" aria-pressed="false"><span class="sym-name">KOSPI</span><span class="sym-code">KRX:KOSPI</span></button>
+            <button type="button" class="sym-btn" data-symbol="samsung" data-tv="KRX:005930" data-name="サムスン電子" data-yahoo="005930.KS" data-mode="static" aria-pressed="false"><span class="sym-name">サムスン電子</span><span class="sym-code">KRX:005930</span></button>
+            <button type="button" class="sym-btn" data-symbol="hyundai" data-tv="KRX:005380" data-name="現代自動車" data-yahoo="005380.KS" data-mode="static" aria-pressed="false"><span class="sym-name">現代自動車</span><span class="sym-code">KRX:005380</span></button>
+            <button type="button" class="sym-btn" data-symbol="skhynix" data-tv="KRX:000660" data-name="SKハイニックス" data-yahoo="000660.KS" data-mode="static" aria-pressed="false"><span class="sym-name">SKハイニックス</span><span class="sym-code">KRX:000660</span></button>
+            <button type="button" class="sym-btn" data-symbol="lgensol" data-tv="KRX:373220" data-name="LGエナジーソリューション" data-yahoo="373220.KS" data-mode="static" aria-pressed="false"><span class="sym-name">LGエナジーソリューション</span><span class="sym-code">KRX:373220</span></button>
+            <button type="button" class="sym-btn" data-symbol="kodex200weekly" data-tv="KRX:498400" data-name="KODEX 200 ターゲット・ウィークリー・カバードコール" data-yahoo="498400.KS" data-mode="static" aria-pressed="false"><span class="sym-name">KODEX 200 ターゲット・ウィークリー・カバードコール</span><span class="sym-code">KRX:498400</span></button>
+            <button type="button" class="sym-btn" data-symbol="nasdaq" data-tv="OANDA:NAS100USD" data-name="ナスダック100 (NAS100)" data-yahoo="^NDX" data-mode="tv" aria-pressed="false"><span class="sym-name">ナスダック100 (NAS100)</span><span class="sym-code">OANDA:NAS100USD</span></button>
+            <button type="button" class="sym-btn" data-symbol="sp500" data-tv="OANDA:SPX500USD" data-name="S&amp;P 500" data-yahoo="^GSPC" data-mode="tv" aria-pressed="false"><span class="sym-name">S&amp;P 500</span><span class="sym-code">OANDA:SPX500USD</span></button>
+            <button type="button" class="sym-btn" data-symbol="qld" data-tv="AMEX:QLD" data-name="QLD (ナスダック100・2倍)" data-yahoo="QLD" data-mode="tv" aria-pressed="false"><span class="sym-name">QLD (ナスダック100・2倍)</span><span class="sym-code">AMEX:QLD</span></button>
+            <button type="button" class="sym-btn" data-symbol="tqqq" data-tv="AMEX:TQQQ" data-name="TQQQ (ナスダック100・3倍)" data-yahoo="TQQQ" data-mode="tv" aria-pressed="false"><span class="sym-name">TQQQ (ナスダック100・3倍)</span><span class="sym-code">AMEX:TQQQ</span></button>
+            <button type="button" class="sym-btn" data-symbol="o" data-tv="NYSE:O" data-name="リアルティインカム (O)" data-yahoo="O" data-mode="tv" aria-pressed="false"><span class="sym-name">リアルティインカム (O)</span><span class="sym-code">NYSE:O</span></button>
+            <button type="button" class="sym-btn" data-symbol="gold" data-tv="OANDA:XAUUSD" data-name="金 (XAUUSD)" data-yahoo="GC=F" data-mode="tv" aria-pressed="false"><span class="sym-name">金 (XAUUSD)</span><span class="sym-code">OANDA:XAUUSD</span></button>
+            <button type="button" class="sym-btn" data-symbol="silver" data-tv="OANDA:XAGUSD" data-name="銀 (XAGUSD)" data-yahoo="SI=F" data-mode="tv" aria-pressed="false"><span class="sym-name">銀 (XAGUSD)</span><span class="sym-code">OANDA:XAGUSD</span></button>
+            <button type="button" class="sym-btn" data-symbol="oil" data-tv="OANDA:WTICOUSD" data-name="WTI原油 (USOIL)" data-yahoo="CL=F" data-mode="tv" aria-pressed="false"><span class="sym-name">WTI原油 (USOIL)</span><span class="sym-code">OANDA:WTICOUSD</span></button>
           </div>
         </div>
         <div class="control-block">
@@ -200,13 +200,18 @@
         </div>
         <div class="chart-stage" id="chart-stage">
           <div class="chart-wrap" id="chart-wrap"></div>
+          <div class="chart-canvas-wrap" id="chart-canvas-wrap" hidden>
+            <div class="cv-legend" id="cv-legend"></div>
+            <canvas id="chart-canvas" class="chart-canvas" role="img" aria-label="ローソク足チャート"></canvas>
+          </div>
           <div class="chart-status" id="chart-status" role="status" aria-live="polite">
             <span class="spinner" aria-hidden="true"></span>
             <span class="status-text" id="status-text">チャートを読み込み中…</span>
             <a class="status-link" id="status-link" href="https://www.tradingview.com/chart/?symbol=KRX%3AKOSPI" target="_blank" rel="noopener">TradingViewで開く ↗</a>
           </div>
         </div>
-        <p class="chart-note">チャートはTradingView公式の無料ウィジェットで表示しています。相場は取引所・TradingViewの状況により遅延する場合があります。ウィジェット内の銘柄検索から別の銘柄を入力することもできます。</p>
+        <p class="chart-note" id="chart-note-tv">チャートはTradingView公式の無料ウィジェットで表示しています。米国株・ETFは遅延相場、指数・商品はOANDA CFDの参考値（Indicative）です。ウィジェット内の銘柄検索から別の銘柄を入力することもできます。</p>
+        <p class="chart-note" id="chart-note-static" hidden>データ基準: <span id="cv-asof">2026-12-22</span> 終値 · Yahoo Finance。TradingViewの無料ウィジェットは韓国取引所（KRX）のデータに対応していないため、この銘柄は内蔵チャートで表示しています。ホイール・ピンチで拡大縮小、ドラッグで移動、ダブルクリックで初期化 · リアルタイム相場はTradingView・Yahooでご確認ください。</p>
       </section>
 
       <section class="section" aria-labelledby="h-related">
@@ -233,9 +238,10 @@
         <h2 id="h-tips">チャートの使い方</h2>
         <ul>
           <li>期間ボタン（1日・1週・1か月・1年・5年・全期間）を押すと、同じ銘柄のチャートがその期間で描き直されます。</li>
-          <li>ホイールやピンチで拡大・縮小、ドラッグで移動、十字カーソルでその時点の始値・高値・安値・終値と出来高を確認できます。</li>
+          <li>TradingViewウィジェットのチャートでは、ホイールやピンチで拡大・縮小、ドラッグで移動、十字カーソルで始値・高値・安値・終値と出来高を確認できます。韓国銘柄の内蔵チャートもホイール拡大、ドラッグ移動、十字カーソル、ダブルクリック初期化に対応しています。</li>
           <li>右上の太陽・月アイコンを押すと、ページとチャートが一緒にライト/ダークテーマへ切り替わります。</li>
-          <li>指数（KOSPI・S&amp;P 500・ナスダック）は指数そのものの値動き、QLD・TQQQはレバレッジETF、金・銀・原油は国際スポット価格が基準です。リアルティインカム（NYSE:O）は米国のREIT（不動産賃貸企業）で、毎月配当を支払います。</li>
+          <li>韓国の6銘柄（KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコール）は、TradingViewの無料ウィジェットがKRXデータに対応していないため、Yahoo Financeの日次データで描いた内蔵チャートで表示しています。</li>
+          <li>ナスダック100・S&amp;P 500・金・銀・原油はOANDA CFDの参考値、QLD・TQQQはレバレッジETF、リアルティインカム（O）は米国のREITです。</li>
           <li>アドレスの?symbol=…部分をコピーして送ると、相手も同じ銘柄のチャートをすぐに開けます。</li>
         </ul>
       </section>
@@ -248,31 +254,31 @@
           <details class="faq-item" open>
             <summary>チャートはリアルタイムですか？</summary>
             <div class="faq-a">
-              <p>TradingViewの無料ウィジェットが取引所の相場を表示します。取引所・銘柄によりリアルタイムまたは遅延相場が適用され、遅延の有無はチャート左上の銘柄名の横に表示されます。発注の前には証券会社のHTSや取引所の公式相場をご確認ください。</p>
+              <p>TradingViewの無料ウィジェットとYahoo Financeのデータで表示しています。米国株・ETFは遅延相場、指数・商品はOANDA CFDの参考値（Indicative）、韓国（KRX）銘柄は表示の基準日時点の日次データです。発注の前には証券会社のHTSや取引所の公式相場をご確認ください。</p>
             </div>
           </details>
           <details class="faq-item">
             <summary>期間の切り替え方は？</summary>
             <div class="faq-a">
-              <p>チャート上の1日・1週・1か月・1年・5年・全期間ボタンを押すと、その期間に合った足と範囲でチャートが描き直されます。チャート上部ツールバーの期間・足種ボタンも一緒に使えます。</p>
+              <p>チャート上の1日・1週・1か月・1年・5年・全期間ボタンを押すと、同じ銘柄のチャートがその期間に切り替わります。TradingViewウィジェットの銘柄はチャート上部ツールバーの期間・足種ボタンも使えます。</p>
             </div>
           </details>
           <details class="faq-item">
-            <summary>KRX銘柄（サムスン電子、KODEXなど）も表示されますか？</summary>
+            <summary>韓国の銘柄（サムスン電子、KODEXなど）も表示されますか？</summary>
             <div class="faq-a">
-              <p>はい。KOSPI（KRX:KOSPI）、サムスン電子（005930）、現代自動車（005380）、SKハイニックス（000660）、LGエナジーソリューション（373220）、KODEX 200 ターゲット・ウィークリー・カバードコール（498400）をKRXシンボルで表示します。</p>
+              <p>はい。ただしTradingViewの無料ウィジェットは韓国取引所（KRX）のデータを提供していないため、KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコールの6銘柄は、Yahoo Financeの日次データ（基準日 2026-12-22）で描いた内蔵チャートで表示します。期間切替、拡大・縮小、ドラッグ移動、十字カーソルに対応しています。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>ナスダック100・S&amp;P 500・金・銀・原油はどの相場ですか？</summary>
+            <div class="faq-a">
+              <p>TradingViewの無料ウィジェットが提供するOANDA CFDの参考値（Indicative）です。実際の指数・スポット・先物相場とは少し異なる場合があります。投資判断の前には取引所の公式相場をご確認ください。</p>
             </div>
           </details>
           <details class="faq-item">
             <summary>銘柄や期間をリンクで共有できますか？</summary>
             <div class="faq-a">
               <p>はい。URLの末尾に?symbol=samsung、?symbol=kodex200weekly、?symbol=o、?symbol=nasdaq、?symbol=goldのように銘柄キーを付けると、その銘柄が選択された状態で開きます。&amp;range=1Mや&amp;range=5Yのように期間も指定できます。</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>QLD・TQQQ・リアルティインカムはどんな商品ですか？</summary>
-            <div class="faq-a">
-              <p>QLDはナスダック100指数の日次リターンを2倍、TQQQは3倍で追従することを目指すレバレッジETFです。リアルティインカム（NYSE:O）は米国の商業用不動産に投資するREITで、毎月配当を支払います。投資前に各商品の目論見書をご確認ください。</p>
             </div>
           </details>
         </div>
@@ -285,6 +291,7 @@
     </footer>
   </div>
 
-  <script src="../app.js?v=3" defer></script>
+  <script src="../chart-canvas.js?v=1" defer></script>
+  <script src="../app.js?v=4" defer></script>
 </body>
 </html>

@@ -1,11 +1,16 @@
-/* Market Chart — interactive TradingView advanced chart (web component) with
-   symbol / range switching. Shared by KO / EN / JA pages
-   (language comes from <body data-lang="...">). */
+/* Market Chart — interactive market chart viewer (KO / EN / JA).
+   - Symbols covered by the free TradingView widget (US stocks/ETFs, OANDA
+     index & commodity CFDs) use TradingView's official Advanced Chart web
+     component (live, zoom/pan/crosshair).
+   - KRX symbols (not available in TradingView's free widget data) use the
+     bundled canvas chart (chart-canvas.js) with static Yahoo Finance data. */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-  var LANG = (document.body.getAttribute('data-lang') || 'ko').toLowerCase();
+  var body = document.body;
+  var LANG = (body.getAttribute('data-lang') || 'ko').toLowerCase();
+  var DATA_BASE = body.getAttribute('data-data-base') || 'data/';
 
   /* range key -> TradingView options (visible time range + candle interval) */
   var RANGES = {
@@ -24,19 +29,19 @@
     ko: {
       loading: '차트 불러오는 중…',
       slow: '차트가 평소보다 늦게 표시되고 있어요. 잠시만 더 기다려 주세요…',
-      noData: '이 종목의 차트 데이터를 TradingView 위젯에서 불러오지 못했어요. 잠시 후 다시 시도하거나 아래 링크로 TradingView에서 직접 열어 보세요.',
+      noData: '차트 데이터를 불러오지 못했어요. 잠시 후 다시 시도하거나 아래 링크로 TradingView에서 확인해 보세요.',
       scriptError: '차트 스크립트를 불러오지 못했어요. 네트워크 연결을 확인하거나 아래 링크로 TradingView에서 직접 열어 보세요.'
     },
     en: {
       loading: 'Loading chart…',
       slow: 'The chart is taking longer than usual. One moment…',
-      noData: 'The TradingView widget could not load data for this symbol. Try again in a moment, or open it directly on TradingView below.',
+      noData: 'Could not load the chart data. Try again in a moment, or check the chart directly on TradingView below.',
       scriptError: 'Could not load the chart script. Check your connection, or open the chart directly on TradingView below.'
     },
     ja: {
       loading: 'チャートを読み込み中…',
       slow: 'チャートの表示に時間がかかっています。もう少しお待ちください…',
-      noData: 'この銘柄のチャートデータをTradingViewウィジェットで読み込めませんでした。少し時間をおいて再試行するか、下のリンクからTradingViewで直接ご覧ください。',
+      noData: 'チャートデータを読み込めませんでした。少し時間をおいて再試行するか、下のリンクからTradingViewで直接ご覧ください。',
       scriptError: 'チャートスクリプトを読み込めませんでした。接続を確認するか、下のリンクからTradingViewで直接ご覧ください。'
     }
   };
@@ -47,6 +52,9 @@
   var currentEl = null;
   var renderToken = 0;
   var timers = [];
+  var staticChart = null;
+  var staticData = {};
+  var staticPending = {};
 
   function $all(sel) {
     return Array.prototype.slice.call(document.querySelectorAll(sel));
@@ -126,7 +134,7 @@
     }
   }
 
-  /* ---------- status overlay ---------- */
+  /* ---------- status overlay / notes ---------- */
 
   function setStatus(kind, text) {
     var stage = document.getElementById('chart-stage');
@@ -136,6 +144,13 @@
     stage.classList.toggle('is-ready', kind === 'ready');
     stage.classList.toggle('is-error', kind === 'error');
     if (text !== undefined) textEl.textContent = text;
+  }
+
+  function toggleNote(isStatic) {
+    var a = document.getElementById('chart-note-tv');
+    var b = document.getElementById('chart-note-static');
+    if (a) a.hidden = !!isStatic;
+    if (b) b.hidden = !isStatic;
   }
 
   function clearTimers() {
@@ -149,17 +164,18 @@
     var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     var r = RANGES[state.range] || RANGES[DEFAULT_RANGE];
     var sym = symbols[state.symbol];
-    /* Boolean attributes are true when present (Lit-style converter). */
+    /* Boolean attributes are on when present. Attribute names are kebab-case
+       (matches the component's observedAttributes). */
     return {
       symbol: sym ? sym.tv : 'KRX:KOSPI',
       interval: r.interval,
-      timeFrame: r.timeFrame,
+      'time-frame': r.timeFrame,
       timezone: 'Asia/Seoul',
       theme: theme,
-      chartType: 'candles',
-      allowSymbolChange: '',
-      showDateRanges: '',
-      showDrawingToolbar: ''
+      'chart-type': 'candles',
+      'allow-symbol-change': '',
+      'show-date-ranges': '',
+      'show-drawing-toolbar': ''
     };
   }
 
@@ -226,8 +242,79 @@
     })();
   }
 
+  /* ---------- static canvas chart (KRX symbols) ---------- */
+
+  function loadStaticData(key, cb) {
+    if (staticData[key]) { cb(null, staticData[key]); return; }
+    if (staticPending[key]) { staticPending[key].push(cb); return; }
+    staticPending[key] = [cb];
+    var s = document.createElement('script');
+    s.src = DATA_BASE + key + '.js';
+    s.async = true;
+    s.onload = function () {
+      var d = window.MC_DATA && window.MC_DATA[key];
+      var cbs = staticPending[key] || [];
+      delete staticPending[key];
+      if (d) staticData[key] = d;
+      cbs.forEach(function (fn) {
+        if (d) fn(null, d); else fn(new Error('no data'));
+      });
+    };
+    s.onerror = function () {
+      var cbs = staticPending[key] || [];
+      delete staticPending[key];
+      cbs.forEach(function (fn) { fn(new Error('load failed')); });
+    };
+    document.head.appendChild(s);
+  }
+
+  function mountStatic(sym) {
+    var wrap = document.getElementById('chart-wrap');
+    var cvWrap = document.getElementById('chart-canvas-wrap');
+    var token = ++renderToken;
+    clearTimers();
+    currentEl = null;
+    if (wrap) { wrap.innerHTML = ''; wrap.hidden = true; }
+    if (cvWrap) cvWrap.hidden = false;
+    toggleNote(true);
+    setStatus('loading', T.loading);
+
+    loadStaticData(sym.key, function (err, data) {
+      if (token !== renderToken) return;
+      if (err || !data || !data.series) { setStatus('error', T.noData); return; }
+      var asofEl = document.getElementById('cv-asof');
+      if (asofEl) asofEl.textContent = data.asof || '';
+      if (staticChart) {
+        staticChart.setSeries(data.series[state.range] || data.series[DEFAULT_RANGE], state.range);
+      }
+      setStatus('ready');
+    });
+  }
+
+  function mountView() {
+    var sym = symbols[state.symbol];
+    if (!sym) return;
+    if (sym.mode === 'static') mountStatic(sym);
+    else {
+      var cvWrap = document.getElementById('chart-canvas-wrap');
+      var wrap = document.getElementById('chart-wrap');
+      if (cvWrap) cvWrap.hidden = true;
+      if (wrap) wrap.hidden = false;
+      toggleNote(false);
+      mountWidget();
+    }
+  }
+
   function applyState() {
-    if (currentEl && document.documentElement.contains(currentEl)) {
+    var sym = symbols[state.symbol];
+    if (!sym) return;
+    if (sym.mode === 'static') {
+      if (staticData[state.symbol] && staticChart) {
+        staticChart.setSeries(staticData[state.symbol].series[state.range] || staticData[state.symbol].series[DEFAULT_RANGE], state.range);
+      } else {
+        mountStatic(sym);
+      }
+    } else if (currentEl && document.documentElement.contains(currentEl)) {
       attachAttrs(currentEl, buildAttrs());
     } else {
       mountWidget();
@@ -238,22 +325,16 @@
 
   function selectSymbol(key) {
     if (!symbols[key]) return;
-    if (key === state.symbol) {
-      paintControls();
-      return;
-    }
+    if (key === state.symbol) { paintControls(); return; }
     state.symbol = key;
     paintControls();
     writeUrl();
-    applyState();
+    mountView();
   }
 
   function selectRange(key) {
     if (!RANGES[key]) return;
-    if (key === state.range) {
-      paintControls();
-      return;
-    }
+    if (key === state.range) { paintControls(); return; }
     state.range = key;
     paintControls();
     writeUrl();
@@ -266,6 +347,17 @@
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
+  function applyThemeSideEffects() {
+    var sym = symbols[state.symbol];
+    if (sym && sym.mode === 'static') {
+      if (staticChart) staticChart.refresh();
+    } else if (currentEl && document.documentElement.contains(currentEl)) {
+      attachAttrs(currentEl, { theme: currentTheme() });
+    } else {
+      mountWidget();
+    }
+  }
+
   function bindTheme() {
     var btn = document.getElementById('theme-toggle');
     if (btn) {
@@ -273,7 +365,7 @@
         var next = currentTheme() === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('web-tools:theme', next); } catch (e) {}
-        applyState();
+        applyThemeSideEffects();
       });
     }
     if (window.matchMedia) {
@@ -283,7 +375,7 @@
         try { stored = localStorage.getItem('web-tools:theme'); } catch (e) {}
         if (stored === 'light' || stored === 'dark') return;
         root.setAttribute('data-theme', mq.matches ? 'dark' : 'light');
-        applyState();
+        applyThemeSideEffects();
       };
       if (mq.addEventListener) mq.addEventListener('change', follow);
       else if (mq.addListener) mq.addListener(follow);
@@ -297,7 +389,8 @@
         key: key,
         tv: btn.getAttribute('data-tv') || '',
         name: btn.getAttribute('data-name') || btn.textContent.trim(),
-        yahoo: btn.getAttribute('data-yahoo') || ''
+        yahoo: btn.getAttribute('data-yahoo') || '',
+        mode: btn.getAttribute('data-mode') === 'static' ? 'static' : 'tv'
       };
       btn.addEventListener('click', function () { selectSymbol(key); });
     });
@@ -308,11 +401,17 @@
       a.setAttribute('data-base', a.getAttribute('href') || './');
     });
 
+    var canvas = document.getElementById('chart-canvas');
+    var legend = document.getElementById('cv-legend');
+    if (canvas && legend && window.MCChart) {
+      staticChart = window.MCChart.create(canvas, legend);
+    }
+
     readUrl();
     paintControls();
     updateLangLinks();
     bindTheme();
-    mountWidget();
+    mountView();
   }
 
   if (document.readyState === 'loading') {

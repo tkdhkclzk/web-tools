@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL | Web Tools</title>
-  <meta name="description" content="Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq Composite, S&amp;P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.">
+  <meta name="description" content="Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq 100, S&amp;P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
@@ -36,7 +36,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=3">
   <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js" onerror="window.__mcWcError=true"></script>
   <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
   "@type": "WebApplication",
   "name": "Interactive Market Chart — 1D · 1W · 1M · 1Y · 5Y · ALL",
   "url": "https://tkdhkclzk.github.io/web-tools/market-chart/en/",
-  "description": "Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq Composite, S&P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.",
+  "description": "Free interactive charts for KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call, Nasdaq 100, S&P 500, QLD, TQQQ, Realty Income (O), gold, silver and WTI oil. Switch between 1D, 1W, 1M, 1Y, 5Y and ALL with zoom, crosshair, volume and light/dark theme.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "en",
@@ -67,7 +67,7 @@
       "name": "Is the chart real-time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The free TradingView widget shows the quotes the exchange provides. Data may be real-time or delayed depending on the exchange and symbol — the status is shown next to the symbol at the top left of the chart. Check your broker or the exchange's official quote before placing an order."
+        "text": "Charts use the free TradingView widget and Yahoo Finance data. US stocks and ETFs are delayed, indices and commodities are OANDA CFD indicative prices, and KRX symbols use daily data as of the date shown. Check your broker or the exchange's official quote before placing an order."
       }
     },
     {
@@ -75,15 +75,23 @@
       "name": "How do I switch the period?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Click the 1D, 1W, 1M, 1Y, 5Y or ALL buttons above the chart and the chart is redrawn with the matching interval and range. The range and interval controls in the chart toolbar work too."
+        "text": "Click the 1D, 1W, 1M, 1Y, 5Y or ALL buttons above the chart and the same symbol is redrawn for that period. TradingView widgets also have their own range and interval controls in the chart toolbar."
       }
     },
     {
       "@type": "Question",
-      "name": "Do KRX symbols (Samsung Electronics, KODEX, etc.) load?",
+      "name": "Do Korean symbols (Samsung Electronics, KODEX, etc.) work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. KOSPI (KRX:KOSPI), Samsung Electronics (005930), Hyundai Motor (005380), SK hynix (000660), LG Energy Solution (373220) and KODEX 200 Target Weekly Covered Call (498400) are shown with their KRX symbols."
+        "text": "Yes — but TradingView's free widget does not carry Korea Exchange (KRX) data, so KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution and KODEX 200 Target Weekly Covered Call (6 symbols) are drawn with a built-in chart using Yahoo Finance daily data (as of 2026-12-22). Range switching, zoom, drag panning and the crosshair all work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What quotes do Nasdaq 100, S&P 500, gold, silver and oil use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They use the OANDA CFD indicative feed from the free TradingView widget. Prices can differ slightly from the official index, spot or futures quotes — check the exchange's official data before making decisions."
       }
     },
     {
@@ -93,20 +101,12 @@
         "@type": "Answer",
         "text": "Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &range=1M or &range=5Y to set the period too."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "What are QLD, TQQQ and Realty Income?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "QLD aims to deliver 2x and TQQQ 3x the daily return of the Nasdaq-100 index, so they are volatile leveraged ETFs. Realty Income (NYSE:O) is a US REIT that invests in commercial real estate and pays monthly dividends. Read each product's prospectus before investing."
-      }
     }
   ]
 }
   </script>
 </head>
-<body data-lang="en">
+<body data-lang="en" data-data-base="../data/">
   <div class="page">
     <header class="site-header">
       <a class="brand" href="../">
@@ -145,7 +145,7 @@
       <section class="hero">
         <p class="hero-eyebrow">Free · No sign-up · Official TradingView chart</p>
         <h1>Interactive market chart — 1D · 1W · 1M · 1Y · 5Y · ALL</h1>
-        <p class="hero-sub">Pick one of 14 major indices and stocks — KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, Nasdaq Composite, S&amp;P 500, Realty Income, gold, oil and more — and switch the period with one click between <strong>1D, 1W, 1M, 1Y, 5Y and ALL</strong>. Zoom, pan, crosshair, volume and light/dark theme included, free.</p>
+        <p class="hero-sub">Pick one of 14 major indices and stocks — KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, Nasdaq 100, S&amp;P 500, Realty Income, gold, oil and more — and switch the period with one click between <strong>1D, 1W, 1M, 1Y, 5Y and ALL</strong>. Zoom, pan, crosshair, volume and light/dark theme included, free.</p>
       </section>
 
       <section class="controls card" aria-label="Chart settings">
@@ -155,20 +155,20 @@
             <span class="control-hint">Tap a button to switch the chart</span>
           </div>
           <div class="sym-grid" role="group" aria-labelledby="lbl-symbol">
-            <button type="button" class="sym-btn" data-symbol="kospi" data-tv="KRX:KOSPI" data-name="KOSPI" data-yahoo="^KS11" aria-pressed="false"><span class="sym-name">KOSPI</span><span class="sym-code">KRX:KOSPI</span></button>
-            <button type="button" class="sym-btn" data-symbol="samsung" data-tv="KRX:005930" data-name="Samsung Electronics" data-yahoo="005930.KS" aria-pressed="false"><span class="sym-name">Samsung Electronics</span><span class="sym-code">KRX:005930</span></button>
-            <button type="button" class="sym-btn" data-symbol="hyundai" data-tv="KRX:005380" data-name="Hyundai Motor" data-yahoo="005380.KS" aria-pressed="false"><span class="sym-name">Hyundai Motor</span><span class="sym-code">KRX:005380</span></button>
-            <button type="button" class="sym-btn" data-symbol="skhynix" data-tv="KRX:000660" data-name="SK hynix" data-yahoo="000660.KS" aria-pressed="false"><span class="sym-name">SK hynix</span><span class="sym-code">KRX:000660</span></button>
-            <button type="button" class="sym-btn" data-symbol="lgensol" data-tv="KRX:373220" data-name="LG Energy Solution" data-yahoo="373220.KS" aria-pressed="false"><span class="sym-name">LG Energy Solution</span><span class="sym-code">KRX:373220</span></button>
-            <button type="button" class="sym-btn" data-symbol="kodex200weekly" data-tv="KRX:498400" data-name="KODEX 200 Target Weekly Covered Call" data-yahoo="498400.KS" aria-pressed="false"><span class="sym-name">KODEX 200 Target Weekly Covered Call</span><span class="sym-code">KRX:498400</span></button>
-            <button type="button" class="sym-btn" data-symbol="nasdaq" data-tv="NASDAQ:IXIC" data-name="Nasdaq Composite (IXIC)" data-yahoo="^IXIC" aria-pressed="false"><span class="sym-name">Nasdaq Composite (IXIC)</span><span class="sym-code">NASDAQ:IXIC</span></button>
-            <button type="button" class="sym-btn" data-symbol="sp500" data-tv="SP:SPX" data-name="S&amp;P 500" data-yahoo="^GSPC" aria-pressed="false"><span class="sym-name">S&amp;P 500</span><span class="sym-code">SP:SPX</span></button>
-            <button type="button" class="sym-btn" data-symbol="qld" data-tv="AMEX:QLD" data-name="QLD (2x Nasdaq-100)" data-yahoo="QLD" aria-pressed="false"><span class="sym-name">QLD (2x Nasdaq-100)</span><span class="sym-code">AMEX:QLD</span></button>
-            <button type="button" class="sym-btn" data-symbol="tqqq" data-tv="AMEX:TQQQ" data-name="TQQQ (3x Nasdaq-100)" data-yahoo="TQQQ" aria-pressed="false"><span class="sym-name">TQQQ (3x Nasdaq-100)</span><span class="sym-code">AMEX:TQQQ</span></button>
-            <button type="button" class="sym-btn" data-symbol="o" data-tv="NYSE:O" data-name="Realty Income (O)" data-yahoo="O" aria-pressed="false"><span class="sym-name">Realty Income (O)</span><span class="sym-code">NYSE:O</span></button>
-            <button type="button" class="sym-btn" data-symbol="gold" data-tv="TVC:GOLD" data-name="Gold" data-yahoo="GC=F" aria-pressed="false"><span class="sym-name">Gold</span><span class="sym-code">TVC:GOLD</span></button>
-            <button type="button" class="sym-btn" data-symbol="silver" data-tv="TVC:SILVER" data-name="Silver" data-yahoo="SI=F" aria-pressed="false"><span class="sym-name">Silver</span><span class="sym-code">TVC:SILVER</span></button>
-            <button type="button" class="sym-btn" data-symbol="oil" data-tv="TVC:USOIL" data-name="WTI Crude Oil" data-yahoo="CL=F" aria-pressed="false"><span class="sym-name">WTI Crude Oil</span><span class="sym-code">TVC:USOIL</span></button>
+            <button type="button" class="sym-btn" data-symbol="kospi" data-tv="KRX:KOSPI" data-name="KOSPI" data-yahoo="^KS11" data-mode="static" aria-pressed="false"><span class="sym-name">KOSPI</span><span class="sym-code">KRX:KOSPI</span></button>
+            <button type="button" class="sym-btn" data-symbol="samsung" data-tv="KRX:005930" data-name="Samsung Electronics" data-yahoo="005930.KS" data-mode="static" aria-pressed="false"><span class="sym-name">Samsung Electronics</span><span class="sym-code">KRX:005930</span></button>
+            <button type="button" class="sym-btn" data-symbol="hyundai" data-tv="KRX:005380" data-name="Hyundai Motor" data-yahoo="005380.KS" data-mode="static" aria-pressed="false"><span class="sym-name">Hyundai Motor</span><span class="sym-code">KRX:005380</span></button>
+            <button type="button" class="sym-btn" data-symbol="skhynix" data-tv="KRX:000660" data-name="SK hynix" data-yahoo="000660.KS" data-mode="static" aria-pressed="false"><span class="sym-name">SK hynix</span><span class="sym-code">KRX:000660</span></button>
+            <button type="button" class="sym-btn" data-symbol="lgensol" data-tv="KRX:373220" data-name="LG Energy Solution" data-yahoo="373220.KS" data-mode="static" aria-pressed="false"><span class="sym-name">LG Energy Solution</span><span class="sym-code">KRX:373220</span></button>
+            <button type="button" class="sym-btn" data-symbol="kodex200weekly" data-tv="KRX:498400" data-name="KODEX 200 Target Weekly Covered Call" data-yahoo="498400.KS" data-mode="static" aria-pressed="false"><span class="sym-name">KODEX 200 Target Weekly Covered Call</span><span class="sym-code">KRX:498400</span></button>
+            <button type="button" class="sym-btn" data-symbol="nasdaq" data-tv="OANDA:NAS100USD" data-name="Nasdaq 100 (NAS100)" data-yahoo="^NDX" data-mode="tv" aria-pressed="false"><span class="sym-name">Nasdaq 100 (NAS100)</span><span class="sym-code">OANDA:NAS100USD</span></button>
+            <button type="button" class="sym-btn" data-symbol="sp500" data-tv="OANDA:SPX500USD" data-name="S&amp;P 500" data-yahoo="^GSPC" data-mode="tv" aria-pressed="false"><span class="sym-name">S&amp;P 500</span><span class="sym-code">OANDA:SPX500USD</span></button>
+            <button type="button" class="sym-btn" data-symbol="qld" data-tv="AMEX:QLD" data-name="QLD (2x Nasdaq-100)" data-yahoo="QLD" data-mode="tv" aria-pressed="false"><span class="sym-name">QLD (2x Nasdaq-100)</span><span class="sym-code">AMEX:QLD</span></button>
+            <button type="button" class="sym-btn" data-symbol="tqqq" data-tv="AMEX:TQQQ" data-name="TQQQ (3x Nasdaq-100)" data-yahoo="TQQQ" data-mode="tv" aria-pressed="false"><span class="sym-name">TQQQ (3x Nasdaq-100)</span><span class="sym-code">AMEX:TQQQ</span></button>
+            <button type="button" class="sym-btn" data-symbol="o" data-tv="NYSE:O" data-name="Realty Income (O)" data-yahoo="O" data-mode="tv" aria-pressed="false"><span class="sym-name">Realty Income (O)</span><span class="sym-code">NYSE:O</span></button>
+            <button type="button" class="sym-btn" data-symbol="gold" data-tv="OANDA:XAUUSD" data-name="Gold (XAUUSD)" data-yahoo="GC=F" data-mode="tv" aria-pressed="false"><span class="sym-name">Gold (XAUUSD)</span><span class="sym-code">OANDA:XAUUSD</span></button>
+            <button type="button" class="sym-btn" data-symbol="silver" data-tv="OANDA:XAGUSD" data-name="Silver (XAGUSD)" data-yahoo="SI=F" data-mode="tv" aria-pressed="false"><span class="sym-name">Silver (XAGUSD)</span><span class="sym-code">OANDA:XAGUSD</span></button>
+            <button type="button" class="sym-btn" data-symbol="oil" data-tv="OANDA:WTICOUSD" data-name="WTI Crude Oil (USOIL)" data-yahoo="CL=F" data-mode="tv" aria-pressed="false"><span class="sym-name">WTI Crude Oil (USOIL)</span><span class="sym-code">OANDA:WTICOUSD</span></button>
           </div>
         </div>
         <div class="control-block">
@@ -200,13 +200,18 @@
         </div>
         <div class="chart-stage" id="chart-stage">
           <div class="chart-wrap" id="chart-wrap"></div>
+          <div class="chart-canvas-wrap" id="chart-canvas-wrap" hidden>
+            <div class="cv-legend" id="cv-legend"></div>
+            <canvas id="chart-canvas" class="chart-canvas" role="img" aria-label="Candlestick chart"></canvas>
+          </div>
           <div class="chart-status" id="chart-status" role="status" aria-live="polite">
             <span class="spinner" aria-hidden="true"></span>
             <span class="status-text" id="status-text">Loading chart…</span>
             <a class="status-link" id="status-link" href="https://www.tradingview.com/chart/?symbol=KRX%3AKOSPI" target="_blank" rel="noopener">Open on TradingView ↗</a>
           </div>
         </div>
-        <p class="chart-note">Charts are rendered by the official free TradingView widget. Quotes may be delayed depending on the exchange and TradingView. You can also type another symbol in the widget's own symbol search.</p>
+        <p class="chart-note" id="chart-note-tv">Charts are rendered by the official free TradingView widget: US stocks and ETFs are delayed prices, and indices and commodities use OANDA CFD indicative data. You can also type another symbol in the widget's own symbol search.</p>
+        <p class="chart-note" id="chart-note-static" hidden>Data as of <span id="cv-asof">2026-12-22</span> close · Yahoo Finance. TradingView's free widget does not provide Korea Exchange (KRX) data, so this symbol is drawn with the built-in chart — wheel/pinch to zoom, drag to pan, double-click to reset. Check TradingView or Yahoo for live quotes.</p>
       </section>
 
       <section class="section" aria-labelledby="h-related">
@@ -233,9 +238,10 @@
         <h2 id="h-tips">Chart tips</h2>
         <ul>
           <li>Click a range button (1D, 1W, 1M, 1Y, 5Y, ALL) to redraw the same symbol for that period.</li>
-          <li>Scroll or pinch to zoom, drag to pan, and hover with the crosshair to read the open, high, low, close and volume at any point.</li>
+          <li>In the TradingView widget, scroll or pinch to zoom, drag to pan, and hover with the crosshair to read OHLC and volume. The built-in KRX chart also supports wheel zoom, drag panning, crosshair and double-click reset.</li>
           <li>The sun/moon button at the top right switches both the page and the chart between light and dark theme.</li>
-          <li>Indices (KOSPI, S&amp;P 500, Nasdaq) show the index level; QLD and TQQQ are leveraged ETFs; gold, silver and oil follow international spot prices. Realty Income (NYSE:O) is a US REIT that pays monthly dividends.</li>
+          <li>The six Korean symbols (KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution, KODEX 200 Target Weekly Covered Call) use a built-in chart drawn from Yahoo Finance daily data, because TradingView's free widget does not carry KRX data.</li>
+          <li>Nasdaq 100, S&amp;P 500, gold, silver and oil use OANDA CFD indicative prices; QLD and TQQQ are leveraged ETFs; Realty Income (O) is a US REIT.</li>
           <li>Copy the ?symbol=… part of the address to share the exact same chart with someone else.</li>
         </ul>
       </section>
@@ -248,31 +254,31 @@
           <details class="faq-item" open>
             <summary>Is the chart real-time?</summary>
             <div class="faq-a">
-              <p>The free TradingView widget shows the quotes the exchange provides. Data may be real-time or delayed depending on the exchange and symbol — the status is shown next to the symbol at the top left of the chart. Check your broker or the exchange's official quote before placing an order.</p>
+              <p>Charts use the free TradingView widget and Yahoo Finance data. US stocks and ETFs are delayed, indices and commodities are OANDA CFD indicative prices, and KRX symbols use daily data as of the date shown. Check your broker or the exchange's official quote before placing an order.</p>
             </div>
           </details>
           <details class="faq-item">
             <summary>How do I switch the period?</summary>
             <div class="faq-a">
-              <p>Click the 1D, 1W, 1M, 1Y, 5Y or ALL buttons above the chart and the chart is redrawn with the matching interval and range. The range and interval controls in the chart toolbar work too.</p>
+              <p>Click the 1D, 1W, 1M, 1Y, 5Y or ALL buttons above the chart and the same symbol is redrawn for that period. TradingView widgets also have their own range and interval controls in the chart toolbar.</p>
             </div>
           </details>
           <details class="faq-item">
-            <summary>Do KRX symbols (Samsung Electronics, KODEX, etc.) load?</summary>
+            <summary>Do Korean symbols (Samsung Electronics, KODEX, etc.) work?</summary>
             <div class="faq-a">
-              <p>Yes. KOSPI (KRX:KOSPI), Samsung Electronics (005930), Hyundai Motor (005380), SK hynix (000660), LG Energy Solution (373220) and KODEX 200 Target Weekly Covered Call (498400) are shown with their KRX symbols.</p>
+              <p>Yes — but TradingView's free widget does not carry Korea Exchange (KRX) data, so KOSPI, Samsung Electronics, Hyundai Motor, SK hynix, LG Energy Solution and KODEX 200 Target Weekly Covered Call (6 symbols) are drawn with a built-in chart using Yahoo Finance daily data (as of 2026-12-22). Range switching, zoom, drag panning and the crosshair all work.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What quotes do Nasdaq 100, S&amp;P 500, gold, silver and oil use?</summary>
+            <div class="faq-a">
+              <p>They use the OANDA CFD indicative feed from the free TradingView widget. Prices can differ slightly from the official index, spot or futures quotes — check the exchange's official data before making decisions.</p>
             </div>
           </details>
           <details class="faq-item">
             <summary>Can I share a specific symbol or period as a link?</summary>
             <div class="faq-a">
               <p>Yes. Add ?symbol=samsung, ?symbol=kodex200weekly, ?symbol=o, ?symbol=nasdaq or ?symbol=gold to the URL to open the page with that symbol selected. Add &amp;range=1M or &amp;range=5Y to set the period too.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>What are QLD, TQQQ and Realty Income?</summary>
-            <div class="faq-a">
-              <p>QLD aims to deliver 2x and TQQQ 3x the daily return of the Nasdaq-100 index, so they are volatile leveraged ETFs. Realty Income (NYSE:O) is a US REIT that invests in commercial real estate and pays monthly dividends. Read each product's prospectus before investing.</p>
             </div>
           </details>
         </div>
@@ -285,6 +291,7 @@
     </footer>
   </div>
 
-  <script src="../app.js?v=3" defer></script>
+  <script src="../chart-canvas.js?v=1" defer></script>
+  <script src="../app.js?v=4" defer></script>
 </body>
 </html>
