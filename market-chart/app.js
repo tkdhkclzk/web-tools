@@ -12,13 +12,14 @@
   var LANG = (body.getAttribute('data-lang') || 'ko').toLowerCase();
   var DATA_BASE = body.getAttribute('data-data-base') || 'data/';
 
-  /* range key -> TradingView options (visible time range + candle interval) */
+  /* range key -> TradingView options (visible time range + candle interval)
+     TradingView "range" values: 1D / 5D / 1M / 3M / 6M / YTD / 12M / 60M / ALL */
   var RANGES = {
-    '1D': { timeFrame: '1D', interval: '5' },
+    '1D': { timeFrame: '1D', interval: '1' },
     '1W': { timeFrame: '5D', interval: '15' },
     '1M': { timeFrame: '1M', interval: '1D' },
-    '1Y': { timeFrame: '1Y', interval: '1D' },
-    '5Y': { timeFrame: '5Y', interval: '1W' },
+    '1Y': { timeFrame: '12M', interval: '1D' },
+    '5Y': { timeFrame: '60M', interval: '1W' },
     'ALL': { timeFrame: 'ALL', interval: '1M' }
   };
   var DEFAULT_SYMBOL = 'kospi';
