@@ -285,6 +285,10 @@
       if (err || !data || !data.series) { setStatus('error', T.noData); return; }
       var asofEl = document.getElementById('cv-asof');
       if (asofEl) asofEl.textContent = data.asof || '';
+      var canvasEl = document.getElementById('chart-canvas');
+      if (canvasEl) {
+        canvasEl.setAttribute('aria-label', sym.name + ' · ' + (LANG === 'ko' ? '캔들 차트' : (LANG === 'ja' ? 'ローソク足チャート' : 'candlestick chart')));
+      }
       if (staticChart) {
         staticChart.setSeries(data.series[state.range] || data.series[DEFAULT_RANGE], state.range);
       }
