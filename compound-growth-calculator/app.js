@@ -191,7 +191,15 @@
   var fmtPct = makeFormatter({ maximumFractionDigits: 1 });
 
   function money(v) { return fmtMoney.format(Math.round(v)); }
-  function compact(v) { return fmtCompact.format(Math.round(v)); }
+  function compact(v) {
+    var n = Math.round(v);
+    if (LANG === 'en') return fmtCompact.format(n);
+    var abs = Math.abs(n);
+    if (abs >= 1e12) return '₩' + (Math.round((n / 1e12) * 10) / 10) + (LANG === 'ja' ? '兆' : '조');
+    if (abs >= 1e8) return '₩' + (Math.round((n / 1e8) * 10) / 10) + (LANG === 'ja' ? '億' : '억');
+    if (abs >= 1e4) return '₩' + Math.round(n / 1e4).toLocaleString(LOCALE) + (LANG === 'ja' ? '万' : '만');
+    return '₩' + n.toLocaleString(LOCALE);
+  }
   function trim(v) { return String(Math.round(v * 1000) / 1000); }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function numOr(v, fallback) { var n = parseFloat(v); return isFinite(n) ? n : fallback; }
