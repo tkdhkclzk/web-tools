@@ -1,20 +1,20 @@
-/* Market Chart — interactive TradingView advanced chart with symbol / range switching.
-   Shared by KO / EN / JA pages (language comes from <body data-lang="...">). */
+/* Market Chart — interactive TradingView advanced chart (web component) with
+   symbol / range switching. Shared by KO / EN / JA pages
+   (language comes from <body data-lang="...">). */
 (function () {
   'use strict';
 
   var root = document.documentElement;
   var LANG = (document.body.getAttribute('data-lang') || 'ko').toLowerCase();
-  var WIDGET_SRC = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
 
-  /* range key -> TradingView widget options (default visible range + candle interval) */
+  /* range key -> TradingView options (visible time range + candle interval) */
   var RANGES = {
-    '1D': { range: '1D', interval: '5' },
-    '1W': { range: '5D', interval: '15' },
-    '1M': { range: '1M', interval: 'D' },
-    '1Y': { range: '1Y', interval: 'D' },
-    '5Y': { range: '5Y', interval: 'W' },
-    'ALL': { range: 'ALL', interval: 'M' }
+    '1D': { timeFrame: '1D', interval: '5' },
+    '1W': { timeFrame: '5D', interval: '15' },
+    '1M': { timeFrame: '1M', interval: '1D' },
+    '1Y': { timeFrame: '1Y', interval: '1D' },
+    '5Y': { timeFrame: '5Y', interval: '1W' },
+    'ALL': { timeFrame: 'ALL', interval: '1M' }
   };
   var DEFAULT_SYMBOL = 'kospi';
   var DEFAULT_RANGE = '1Y';
@@ -44,6 +44,7 @@
 
   var state = { symbol: DEFAULT_SYMBOL, range: DEFAULT_RANGE };
   var symbols = {};
+  var currentEl = null;
   var renderToken = 0;
   var timers = [];
 
@@ -142,30 +143,34 @@
     timers = [];
   }
 
-  /* ---------- widget ---------- */
+  /* ---------- TradingView web component (official Advanced Chart) ---------- */
 
-  function buildSettings() {
+  function buildAttrs() {
     var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     var r = RANGES[state.range] || RANGES[DEFAULT_RANGE];
     var sym = symbols[state.symbol];
+    /* Boolean attributes are true when present (Lit-style converter). */
     return {
-      autosize: true,
       symbol: sym ? sym.tv : 'KRX:KOSPI',
       interval: r.interval,
-      range: r.range,
+      timeFrame: r.timeFrame,
       timezone: 'Asia/Seoul',
       theme: theme,
-      style: '1',
-      locale: LANG === 'ja' ? 'ja' : (LANG === 'en' ? 'en' : 'ko'),
-      allow_symbol_change: true,
-      withdateranges: true,
-      hide_side_toolbar: false,
-      calendar: false,
-      details: false,
-      save_image: false,
-      enable_publishing: false,
-      support_host: 'https://www.tradingview.com'
+      chartType: 'candles',
+      allowSymbolChange: '',
+      showDateRanges: '',
+      showDrawingToolbar: ''
     };
+  }
+
+  function attachAttrs(el, attrs) {
+    Object.keys(attrs).forEach(function (k) {
+      el.setAttribute(k, attrs[k]);
+    });
+  }
+
+  function wcDefined() {
+    return typeof customElements !== 'undefined' && !!customElements.get('tv-advanced-chart');
   }
 
   function mountWidget() {
@@ -174,33 +179,9 @@
     var token = ++renderToken;
     clearTimers();
     wrap.innerHTML = '';
+    currentEl = null;
     setStatus('loading', T.loading);
 
-    var container = document.createElement('div');
-    container.className = 'tradingview-widget-container';
-
-    var inner = document.createElement('div');
-    inner.className = 'tradingview-widget-container__widget';
-    container.appendChild(inner);
-
-    var copyright = document.createElement('div');
-    copyright.className = 'tradingview-widget-copyright';
-    copyright.innerHTML = '<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">TradingView</span></a>';
-    container.appendChild(copyright);
-
-    var script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.async = true;
-    script.src = WIDGET_SRC;
-    script.innerHTML = JSON.stringify(buildSettings());
-    script.onerror = function () {
-      if (token === renderToken) setStatus('error', T.scriptError);
-    };
-    container.appendChild(script);
-
-    wrap.appendChild(container);
-
-    /* If the iframe never shows up (blocked), fall back to the direct link. */
     timers.push(window.setTimeout(function () {
       if (token !== renderToken) return;
       var stage = document.getElementById('chart-stage');
@@ -208,69 +189,66 @@
         setStatus('loading', T.slow);
       }
     }, 8000));
-    timers.push(window.setTimeout(function () {
-      if (token !== renderToken) return;
-      var stage = document.getElementById('chart-stage');
-      if (stage && !stage.classList.contains('is-ready')) setStatus('error', T.noData);
-    }, 18000));
 
-    /* Watch for the injected iframe and hide the overlay once it has loaded. */
     var tries = 0;
-    (function poll() {
+    (function waitForDef() {
       if (token !== renderToken) return;
-      var frame = wrap.querySelector('iframe');
-      if (frame) {
-        var done = function () {
-          if (token === renderToken) setStatus('ready');
-        };
-        frame.addEventListener('load', done);
-        if (frame.contentWindow) {
-          try {
-            if (frame.contentDocument && frame.contentDocument.readyState === 'complete') done();
-          } catch (e) { /* cross-origin: fine */ }
-        }
-        timers.push(window.setTimeout(done, 2500));
-        return;
-      }
+      if (wcDefined()) { createEl(token); return; }
+      if (window.__mcWcError) { setStatus('error', T.scriptError); return; }
       tries += 1;
-      if (tries < 60) window.setTimeout(poll, 200);
+      if (tries > 60) { setStatus('error', T.scriptError); return; }
+      window.setTimeout(waitForDef, 200);
     })();
   }
 
-  /* TradingView widget posts lifecycle messages to the parent window. */
-  function bindMessages() {
-    window.addEventListener('message', function (ev) {
-      var host = '';
-      try { host = new URL(ev.origin).hostname; } catch (e) { return; }
-      if (!/(^|\.)tradingview(-widget)?\.com$/.test(host)) return;
-      var data = ev.data;
-      if (typeof data === 'string') {
-        try { data = JSON.parse(data); } catch (e) { return; }
+  function createEl(token) {
+    var wrap = document.getElementById('chart-wrap');
+    if (!wrap || token !== renderToken) return;
+    var el = document.createElement('tv-advanced-chart');
+    el.className = 'tv-chart-el';
+    attachAttrs(el, buildAttrs());
+    wrap.appendChild(el);
+    currentEl = el;
+
+    var tries = 0;
+    (function poll() {
+      if (token !== renderToken) return;
+      var frame = el.shadowRoot ? el.shadowRoot.querySelector('iframe') : el.querySelector('iframe');
+      if (frame) {
+        var done = function () { if (token === renderToken) setStatus('ready'); };
+        frame.addEventListener('load', done);
+        timers.push(window.setTimeout(done, 2000));
+        return;
       }
-      if (!data || typeof data !== 'object') return;
-      var name = data.name || '';
-      if (name === 'tv-widget-ready' || name === 'tv-widget-load') {
-        setStatus('ready');
-      } else if (name === 'tv-widget-no-data') {
-        setStatus('error', T.noData);
-      }
-    });
+      tries += 1;
+      if (tries === 10) setStatus('ready');
+      if (tries < 80) window.setTimeout(poll, 200);
+    })();
+  }
+
+  function applyState() {
+    if (currentEl && document.documentElement.contains(currentEl)) {
+      attachAttrs(currentEl, buildAttrs());
+    } else {
+      mountWidget();
+    }
   }
 
   /* ---------- state changes ---------- */
 
-  function selectSymbol(key, fromClick) {
-    if (!symbols[key] || key === state.symbol) {
-      if (fromClick) paintControls();
+  function selectSymbol(key) {
+    if (!symbols[key]) return;
+    if (key === state.symbol) {
+      paintControls();
       return;
     }
     state.symbol = key;
     paintControls();
     writeUrl();
-    mountWidget();
+    applyState();
   }
 
-  function selectRange(key, fromClick) {
+  function selectRange(key) {
     if (!RANGES[key]) return;
     if (key === state.range) {
       paintControls();
@@ -279,7 +257,7 @@
     state.range = key;
     paintControls();
     writeUrl();
-    mountWidget();
+    applyState();
   }
 
   /* ---------- theme (shared key with the Web Tools hub: web-tools:theme) ---------- */
@@ -295,7 +273,7 @@
         var next = currentTheme() === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('web-tools:theme', next); } catch (e) {}
-        mountWidget();
+        applyState();
       });
     }
     if (window.matchMedia) {
@@ -305,7 +283,7 @@
         try { stored = localStorage.getItem('web-tools:theme'); } catch (e) {}
         if (stored === 'light' || stored === 'dark') return;
         root.setAttribute('data-theme', mq.matches ? 'dark' : 'light');
-        mountWidget();
+        applyState();
       };
       if (mq.addEventListener) mq.addEventListener('change', follow);
       else if (mq.addListener) mq.addListener(follow);
@@ -321,10 +299,10 @@
         name: btn.getAttribute('data-name') || btn.textContent.trim(),
         yahoo: btn.getAttribute('data-yahoo') || ''
       };
-      btn.addEventListener('click', function () { selectSymbol(key, true); });
+      btn.addEventListener('click', function () { selectSymbol(key); });
     });
     $all('.range-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () { selectRange(btn.getAttribute('data-range'), true); });
+      btn.addEventListener('click', function () { selectRange(btn.getAttribute('data-range')); });
     });
     $all('.lang-switch a').forEach(function (a) {
       a.setAttribute('data-base', a.getAttribute('href') || './');
@@ -334,7 +312,6 @@
     paintControls();
     updateLangLinks();
     bindTheme();
-    bindMessages();
     mountWidget();
   }
 

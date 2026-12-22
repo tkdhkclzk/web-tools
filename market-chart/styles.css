@@ -439,6 +439,13 @@ button { font: inherit; color: inherit; }
 .chart-wrap,
 .chart-wrap > .tradingview-widget-container { width: 100%; height: 100%; }
 
+.chart-wrap > tv-advanced-chart,
+.chart-wrap > .tv-chart-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .chart-wrap .tradingview-widget-container__widget { width: 100%; height: calc(100% - 32px); }
 
 .chart-wrap .tradingview-widget-copyright {
