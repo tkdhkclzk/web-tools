@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-cur="USD">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stock Average Down & Break-Even Calculator — Average Price, BEP | Web Tools</title>
+  <meta name="description" content="Enter each purchase price and quantity to get your new average cost, a break-even price (BEP) including buy fees and sell fees/taxes, and unrealized P/L and return at the current price. Also solves the shares and amount needed to reach a target average price. Supports fractional shares, up to 20 buys, KRW/USD/JPY/CNY, copy result and share link — free, no sign-up.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Stock Average Down & Break-Even Calculator — Average Price, BEP">
+  <meta property="og:description" content="Enter each purchase to get your new average cost, a fee-and-tax-aware break-even price and unrealized P/L, and solve the shares needed to hit a target average price.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Stock Average Down & Break-Even Calculator — Average Price, BEP">
+  <meta name="twitter:description" content="Enter each purchase to get your new average cost, a fee-and-tax-aware break-even price and unrealized P/L, and solve the shares needed to hit a target average price.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stock Average Down & Break-Even Calculator",
+  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/",
+  "description": "Enter each purchase price and quantity to get your new average cost, a break-even price (BEP) including buy fees and sell fees/taxes, and unrealized P/L and return at the current price. Also solves the shares and amount needed to reach a target average price. Supports fractional shares, up to 20 buys, KRW/USD/JPY/CNY, copy result and share link — free, no sign-up.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the average price after averaging down calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Average price = total purchase amount ÷ total shares. For example, buying 10 shares at 70,000 and 20 shares at 60,000 gives 1,900,000 ÷ 30 = 63,333.33 per share."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the break-even price (BEP) including fees and taxes calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BEP = total invested (purchase + buy fee) ÷ (total shares × (1 − sell fee & tax %)). Enter your buy fee and sell fee/tax rates to see the price where you actually break even."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many shares do I need to reach a target average price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shares to buy = current shares × (target price − current average) ÷ (add price − target price). The target must be lower than your current average and higher than the add price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use fractional shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter decimals such as 0.5 or 1.25 in the quantity field; they are included in the average price and BEP."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M8 15V9M12 15V5.5M16 15v-4"/>
+            <path d="M6.5 12.5l3-3 3.5 1.5 5-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Stock Average Down & Break-Even Calculator</span>
+          <span class="brand-tagline">Web Tools · Free online tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · No install</p>
+        <h1>Stock Average Down & Break-Even Calculator</h1>
+        <p class="hero-sub">Enter each purchase price and quantity to see your <strong>average cost after averaging down</strong>, a <strong>break-even price (BEP) including buy fees and sell fees/taxes</strong>, and unrealized P/L and return at the current price. Also solve how many shares and how much you need to reach a target average price.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Inputs</h2>
+
+          <div class="field">
+            <span class="field-label" id="lbl-cur">Currency</span>
+            <div class="cur-switch" id="cur-switch" role="group" aria-labelledby="lbl-cur">
+              <button type="button" class="cur-btn" data-cur="KRW">KRW</button>
+              <button type="button" class="cur-btn" data-cur="USD">USD</button>
+              <button type="button" class="cur-btn" data-cur="JPY">JPY</button>
+              <button type="button" class="cur-btn" data-cur="CNY">CNY</button>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="Calculation mode">
+            <button type="button" class="mode-tab" id="tab-avg" role="tab" aria-selected="true" aria-controls="panel-avg" data-mode="avg">Average price (split buys)</button>
+            <button type="button" class="mode-tab" id="tab-target" role="tab" aria-selected="false" aria-controls="panel-target" data-mode="target">Target average solver</button>
+          </div>
+
+          <section class="mode-panel" id="panel-avg" role="tabpanel" aria-labelledby="tab-avg">
+            <p class="field-help">Enter each existing or planned purchase. Only rows with both a price and a quantity are counted, and fractional shares are supported.</p>
+            <div class="buy-rows" id="buy-rows"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-row">+ Add purchase</button>
+
+            <div class="fee-grid">
+              <div class="field">
+                <label class="field-label" for="in-buyfee">Buy fee (%)</label>
+                <div class="input-unit">
+                  <input id="in-buyfee" type="number" min="0" max="100" step="0.001" value="0" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-sellfee">Sell fee + tax (%)</label>
+                <div class="input-unit">
+                  <input id="in-sellfee" type="number" min="0" max="100" step="0.001" value="0.02" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-help">Fees and taxes are optional. The example rates are generic — check your broker and market. Enter 0 to ignore.</p>
+
+            <div class="field">
+              <label class="field-label" for="in-current">Current price (optional)</label>
+              <div class="input-unit">
+                <input id="in-current" type="number" min="0" step="any" value="170" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">$</span>
+              </div>
+              <p class="field-help">Enter the current price to see unrealized P/L, return and where it sits versus the BEP.</p>
+            </div>
+          </section>
+
+          <section class="mode-panel" id="panel-target" role="tabpanel" aria-labelledby="tab-target" hidden>
+            <p class="field-help">Enter your current shares and average price, the price you plan to add at, and your target average price to see how many shares and how much you need to buy. (Before fees and taxes)</p>
+            <div class="field">
+              <label class="field-label" for="in-tqty">Current shares</label>
+              <div class="input-unit">
+                <input id="in-tqty" type="number" min="0" step="any" value="10" inputmode="decimal" autocomplete="off">
+                <span class="unit">shares</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tavg">Current average price</label>
+              <div class="input-unit">
+                <input id="in-tavg" type="number" min="0" step="any" value="185" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tadd">Planned add price</label>
+              <div class="input-unit">
+                <input id="in-tadd" type="number" min="0" step="any" value="165" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-ttgt">Target average price</label>
+              <div class="input-unit">
+                <input id="in-ttgt" type="number" min="0" step="any" value="175" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">$</span>
+              </div>
+              <p class="field-help">The target must be lower than your current average and higher than the add price.</p>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">Result</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn" id="btn-link">Copy share link</button>
+          </div>
+          <p class="result-hint">Your inputs stay in this browser and are never sent to a server.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-breakdown">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-breakdown">Purchases and average price math</h2>
+            <p class="section-sub">See each purchase amount and weight, plus the average price and BEP formulas.</p>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div id="breakdown-body"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">Free tools worth using together</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free Web Tools Hub — Calculators & Converters</strong>
+            <span class="related-desc">All free tools in one place, including the Stock Average Down Calculator. No sign-up or install — new tools are added every day.</span>
+            <span class="related-cta">Browse all tools →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/en/">
+            <span class="related-tag">Loan · Repayment</span>
+            <strong>Loan Interest Calculator — Compare 3 Repayment Methods</strong>
+            <span class="related-desc">Enter amount, rate and term to compare annuity, equal principal and bullet repayment, with prepayment simulation and schedules.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/en/">
+            <span class="related-tag">Dividend · Stocks</span>
+            <strong>Stock Dividend Calculator</strong>
+            <span class="related-desc">Estimate after-tax monthly dividends, per-payment income and the investment needed for a target monthly dividend.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">Compound · Invest</span>
+            <strong>Compound Growth Calculator</strong>
+            <span class="related-desc">Enter an initial investment, monthly contribution and annual return to project assets after 5, 10, 20 and 30 years.</span>
+            <span class="related-cta">Open simulator →</span>
+          </a>
+          <a class="related-card" href="../../market-chart/en/">
+            <span class="related-tag">Market chart</span>
+            <strong>Interactive Market Chart — 1D/1W/1M/1Y/5Y/ALL</strong>
+            <span class="related-desc">Switch between 1-day and full-history views for indices, stocks, gold and oil in a free interactive chart.</span>
+            <span class="related-cta">Open chart →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is the average price after averaging down calculated?</summary>
+            <div class="faq-a"><p>Average price = total purchase amount ÷ total shares. For example, buying 10 shares at 70,000 and 20 shares at 60,000 gives 1,900,000 ÷ 30 = 63,333.33 per share.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How is the break-even price (BEP) including fees and taxes calculated?</summary>
+            <div class="faq-a"><p>BEP = total invested (purchase + buy fee) ÷ (total shares × (1 − sell fee & tax %)). Enter your buy fee and sell fee/tax rates to see the price where you actually break even.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How many shares do I need to reach a target average price?</summary>
+            <div class="faq-a"><p>Shares to buy = current shares × (target price − current average) ÷ (add price − target price). The target must be lower than your current average and higher than the add price.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use fractional shares?</summary>
+            <div class="faq-a"><p>Yes. Enter decimals such as 0.5 or 1.25 in the quantity field; they are included in the average price and BEP.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">Calculation assumptions</h2>
+        <ul>
+          <li>Average price = total purchase amount ÷ total shares. Quantities may include decimals.</li>
+          <li>Buy fee = total purchase amount × buy fee %. Total invested = total purchase amount + buy fee.</li>
+          <li>Average including fees = total invested ÷ total shares.</li>
+          <li>Break-even price (BEP) = total invested ÷ (total shares × (1 − sell fee & tax %)). Selling at this price returns your invested amount after fees and taxes.</li>
+          <li>Unrealized P/L = current price × total shares − total invested. Selling fees and taxes are applied only to the "sell now" figure.</li>
+          <li>The target solver uses average prices before fees and taxes: shares to buy = current shares × (target − current average) ÷ (add price − target).</li>
+          <li>Default examples and fee rates are generic and may differ from your broker or market.</li>
+          <li>Inputs are never sent to a server; they are stored only in this browser (localStorage) and in the share link.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is for estimation only. Actual average prices, fees, taxes and P/L depend on your broker and market rules. Investment decisions are your own responsibility.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies · No tracking · All calculations run in your browser.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

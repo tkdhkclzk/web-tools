@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja" data-cur="JPY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算 | Web Tools</title>
+  <meta name="description" content="買付価格と数量を回数ごとに入力すると、ナンピン後の平均取得単価、買付手数料と売却手数料・税金を反映した損益分岐点(BEP)、現在値に対する評価損益・損益率をすぐに計算。目標平均単価までに必要な追加購入株数・金額の逆算、小数株、最大20回の分割買付、KRW/USD/JPY/CNY 通貨切替、結果コピー・共有リンクに対応した無料ツールです。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算">
+  <meta property="og:description" content="分割買付の平均取得単価と手数料・税金込みの損益分岐点(BEP)、現在値の評価損益を即計算。目標単価までに必要な追加購入株数も逆算します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算">
+  <meta name="twitter:description" content="分割買付の平均取得単価と手数料・税金込みの損益分岐点(BEP)、現在値の評価損益を即計算。目標単価までに必要な追加購入株数も逆算します。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "株式ナンピン買い・平均取得単価計算機",
+  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/",
+  "description": "買付価格と数量を回数ごとに入力すると、ナンピン後の平均取得単価、買付手数料と売却手数料・税金を反映した損益分岐点(BEP)、現在値に対する評価損益・損益率をすぐに計算。目標平均単価までに必要な追加購入株数・金額の逆算、小数株、最大20回の分割買付、KRW/USD/JPY/CNY 通貨切替、結果コピー・共有リンクに対応した無料ツールです。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ナンピン後の平均取得単価はどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "平均取得単価 = 合計買付額 ÷ 合計保有株数です。例として 3,200円で100株、2,800円で200株買った場合は 880,000円 ÷ 300株 = 2,933.33円になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "手数料と税金を反映した損益分岐点(BEP)はどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BEP = 合計投資額(買付額 + 買付手数料) ÷ (合計保有株数 × (1 − 売却手数料・税金率))です。買付手数料率と売却手数料・税金率を入力すると、実際に損益ゼロになる価格がわかります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "目標平均単価までに必要な追加購入株数はどう求めますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "追加株数 = 現在の株数 × (目標単価 − 現在平均単価) ÷ (追加買付価格 − 目標単価)です。目標単価は現在の平均単価より低く、追加買付価格より高い必要があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "小数株でも計算できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。数量欄に 0.5 や 1.25 などの小数を入力でき、平均単価とBEPにそのまま反映されます。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M8 15V9M12 15V5.5M16 15v-4"/>
+            <path d="M6.5 12.5l3-3 3.5 1.5 5-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">株式ナンピン買い・平均取得単価計算機</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語選択">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ホーム</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト/ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · インストール不要</p>
+        <h1>株式ナンピン買い・平均取得単価計算機</h1>
+        <p class="hero-sub">買付価格と数量を回数ごとに入力すると、<strong>ナンピン後の平均取得単価</strong>と<strong>買付手数料・売却手数料・税金を反映した損益分岐点(BEP)</strong>、現在値に対する評価損益・損益率をすぐに計算。目標平均単価までに必要な追加購入株数・金額も逆算できます。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">入力</h2>
+
+          <div class="field">
+            <span class="field-label" id="lbl-cur">通貨</span>
+            <div class="cur-switch" id="cur-switch" role="group" aria-labelledby="lbl-cur">
+              <button type="button" class="cur-btn" data-cur="KRW">KRW</button>
+              <button type="button" class="cur-btn" data-cur="USD">USD</button>
+              <button type="button" class="cur-btn" data-cur="JPY">JPY</button>
+              <button type="button" class="cur-btn" data-cur="CNY">CNY</button>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="計算モード">
+            <button type="button" class="mode-tab" id="tab-avg" role="tab" aria-selected="true" aria-controls="panel-avg" data-mode="avg">分割買付の平均単価</button>
+            <button type="button" class="mode-tab" id="tab-target" role="tab" aria-selected="false" aria-controls="panel-target" data-mode="target">目標平均単価の逆算</button>
+          </div>
+
+          <section class="mode-panel" id="panel-avg" role="tabpanel" aria-labelledby="tab-avg">
+            <p class="field-help">保有中・追加買付の内容を回数ごとに入力してください。買付価格と数量の両方を入れた行だけが計算に反映され、小数株にも対応しています。</p>
+            <div class="buy-rows" id="buy-rows"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-row">+ 買い増しを追加</button>
+
+            <div class="fee-grid">
+              <div class="field">
+                <label class="field-label" for="in-buyfee">買付手数料率</label>
+                <div class="input-unit">
+                  <input id="in-buyfee" type="number" min="0" max="100" step="0.001" value="0" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-sellfee">売却手数料・税金率</label>
+                <div class="input-unit">
+                  <input id="in-sellfee" type="number" min="0" max="100" step="0.001" value="0" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-help">手数料・税金は任意入力です。例示の値は一般的な目安で、証券会社や市場により異なります。0なら反映しません。</p>
+
+            <div class="field">
+              <label class="field-label" for="in-current">現在値（任意）</label>
+              <div class="input-unit">
+                <input id="in-current" type="number" min="0" step="any" value="2900" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">円</span>
+              </div>
+              <p class="field-help">現在値を入力すると、評価損益・損益率とBEPとの位置関係を表示します。</p>
+            </div>
+          </section>
+
+          <section class="mode-panel" id="panel-target" role="tabpanel" aria-labelledby="tab-target" hidden>
+            <p class="field-help">現在の保有株数・平均単価と追加買付予定価格、目標の平均単価を入力すると、あと何株・いくら買えばよいかを計算します。（手数料・税金は含まない）</p>
+            <div class="field">
+              <label class="field-label" for="in-tqty">現在の保有株数</label>
+              <div class="input-unit">
+                <input id="in-tqty" type="number" min="0" step="any" value="100" inputmode="decimal" autocomplete="off">
+                <span class="unit">株</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tavg">現在の平均取得単価</label>
+              <div class="input-unit">
+                <input id="in-tavg" type="number" min="0" step="any" value="3200" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">円</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tadd">追加買付予定価格</label>
+              <div class="input-unit">
+                <input id="in-tadd" type="number" min="0" step="any" value="2800" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">円</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-ttgt">目標平均単価</label>
+              <div class="input-unit">
+                <input id="in-ttgt" type="number" min="0" step="any" value="3000" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">円</span>
+              </div>
+              <p class="field-help">目標平均単価は現在の平均単価より低く、追加買付予定価格より高い必要があります。</p>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">リセット</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">計算結果</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn" id="btn-link">共有リンクをコピー</button>
+          </div>
+          <p class="result-hint">入力値はこのブラウザにのみ保存され、サーバーには送信されません。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-breakdown">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-breakdown">買付明細と平均取得単価の計算過程</h2>
+            <p class="section-sub">回数ごとの買付金額と比率、平均単価・BEPの計算式を確認できます。</p>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div id="breakdown-body"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">あわせて使いたい無料ツール</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ホーム</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール</strong>
+            <span class="related-desc">株式ナンピン買い・平均取得単価計算機を含むすべての無料ツールをひとつに。登録・インストール不要で、新しいツールを毎日追加しています。</span>
+            <span class="related-cta">ツール一覧を見る →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/ja/">
+            <span class="related-tag">ローン · 返済</span>
+            <strong>ローン利息計算機 — 3つの返済方式を比較</strong>
+            <span class="related-desc">借入額・金利・期間を入力すると、元利均等・元金均等・満期一括の月々返済額と総利息を比較できます。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/ja/">
+            <span class="related-tag">配当 · 銘柄</span>
+            <strong>銘柄別 配当金シミュレーター</strong>
+            <span class="related-desc">銘柄別の税引後月額配当、1回あたり受取額、目標月額配当に必要な投資額を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/ja/">
+            <span class="related-tag">複利 · 投資</span>
+            <strong>複利・積立投資シミュレーター</strong>
+            <span class="related-desc">初期投資額・毎月の積立額・予想年利回りから5・10・20・30年後の予想資産を計算します。</span>
+            <span class="related-cta">シミュレーターを開く →</span>
+          </a>
+          <a class="related-card" href="../../market-chart/ja/">
+            <span class="related-tag">相場チャート</span>
+            <strong>日・週・月・年 インタラクティブ相場チャート</strong>
+            <span class="related-desc">日経平均・米国指数・個別銘柄・金・原油を1日から全期間まで切り替えて見られる無料チャート。</span>
+            <span class="related-cta">チャートを開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>ナンピン後の平均取得単価はどう計算しますか？</summary>
+            <div class="faq-a"><p>平均取得単価 = 合計買付額 ÷ 合計保有株数です。例として 3,200円で100株、2,800円で200株買った場合は 880,000円 ÷ 300株 = 2,933.33円になります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>手数料と税金を反映した損益分岐点(BEP)はどう計算しますか？</summary>
+            <div class="faq-a"><p>BEP = 合計投資額(買付額 + 買付手数料) ÷ (合計保有株数 × (1 − 売却手数料・税金率))です。買付手数料率と売却手数料・税金率を入力すると、実際に損益ゼロになる価格がわかります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>目標平均単価までに必要な追加購入株数はどう求めますか？</summary>
+            <div class="faq-a"><p>追加株数 = 現在の株数 × (目標単価 − 現在平均単価) ÷ (追加買付価格 − 目標単価)です。目標単価は現在の平均単価より低く、追加買付価格より高い必要があります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>小数株でも計算できますか？</summary>
+            <div class="faq-a"><p>はい。数量欄に 0.5 や 1.25 などの小数を入力でき、平均単価とBEPにそのまま反映されます。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提</h2>
+        <ul>
+          <li>平均取得単価 = 合計買付額 ÷ 合計保有株数。数量は小数入力に対応しています。</li>
+          <li>買付手数料 = 合計買付額 × 買付手数料率。合計投資額 = 合計買付額 + 買付手数料。</li>
+          <li>手数料込み平均単価 = 合計投資額 ÷ 合計保有株数。</li>
+          <li>損益分岐点(BEP) = 合計投資額 ÷ (合計保有株数 × (1 − 売却手数料・税金率))。この価格で売ると手数料・税金控除後に投資額と同額になります。</li>
+          <li>評価損益 = 現在値 × 合計保有株数 − 合計投資額。売却時の手数料・税金は「今売る場合」の金額のみに反映します。</li>
+          <li>目標平均単価の逆算は手数料・税金を含まない平均単価で計算します：追加株数 = 現在の株数 × (目標単価 − 現在平均単価) ÷ (追加買付価格 − 目標単価)。</li>
+          <li>初期値と手数料率は一般的な例であり、実際の証券会社・市場の料率とは異なる場合があります。</li>
+          <li>入力値はサーバーに送信されず、このブラウザ(localStorage)と共有リンクにのみ保存されます。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">この計算機は参考用の推定ツールです。実際の平均取得単価・手数料・税金・損益は証券会社や市場の取引ルールにより異なります。投資判断はご自身の責任で行ってください。</p>
+      <p class="footer-meta">© 2026 Web Tools · Cookie・トラッキングなし · すべての計算はブラウザ内で実行されます。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

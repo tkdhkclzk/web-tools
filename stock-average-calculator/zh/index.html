@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-cur="CNY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>股票补仓·均价计算器 — 分批买入均价与盈亏平衡价(BEP) | Web Tools</title>
+  <meta name="description" content="输入每次买入价与数量，即可计算补仓后的平均成本价、含手续费与交易税费的盈亏平衡价(BEP)，以及相对现价的浮动盈亏和收益率。还能反算达到目标均价所需的追加买入股数与金额，支持小数股、最多 20 次分批买入、KRW/USD/JPY/CNY 货币切换、复制结果与分享链接，完全免费。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="股票补仓·均价计算器 — 分批买入均价与盈亏平衡价(BEP)">
+  <meta property="og:description" content="输入每笔买入价与数量，立刻算出补仓后平均成本价、含手续费和税费的盈亏平衡价(BEP)与浮动盈亏，还能反算目标均价所需追加买入股数。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="股票补仓·均价计算器 — 分批买入均价与盈亏平衡价(BEP)">
+  <meta name="twitter:description" content="输入每笔买入价与数量，立刻算出补仓后平均成本价、含手续费和税费的盈亏平衡价(BEP)与浮动盈亏，还能反算目标均价所需追加买入股数。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "股票补仓·均价计算器",
+  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/",
+  "description": "输入每次买入价与数量，即可计算补仓后的平均成本价、含手续费与交易税费的盈亏平衡价(BEP)，以及相对现价的浮动盈亏和收益率。还能反算达到目标均价所需的追加买入股数与金额，支持小数股、最多 20 次分批买入、KRW/USD/JPY/CNY 货币切换、复制结果与分享链接，完全免费。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-Hans",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "补仓后的平均成本价怎么计算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "平均成本价 = 总买入金额 ÷ 总持股数。例如 12.50 元买 1,000 股、10.80 元买 2,000 股，总买入金额 34,100 元 ÷ 3,000 股 = 11.37 元。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "含手续费和税费的盈亏平衡价(BEP)怎么计算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BEP = 总投资额(买入金额 + 买入手续费) ÷ (总持股数 × (1 − 卖出费率%))。填入买入手续费率与卖出手续费+税率后，即可看到真正回本的价格。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "达到目标均价需要追加买入多少股？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "追加股数 = 当前持股数 × (目标均价 − 当前平均价) ÷ (追加买入价 − 目标均价)。目标均价须低于当前平均价并高于追加买入价。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持小数股吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持。数量栏可输入 0.5、1.25 等小数，直接计入平均价与 BEP。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M8 15V9M12 15V5.5M16 15v-4"/>
+            <path d="M6.5 12.5l3-3 3.5 1.5 5-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">股票补仓·均价计算器</span>
+          <span class="brand-tagline">Web Tools · 免费网页工具</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="语言选择">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../zh/">← 首页</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="切换浅色/深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">免费 · 无需注册 · 无需安装</p>
+        <h1>股票补仓·均价计算器</h1>
+        <p class="hero-sub">逐笔输入买入价和数量，即可计算<strong>补仓后的平均成本价</strong>、<strong>含手续费与交易税费的盈亏平衡价(BEP)</strong>，以及相对现价的浮动盈亏和收益率。还能反算达到目标均价所需的追加买入股数与金额。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">输入参数</h2>
+
+          <div class="field">
+            <span class="field-label" id="lbl-cur">货币</span>
+            <div class="cur-switch" id="cur-switch" role="group" aria-labelledby="lbl-cur">
+              <button type="button" class="cur-btn" data-cur="KRW">KRW</button>
+              <button type="button" class="cur-btn" data-cur="USD">USD</button>
+              <button type="button" class="cur-btn" data-cur="JPY">JPY</button>
+              <button type="button" class="cur-btn" data-cur="CNY">CNY</button>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="计算模式">
+            <button type="button" class="mode-tab" id="tab-avg" role="tab" aria-selected="true" aria-controls="panel-avg" data-mode="avg">分批买入均价</button>
+            <button type="button" class="mode-tab" id="tab-target" role="tab" aria-selected="false" aria-controls="panel-target" data-mode="target">目标均价反算</button>
+          </div>
+
+          <section class="mode-panel" id="panel-avg" role="tabpanel" aria-labelledby="tab-avg">
+            <p class="field-help">逐次输入持有或追加买入的记录。只有同时填入买入价和数量的行才计入计算，支持小数股。</p>
+            <div class="buy-rows" id="buy-rows"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-row">+ 添加买入</button>
+
+            <div class="fee-grid">
+              <div class="field">
+                <label class="field-label" for="in-buyfee">买入手续费率</label>
+                <div class="input-unit">
+                  <input id="in-buyfee" type="number" min="0" max="100" step="0.001" value="0.025" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-sellfee">卖出手续费·税率</label>
+                <div class="input-unit">
+                  <input id="in-sellfee" type="number" min="0" max="100" step="0.001" value="0.08" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-help">手续费和税费为选填。示例值仅供参考，不同券商和市场有所不同，请自行确认。填 0 表示不计入。</p>
+
+            <div class="field">
+              <label class="field-label" for="in-current">当前价格（选填）</label>
+              <div class="input-unit">
+                <input id="in-current" type="number" min="0" step="any" value="11.2" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">元</span>
+              </div>
+              <p class="field-help">输入当前价格后显示浮动盈亏、收益率以及与 BEP 的距离。</p>
+            </div>
+          </section>
+
+          <section class="mode-panel" id="panel-target" role="tabpanel" aria-labelledby="tab-target" hidden>
+            <p class="field-help">输入当前持股数、平均价和追加买入价，再填入目标均价，即可算出还需买入多少股、多少金额。（不含手续费和税费）</p>
+            <div class="field">
+              <label class="field-label" for="in-tqty">当前持股数</label>
+              <div class="input-unit">
+                <input id="in-tqty" type="number" min="0" step="any" value="1000" inputmode="decimal" autocomplete="off">
+                <span class="unit">股</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tavg">当前平均价</label>
+              <div class="input-unit">
+                <input id="in-tavg" type="number" min="0" step="any" value="12.5" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">元</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tadd">追加买入价</label>
+              <div class="input-unit">
+                <input id="in-tadd" type="number" min="0" step="any" value="10.8" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">元</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-ttgt">目标均价</label>
+              <div class="input-unit">
+                <input id="in-ttgt" type="number" min="0" step="any" value="11.65" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">元</span>
+              </div>
+              <p class="field-help">目标均价须低于当前平均价，并高于追加买入价。</p>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">重置</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">计算结果</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">复制结果</button>
+            <button type="button" class="btn" id="btn-link">复制分享链接</button>
+          </div>
+          <p class="result-hint">输入的值只保存在本浏览器，不会上传到服务器。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-breakdown">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-breakdown">买入明细与均价计算过程</h2>
+            <p class="section-sub">查看每次买入金额与占比，以及平均价、BEP 的计算公式。</p>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div id="breakdown-body"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">搭配使用的免费工具</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../zh/">
+            <span class="related-tag">Web Tools 首页</span>
+            <strong>免费网页工具首页 — 计算器·转换器合集</strong>
+            <span class="related-desc">在这里集中查看包括股票补仓·均价计算器在内的全部免费工具。无需注册和安装，每天都有新工具上线。</span>
+            <span class="related-cta">查看全部工具 →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/zh/">
+            <span class="related-tag">贷款 · 还款</span>
+            <strong>贷款利息计算器 — 3种还款方式对比</strong>
+            <span class="related-desc">输入本金、利率和期限，对比等额本息、等额本金、到期还本的月供和总利息，支持提前还款模拟与还款计划表。</span>
+            <span class="related-cta">打开计算器 →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/en/">
+            <span class="related-tag">股息 · 个股 (EN)</span>
+            <strong>个股预期股息计算器 (EN)</strong>
+            <span class="related-desc">计算个股与 ETF 的税后月股息、单次派息金额与目标月股息所需投资额。</span>
+            <span class="related-cta">打开计算器 →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">复利 · 定投 (EN)</span>
+            <strong>复利 · 定投投资模拟器 (EN)</strong>
+            <span class="related-desc">输入初始投资、每月定投和年化收益率，计算 5/10/20/30 年后的预计资产。</span>
+            <span class="related-cta">打开模拟器 →</span>
+          </a>
+          <a class="related-card" href="../../market-chart/en/">
+            <span class="related-tag">行情图表 (EN)</span>
+            <strong>交互式行情图表 (EN)</strong>
+            <span class="related-desc">在 1 日、1 周、1 月、1 年、5 年至全期间之间切换查看全球指数、个股、黄金与油价走势。</span>
+            <span class="related-cta">打开图表 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>补仓后的平均成本价怎么计算？</summary>
+            <div class="faq-a"><p>平均成本价 = 总买入金额 ÷ 总持股数。例如 12.50 元买 1,000 股、10.80 元买 2,000 股，总买入金额 34,100 元 ÷ 3,000 股 = 11.37 元。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>含手续费和税费的盈亏平衡价(BEP)怎么计算？</summary>
+            <div class="faq-a"><p>BEP = 总投资额(买入金额 + 买入手续费) ÷ (总持股数 × (1 − 卖出费率%))。填入买入手续费率与卖出手续费+税率后，即可看到真正回本的价格。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>达到目标均价需要追加买入多少股？</summary>
+            <div class="faq-a"><p>追加股数 = 当前持股数 × (目标均价 − 当前平均价) ÷ (追加买入价 − 目标均价)。目标均价须低于当前平均价并高于追加买入价。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>支持小数股吗？</summary>
+            <div class="faq-a"><p>支持。数量栏可输入 0.5、1.25 等小数，直接计入平均价与 BEP。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">计算说明</h2>
+        <ul>
+          <li>平均成本价 = 总买入金额 ÷ 总持股数，数量支持小数。</li>
+          <li>买入手续费 = 总买入金额 × 买入手续费率；总投资额 = 总买入金额 + 买入手续费。</li>
+          <li>含手续费平均价 = 总投资额 ÷ 总持股数。</li>
+          <li>盈亏平衡价(BEP) = 总投资额 ÷ (总持股数 × (1 − 卖出费率%))，按该价格卖出并扣除手续费和税费后正好回本。</li>
+          <li>浮动盈亏 = 现价 × 总持股数 − 总投资额；卖出费用只计入“现在卖出”的金额。</li>
+          <li>目标均价反算按不含手续费和税费的平均价计算：追加股数 = 当前股数 × (目标均价 − 当前平均价) ÷ (追加买入价 − 目标均价)。</li>
+          <li>默认示例值和费率仅为一般示例，可能与实际券商和市场的费率不同。</li>
+          <li>输入的值不会发送到服务器，只保存在本浏览器(localStorage)和分享链接中。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">本计算器仅供估算参考，实际均价、手续费、税费和盈亏会因券商与市场交易规则而不同。投资决策的责任由投资者本人承担。</p>
+      <p class="footer-meta">© 2026 Web Tools · 无 Cookie·无追踪 · 所有计算仅在浏览器中完成。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

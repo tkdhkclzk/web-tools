@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko" data-cur="KRW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP) | Web Tools</title>
+  <meta name="description" content="매수가와 수량을 회차별로 입력하면 물타기 후 평단가와 수수료·거래세를 반영한 손익분기점(BEP), 현재가 대비 평가손익·수익률을 바로 계산합니다. 목표 평단가까지 필요한 추가 매수 수량·금액 역산, 소수점 주식, 최대 20회 분할 매수, KRW/USD/JPY/CNY 통화 전환, 결과 복사·공유 링크까지 무료.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP)">
+  <meta property="og:description" content="여러 번 분할 매수한 평단가와 수수료·세금 반영 BEP, 현재가 평가손익을 즉시 계산. 목표 평단가까지 필요한 추가 매수량도 역산합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP)">
+  <meta name="twitter:description" content="여러 번 분할 매수한 평단가와 수수료·세금 반영 BEP, 현재가 평가손익을 즉시 계산. 목표 평단가까지 필요한 추가 매수량도 역산합니다.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "주식 물타기·평단가 계산기",
+  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/",
+  "description": "매수가와 수량을 회차별로 입력하면 물타기 후 평단가와 수수료·거래세를 반영한 손익분기점(BEP), 현재가 대비 평가손익·수익률을 바로 계산합니다. 목표 평단가까지 필요한 추가 매수 수량·금액 역산, 소수점 주식, 최대 20회 분할 매수, KRW/USD/JPY/CNY 통화 전환, 결과 복사·공유 링크까지 무료.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "물타기 평단가는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "평단가 = 총 매입금액 ÷ 총 보유 수량입니다. 예를 들어 70,000원에 10주, 60,000원에 20주를 샀다면 총 매입금액 1,900,000원 ÷ 30주 = 63,333.33원이 새 평단가입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수수료와 거래세를 반영한 손익분기점(BEP)은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BEP = 총 투자금(매입금액 + 매수 수수료) ÷ (보유 수량 × (1 − 매도 수수료·세금률))입니다. 매수 수수료율과 매도 수수료·세금률을 입력하면 실제로 본전이 되는 가격을 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "목표 평단가까지 필요한 추가 매수 수량은 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "추가 수량 = 현재 보유 수량 × (목표 평단가 − 현재 평단가) ÷ (추가 매수가 − 목표 평단가)입니다. 목표 평단가는 현재 평단가보다 낮고 추가 매수가보다 높아야 계산할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소수점 주식도 계산할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 수량 입력란에 0.5주, 1.25주처럼 소수점을 입력하면 그대로 반영해 평단가와 BEP를 계산합니다."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M4 19V5"/>
+            <path d="M8 15V9M12 15V5.5M16 15v-4"/>
+            <path d="M6.5 12.5l3-3 3.5 1.5 5-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">주식 물타기·평단가 계산기</span>
+          <span class="brand-tagline">Web Tools · 무료 웹 도구</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="언어 선택">
+          <a href="./" class="is-active" aria-current="page" lang="ko" hreflang="ko">KO</a>
+          <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+          <a href="ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../">← 허브</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="라이트/다크 테마 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">무료 · 가입 불필요 · 설치 불필요</p>
+        <h1>주식 물타기·평단가 계산기</h1>
+        <p class="hero-sub">매수가와 수량을 회차별로 입력하면 <strong>물타기 후 평단가</strong>와 <strong>수수료·거래세를 반영한 손익분기점(BEP)</strong>, 현재가 대비 평가손익·수익률을 바로 계산합니다. 목표 평단가까지 필요한 추가 매수 수량·금액도 역산해 드려요.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">계산 입력</h2>
+
+          <div class="field">
+            <span class="field-label" id="lbl-cur">통화</span>
+            <div class="cur-switch" id="cur-switch" role="group" aria-labelledby="lbl-cur">
+              <button type="button" class="cur-btn" data-cur="KRW">KRW</button>
+              <button type="button" class="cur-btn" data-cur="USD">USD</button>
+              <button type="button" class="cur-btn" data-cur="JPY">JPY</button>
+              <button type="button" class="cur-btn" data-cur="CNY">CNY</button>
+            </div>
+          </div>
+
+          <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="계산 모드">
+            <button type="button" class="mode-tab" id="tab-avg" role="tab" aria-selected="true" aria-controls="panel-avg" data-mode="avg">분할 매수 평단가</button>
+            <button type="button" class="mode-tab" id="tab-target" role="tab" aria-selected="false" aria-controls="panel-target" data-mode="target">목표 평단가 역산</button>
+          </div>
+
+          <section class="mode-panel" id="panel-avg" role="tabpanel" aria-labelledby="tab-avg">
+            <p class="field-help">보유 중이거나 추가 매수할 내역을 회차별로 입력하세요. 매수가와 수량을 함께 넣은 행만 계산에 반영되며, 소수점 수량도 입력할 수 있습니다.</p>
+            <div class="buy-rows" id="buy-rows"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-row">+ 매수 추가</button>
+
+            <div class="fee-grid">
+              <div class="field">
+                <label class="field-label" for="in-buyfee">매수 수수료율</label>
+                <div class="input-unit">
+                  <input id="in-buyfee" type="number" min="0" max="100" step="0.001" value="0.015" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-sellfee">매도 수수료·세금율</label>
+                <div class="input-unit">
+                  <input id="in-sellfee" type="number" min="0" max="100" step="0.001" value="0.18" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-help">수수료·세금은 선택 입력이에요. 예시 값은 일반적인 예시이며 증권사·시장마다 다르니 확인하세요. 0이면 반영하지 않아요.</p>
+
+            <div class="field">
+              <label class="field-label" for="in-current">현재가 (선택)</label>
+              <div class="input-unit">
+                <input id="in-current" type="number" min="0" step="any" value="64000" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">원</span>
+              </div>
+              <p class="field-help">현재가를 입력하면 평가손익·수익률과 BEP 대비 위치를 보여드려요.</p>
+            </div>
+          </section>
+
+          <section class="mode-panel" id="panel-target" role="tabpanel" aria-labelledby="tab-target" hidden>
+            <p class="field-help">지금 보유한 수량·평단가와 추가 매수 예정가를 넣고, 원하는 목표 평단가를 입력하면 몇 주·얼마를 더 사야 하는지 계산해 드려요. (수수료·세금 제외 기준)</p>
+            <div class="field">
+              <label class="field-label" for="in-tqty">현재 보유 수량</label>
+              <div class="input-unit">
+                <input id="in-tqty" type="number" min="0" step="any" value="10" inputmode="decimal" autocomplete="off">
+                <span class="unit">주</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tavg">현재 평단가</label>
+              <div class="input-unit">
+                <input id="in-tavg" type="number" min="0" step="any" value="70000" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-tadd">추가 매수 예정가</label>
+              <div class="input-unit">
+                <input id="in-tadd" type="number" min="0" step="any" value="60000" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="in-ttgt">목표 평단가</label>
+              <div class="input-unit">
+                <input id="in-ttgt" type="number" min="0" step="any" value="65000" inputmode="decimal" autocomplete="off">
+                <span class="unit js-cur-unit">원</span>
+              </div>
+              <p class="field-help">목표 평단가는 현재 평단가보다 낮고 추가 매수 예정가보다 높아야 계산할 수 있어요.</p>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">초기화</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">결과</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">결과 복사</button>
+            <button type="button" class="btn" id="btn-link">공유 링크 복사</button>
+          </div>
+          <p class="result-hint">입력한 값은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-breakdown">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-breakdown">매수 내역과 평단가 계산 과정</h2>
+            <p class="section-sub">회차별 매입금액과 비중, 평단가·BEP 계산식을 확인할 수 있어요.</p>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div id="breakdown-body"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">함께 쓰면 좋은 무료 도구</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../">
+            <span class="related-tag">Web Tools 허브</span>
+            <strong>무료 웹 도구 허브 — 계산기·변환기 모음</strong>
+            <span class="related-desc">주식 물타기·평단가 계산기를 포함한 모든 무료 도구를 한곳에서. 가입·설치 없이 바로 쓰고, 새로운 도구가 매일 추가됩니다.</span>
+            <span class="related-cta">도구 모아 보기 →</span>
+          </a>
+          <a class="related-card" href="../loan-interest-calculator/">
+            <span class="related-tag">대출 · 상환</span>
+            <strong>대출이자 계산기 — 3가지 상환 방식 비교</strong>
+            <span class="related-desc">원금·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 비교합니다. 중도상환 시뮬레이션과 상환 스케줄까지.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../stock-dividend-calculator/">
+            <span class="related-tag">배당 · 종목</span>
+            <strong>종목별 예상 배당금 계산기</strong>
+            <span class="related-desc">종목별 세후 월배당, 배당 1회 수령액, 금융소득종합과세 비중, 목표 월배당 필요 투자금을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../compound-growth-calculator/">
+            <span class="related-tag">복리 · 투자</span>
+            <strong>복리 · 적립식 투자 시뮬레이터</strong>
+            <span class="related-desc">초기 투자금·월 적립금·연 수익률로 5·10·20·30년 후 예상 자산과 누적 원금, 순수익을 계산합니다.</span>
+            <span class="related-cta">시뮬레이터 열기 →</span>
+          </a>
+          <a class="related-card" href="../market-chart/">
+            <span class="related-tag">시세 차트</span>
+            <strong>일·주·월·년 인터랙티브 시세 차트</strong>
+            <span class="related-desc">코스피·미국 지수·개별 종목·금·유가를 1일부터 전체 기간까지 전환하며 보는 무료 차트.</span>
+            <span class="related-cta">차트 열기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>물타기 평단가는 어떻게 계산하나요?</summary>
+            <div class="faq-a"><p>평단가 = 총 매입금액 ÷ 총 보유 수량입니다. 예를 들어 70,000원에 10주, 60,000원에 20주를 샀다면 총 매입금액 1,900,000원 ÷ 30주 = 63,333.33원이 새 평단가입니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>수수료와 거래세를 반영한 손익분기점(BEP)은 어떻게 계산하나요?</summary>
+            <div class="faq-a"><p>BEP = 총 투자금(매입금액 + 매수 수수료) ÷ (보유 수량 × (1 − 매도 수수료·세금률))입니다. 매수 수수료율과 매도 수수료·세금률을 입력하면 실제로 본전이 되는 가격을 보여 줍니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>목표 평단가까지 필요한 추가 매수 수량은 어떻게 구하나요?</summary>
+            <div class="faq-a"><p>추가 수량 = 현재 보유 수량 × (목표 평단가 − 현재 평단가) ÷ (추가 매수가 − 목표 평단가)입니다. 목표 평단가는 현재 평단가보다 낮고 추가 매수가보다 높아야 계산할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>소수점 주식도 계산할 수 있나요?</summary>
+            <div class="faq-a"><p>네. 수량 입력란에 0.5주, 1.25주처럼 소수점을 입력하면 그대로 반영해 평단가와 BEP를 계산합니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">계산 가정</h2>
+        <ul>
+          <li>평단가 = 총 매입금액 ÷ 총 보유 수량. 수량은 소수점 입력을 지원합니다.</li>
+          <li>매수 수수료 = 총 매입금액 × 매수 수수료율. 총 투자금 = 총 매입금액 + 매수 수수료.</li>
+          <li>수수료 포함 평단가 = 총 투자금 ÷ 총 보유 수량.</li>
+          <li>손익분기점(BEP) = 총 투자금 ÷ (총 보유 수량 × (1 − 매도 수수료·세금률)). 이 가격에서 팔면 수수료·세금 차감 후 투자금과 같아집니다.</li>
+          <li>현재가 평가손익 = 현재가 × 총 보유 수량 − 총 투자금. 매도 시 수수료·세금은 "지금 팔면" 금액에만 반영합니다.</li>
+          <li>목표 평단가 역산은 수수료·세금을 제외한 평단가 기준이며, 추가 수량 = 현재 수량 × (목표 평단가 − 현재 평단가) ÷ (추가 매수가 − 목표 평단가)로 계산합니다.</li>
+          <li>기본 예시 값과 수수료율은 일반적인 예시이며 실제 증권사·시장의 수수료·세율과 다를 수 있습니다.</li>
+          <li>입력한 값은 서버로 전송되지 않으며 이 브라우저(localStorage)와 공유 링크에만 담깁니다.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">이 계산기는 참고용 추정 도구이며 실제 평단가·수수료·세금·손익은 증권사와 시장의 거래 규칙에 따라 달라질 수 있습니다. 투자 판단의 책임은 투자자 본인에게 있습니다.</p>
+      <p class="footer-meta">© 2026 Web Tools · 쿠키·추적 없음 · 모든 계산은 브라우저에서만 실행됩니다.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>
