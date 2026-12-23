@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-cur="USD">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Loan Interest Calculator — Compare Annuity, Equal Principal &amp; Bullet Repayment | Web Tools</title>
+  <meta name="description" content="Enter your loan amount, annual interest rate and term to compare monthly payments, total interest and total repayment across three repayment methods: annuity, equal principal and interest-only bullet. Includes a grace period, prepayment simulation, yearly and monthly amortization schedules, CSV download and shareable links — free, no sign-up.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Loan Interest Calculator — Compare 3 Repayment Methods">
+  <meta property="og:description" content="Enter amount, rate and term to compare annuity, equal principal and bullet repayment — with grace period, prepayment simulation, CSV and share links.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Loan Interest Calculator — Compare 3 Repayment Methods">
+  <meta name="twitter:description" content="Enter amount, rate and term to compare annuity, equal principal and bullet repayment — with grace period, prepayment simulation, CSV and share links.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Loan Interest Calculator",
+  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/",
+  "description": "Enter your loan amount, annual interest rate and term to compare monthly payments, total interest and total repayment across three repayment methods: annuity, equal principal and interest-only bullet. Includes a grace period, prepayment simulation, yearly and monthly amortization schedules, CSV download and shareable links — free, no sign-up.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between annuity and equal principal repayment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With annuity (equal installment), the total monthly payment (principal + interest) stays the same: payments start lower, the principal falls slowly and total interest is higher. With equal principal, you repay the same amount of principal each month: the first payment is higher, the balance falls faster and total interest is the lowest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the prepayment fee calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool uses a simple fee = prepayment amount × fee rate (e.g. $10,000 × 0.7% = $70). Actual fees depend on the lender, the product and how much of the prepayment is exempt, so check your loan agreement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is bullet repayment used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You pay only interest until maturity and repay the entire principal at the end. Monthly payments are the lowest, but total interest is the highest, so you need a plan to repay the principal at maturity."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3.5" width="16" height="17" rx="3"/>
+            <path d="M8 8.5h8M8 12.5h3.5M8 16h3.5M14 12l3 4M17 12l-3 4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Loan Interest Calculator</span>
+          <span class="brand-tagline">Web Tools · Free online tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · No install</p>
+        <h1>Loan Interest Calculator</h1>
+        <p class="hero-sub">Enter your loan amount, annual interest rate and term to compare <strong>annuity · equal principal · bullet</strong> repayment at a glance — including a grace period and prepayment simulation.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="loan-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Loan terms</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-principal">Loan amount</label>
+            <div class="input-unit">
+              <input id="in-principal" type="number" min="0" step="1000" value="300000" inputmode="numeric" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+            <div class="chips" role="group" aria-label="Loan amount">
+              <button type="button" class="chip" data-principal="10000">$10k</button>
+              <button type="button" class="chip" data-principal="50000">$50k</button>
+              <button type="button" class="chip" data-principal="100000">$100k</button>
+              <button type="button" class="chip" data-principal="300000">$300k</button>
+            </div>
+            <input id="in-principal-range" type="range" min="0" max="2000000" step="5000" value="300000" aria-label="Loan amount">
+            <p class="field-help" id="out-principal-help"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">Annual interest rate (%)</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="4" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="Annual interest rate (%)">
+              <button type="button" class="chip" data-rate="3">3.0%</button>
+              <button type="button" class="chip" data-rate="4">4.0%</button>
+              <button type="button" class="chip" data-rate="5">5.0%</button>
+              <button type="button" class="chip" data-rate="6">6.0%</button>
+            </div>
+            <input id="in-rate-range" type="range" min="0" max="15" step="0.1" value="4" aria-label="Annual interest rate (%)">
+            <p class="field-help">Example rates for reference only — actual rates depend on the lender and your credit.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-term">Loan term</label>
+            <div class="seg" role="radiogroup" aria-label="Loan term">
+              <label class="seg-opt"><input type="radio" name="term-unit" value="years" checked><span>Years</span></label>
+              <label class="seg-opt"><input type="radio" name="term-unit" value="months"><span>Months</span></label>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-term" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" autocomplete="off">
+              <span class="unit">years</span>
+            </div>
+            <div class="tabs" role="group" aria-label="Loan term">
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10 years</button>
+              <button type="button" class="tab" data-years="20" aria-pressed="false">20 years</button>
+              <button type="button" class="tab is-active" data-years="30" aria-pressed="true">30 years</button>
+              <button type="button" class="tab" data-years="40" aria-pressed="false">40 years</button>
+            </div>
+            <p class="field-help">You can calculate up to 50 years (600 months).</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-grace">Grace period (interest only)</label>
+              <output class="range-out" id="out-grace" for="in-grace">0 months</output>
+            </div>
+            <div class="input-unit">
+              <input id="in-grace" type="number" min="0" step="1" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit"> months</span>
+            </div>
+            <div class="chips" role="group" aria-label="Grace period (interest only)">
+              <button type="button" class="chip" data-grace="0">0</button>
+              <button type="button" class="chip" data-grace="6">6 mo</button>
+              <button type="button" class="chip" data-grace="12">12 mo</button>
+              <button type="button" class="chip" data-grace="24">24 mo</button>
+              <button type="button" class="chip" data-grace="36">36 mo</button>
+            </div>
+            <input id="in-grace-range" type="range" min="0" max="120" step="1" value="0" aria-label="Grace period (interest only)">
+            <p class="field-help">During the grace period you pay interest only. With bullet repayment, only interest is paid until maturity regardless of the grace period.</p>
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">Prepayment simulation</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-prepay">
+                <input type="checkbox" id="opt-prepay">
+                <span class="opt-text"><strong>Include prepayment</strong><em>Calculates interest saved and term shortened, including the prepayment fee.</em></span>
+              </label>
+            </div>
+            <div id="prepay-fields" class="is-disabled">
+              <div class="prepay-grid">
+                <div class="field">
+                  <label class="field-label" for="in-prepay-month">At month</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-month" type="number" min="1" step="1" value="12" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit"> months</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-amount">Prepayment amount</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-amount" type="number" min="0" step="1000" value="30000" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">$</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-fee">Fee rate</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-fee" type="number" min="0" max="20" step="0.1" value="0.7" inputmode="decimal" autocomplete="off" disabled>
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="field-help">Month is counted from loan start. Fee = prepayment amount × fee rate. Actual fees vary by lender and product — check your loan agreement.</p>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+              
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">Summary</h2>
+          <div id="summary-body"></div>
+          <div id="prepay-result" hidden></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn" id="btn-link">Copy share link</button>
+          </div>
+          <p class="result-hint">Your inputs stay in this browser only and are never sent to a server.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">Compare the 3 repayment methods</h2>
+            <p class="section-sub">Click a card to switch the summary and amortization schedule to that method.</p>
+          </div>
+        </div>
+        <div class="method-grid" id="method-cards"></div>
+        <div class="table-grid">
+          <div class="sub-card">
+            <h3 class="sub-title">Method comparison table</h3>
+            <div id="cmp-table"></div>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-title">Selected method details</h3>
+            <div id="detail-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-charts">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-charts">Compare with charts</h2>
+            <p class="section-sub">Bars show total repayment (principal + interest); lines show the remaining balance over time.</p>
+          </div>
+        </div>
+        <div class="chart-two">
+          <div class="chart-box">
+            <h3>Total repayment (principal + interest)</h3>
+            <p class="chart-note">A longer bar means a larger total repayment.</p>
+            <div class="bar-chart" id="bar-chart" role="group" aria-label="Stacked bar chart comparing total repayment across the three methods"></div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-principal"></span>Principal</span>
+              <span class="legend-item"><span class="dot dot-profit"></span>Interest</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <h3>Remaining balance over time</h3>
+            <p class="chart-note">When prepayment is on, the dashed line shows the remaining balance for the selected method after prepayment.</p>
+            <div class="line-wrap">
+              <svg id="line-chart" class="line-svg" viewBox="0 0 640 300" role="img" aria-label="Line chart of remaining balance over time for the three repayment methods"></svg>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-annuity"></span>Annuity</span>
+              <span class="legend-item"><span class="dot dot-equal"></span>Equal principal</span>
+              <span class="legend-item"><span class="dot dot-bullet"></span>Bullet</span>
+              <span class="legend-item" id="legend-prepay" hidden><span class="dot dot-prepay"></span>With prepayment</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-sched">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-sched">Yearly · monthly amortization schedule</h2>
+            <p class="section-sub">View the schedule for the selected method by year or month, and download it as CSV.</p>
+          </div>
+        </div>
+        <div class="sched-controls">
+          <div class="sched-group">
+            <span class="sched-group-label">Method</span>
+            <div class="seg seg-auto" role="radiogroup" aria-label="Method">
+              <label class="seg-opt"><input type="radio" name="sched-method" value="annuity" checked><span>Annuity</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="equal"><span>Equal principal</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="bullet"><span>Bullet</span></label>
+            </div>
+          </div>
+          <div class="sched-group">
+            <div class="seg seg-auto" role="radiogroup" aria-label="View">
+              <label class="seg-opt"><input type="radio" name="sched-view" value="year" checked><span>Yearly</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-view" value="month"><span>Monthly</span></label>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-csv">Download CSV</button>
+          </div>
+        </div>
+        <details class="sched-details" open>
+          <summary>Collapse / expand schedule table</summary>
+          <div class="sched-body">
+            <p class="sched-meta" id="schedule-meta"></p>
+            <div id="schedule-table"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">More free tools</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free Web Tools Hub — Calculators &amp; Converters</strong>
+            <span class="related-desc">All free tools in one place, including the Loan Interest Calculator. No sign-up or install — new tools are added every day.</span>
+            <span class="related-cta">Browse all tools →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/en/">
+            <span class="related-tag">Dividend · Loan</span>
+            <strong>Dividend ETF · Loan Interest Cash Flow Calculator</strong>
+            <span class="related-desc">Estimate after-tax monthly dividend income, the net cash flow after loan interest, and the financial income tax threshold.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/en/">
+            <span class="related-tag">Dividend · Stocks</span>
+            <strong>Stock Dividend Calculator</strong>
+            <span class="related-desc">Estimate after-tax monthly dividends, per-payment income and the investment needed for a target monthly dividend.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">Compound · Invest</span>
+            <strong>Compound Growth Calculator</strong>
+            <span class="related-desc">Enter an initial investment, monthly contribution and annual return to project assets after 5, 10, 20 and 30 years.</span>
+            <span class="related-cta">Open simulator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is the difference between annuity and equal principal repayment?</summary>
+            <div class="faq-a"><p>With annuity (equal installment), the total monthly payment (principal + interest) stays the same: payments start lower, the principal falls slowly and total interest is higher. With equal principal, you repay the same amount of principal each month: the first payment is higher, the balance falls faster and total interest is the lowest.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How is the prepayment fee calculated?</summary>
+            <div class="faq-a"><p>This tool uses a simple fee = prepayment amount × fee rate (e.g. $10,000 × 0.7% = $70). Actual fees depend on the lender, the product and how much of the prepayment is exempt, so check your loan agreement.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>When is bullet repayment used?</summary>
+            <div class="faq-a"><p>You pay only interest until maturity and repay the entire principal at the end. Monthly payments are the lowest, but total interest is the highest, so you need a plan to repay the principal at maturity.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">Calculation assumptions</h2>
+        <ul>
+          <li>Monthly rate = annual rate ÷ 12; the term is calculated in months.</li>
+          <li>Annuity: monthly payment = P × i ÷ (1 − (1 + i)<sup>−n</sup>) (i = monthly rate, n = total months − grace months). During the grace period only P × i is paid.</li>
+          <li>Equal principal: monthly principal = P ÷ n; interest is the remaining balance × i each month.</li>
+          <li>Bullet: interest of remaining balance × i until maturity, then the principal is repaid in full.</li>
+          <li>Prepayment: the prepayment amount is subtracted from the balance at that month and the loan is recalculated with the same method. Annuity and equal principal keep the monthly payment/principal and shorten the term; bullet keeps the maturity. Fee = prepayment amount × fee rate.</li>
+          <li>Small differences are possible due to the lender's rounding and day-count conventions.</li>
+          <li>Your inputs are never sent to a server; they stay in this browser (localStorage) and in the share link.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is for estimation only. Actual interest, fees and payments depend on your lender's agreement and calculation method.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · All calculations run in your browser.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

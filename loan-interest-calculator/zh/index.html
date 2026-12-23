@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-cur="CNY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>贷款利息计算器 — 等额本息·等额本金·到期还本对比 | Web Tools</title>
+  <meta name="description" content="输入贷款本金、年利率和期限，一眼对比等额本息、等额本金、到期还本三种还款方式的月供、总利息和总还款额。支持宽限期、提前还款模拟、按月/按年还款计划表、CSV 下载和链接分享，完全免费。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="贷款利息计算器 — 三种还款方式一眼对比">
+  <meta property="og:description" content="输入本金、利率和期限，对比等额本息·等额本金·到期还本的月供与总利息。支持宽限期、提前还款、CSV 和链接分享。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="贷款利息计算器 — 三种还款方式一眼对比">
+  <meta name="twitter:description" content="输入本金、利率和期限，对比等额本息·等额本金·到期还本的月供与总利息。支持宽限期、提前还款、CSV 和链接分享。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "贷款利息计算器",
+  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/",
+  "description": "输入贷款本金、年利率和期限，一眼对比等额本息、等额本金、到期还本三种还款方式的月供、总利息和总还款额。支持宽限期、提前还款模拟、按月/按年还款计划表、CSV 下载和链接分享，完全免费。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-Hans",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "等额本息和等额本金有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "等额本息是每月还款总额（本金+利息）相同，前期压力较小，但本金下降较慢，总利息更多。等额本金是每月偿还相同本金，首月月供较高，但剩余本金下降更快，总利息最少。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "提前还款手续费怎么算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本工具按“手续费 = 提前还款金额 × 手续费率”简单计算（例：10 万元 × 0.7% = 700 元）。实际手续费因产品、还款时点和免收额度而异，请以贷款合同为准。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "到期还本适合什么情况？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "到期前只付利息、到期一次性归还本金。每月负担最小，但总利息最多，需要提前安排好到期时的本金偿还计划。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3.5" width="16" height="17" rx="3"/>
+            <path d="M8 8.5h8M8 12.5h3.5M8 16h3.5M14 12l3 4M17 12l-3 4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">贷款利息计算器</span>
+          <span class="brand-tagline">Web Tools · 免费在线工具</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="语言选择">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../zh/">← 首页</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="切换浅色/深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">免费 · 无需注册 · 无需安装</p>
+        <h1>贷款利息计算器</h1>
+        <p class="hero-sub">输入贷款本金、年利率和期限，一眼对比<strong>等额本息 · 等额本金 · 到期还本</strong>三种还款方式的月供、总利息和总还款额，并支持宽限期与提前还款模拟。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="loan-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">贷款条件</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-principal">贷款本金</label>
+            <div class="input-unit">
+              <input id="in-principal" type="number" min="0" step="10000" value="1000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">元</span>
+            </div>
+            <div class="chips" role="group" aria-label="贷款本金">
+              <button type="button" class="chip" data-principal="100000">10万</button>
+              <button type="button" class="chip" data-principal="500000">50万</button>
+              <button type="button" class="chip" data-principal="1000000">100万</button>
+              <button type="button" class="chip" data-principal="3000000">300万</button>
+            </div>
+            <input id="in-principal-range" type="range" min="0" max="20000000" step="50000" value="1000000" aria-label="贷款本金">
+            <p class="field-help" id="out-principal-help"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">年利率</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="4" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="年利率">
+              <button type="button" class="chip" data-rate="3">3.0%</button>
+              <button type="button" class="chip" data-rate="4">4.0%</button>
+              <button type="button" class="chip" data-rate="5">5.0%</button>
+              <button type="button" class="chip" data-rate="6">6.0%</button>
+            </div>
+            <input id="in-rate-range" type="range" min="0" max="15" step="0.1" value="4" aria-label="年利率">
+            <p class="field-help">利率仅为参考示例，实际利率因产品和信用情况而异。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-term">贷款期限</label>
+            <div class="seg" role="radiogroup" aria-label="贷款期限">
+              <label class="seg-opt"><input type="radio" name="term-unit" value="years" checked><span>年</span></label>
+              <label class="seg-opt"><input type="radio" name="term-unit" value="months"><span>月</span></label>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-term" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" autocomplete="off">
+              <span class="unit">年</span>
+            </div>
+            <div class="tabs" role="group" aria-label="贷款期限">
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10年</button>
+              <button type="button" class="tab" data-years="20" aria-pressed="false">20年</button>
+              <button type="button" class="tab is-active" data-years="30" aria-pressed="true">30年</button>
+              <button type="button" class="tab" data-years="40" aria-pressed="false">40年</button>
+            </div>
+            <p class="field-help">最长可计算 50 年（600 个月）。</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-grace">宽限期（只还利息）</label>
+              <output class="range-out" id="out-grace" for="in-grace">0个月</output>
+            </div>
+            <div class="input-unit">
+              <input id="in-grace" type="number" min="0" step="1" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">个月</span>
+            </div>
+            <div class="chips" role="group" aria-label="宽限期（只还利息）">
+              <button type="button" class="chip" data-grace="0">0个月</button>
+              <button type="button" class="chip" data-grace="6">6个月</button>
+              <button type="button" class="chip" data-grace="12">12个月</button>
+              <button type="button" class="chip" data-grace="24">24个月</button>
+              <button type="button" class="chip" data-grace="36">36个月</button>
+            </div>
+            <input id="in-grace-range" type="range" min="0" max="120" step="1" value="0" aria-label="宽限期（只还利息）">
+            <p class="field-help">宽限期内不还本金，只付利息。到期还本方式无论是否设置宽限期，到期前都只付利息。</p>
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">提前还款模拟</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-prepay">
+                <input type="checkbox" id="opt-prepay">
+                <span class="opt-text"><strong>计入提前还款</strong><em>计算含提前还款手续费的节省利息与缩短期限。</em></span>
+              </label>
+            </div>
+            <div id="prepay-fields" class="is-disabled">
+              <div class="prepay-grid">
+                <div class="field">
+                  <label class="field-label" for="in-prepay-month">时点</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-month" type="number" min="1" step="1" value="12" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">个月</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-amount">提前还款金额</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-amount" type="number" min="0" step="10000" value="100000" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">元</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-fee">手续费率</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-fee" type="number" min="0" max="20" step="0.1" value="0.7" inputmode="decimal" autocomplete="off" disabled>
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="field-help">时点为贷款发放后经过的月数。手续费 = 提前还款金额 × 手续费率。实际手续费率因银行和产品而异，请以合同为准。</p>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button type="button" class="btn btn-ghost" id="btn-reset">重置</button>
+              <button type="button" class="btn" id="btn-unit">以元显示</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">结果汇总</h2>
+          <div id="summary-body"></div>
+          <div id="prepay-result" hidden></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">复制结果</button>
+            <button type="button" class="btn" id="btn-link">复制分享链接</button>
+          </div>
+          <p class="result-hint">输入的数据只保存在本浏览器中，不会发送到服务器。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">三种还款方式对比</h2>
+            <p class="section-sub">点击卡片，右侧汇总与还款计划表会切换到该方式。</p>
+          </div>
+        </div>
+        <div class="method-grid" id="method-cards"></div>
+        <div class="table-grid">
+          <div class="sub-card">
+            <h3 class="sub-title">方式对比表</h3>
+            <div id="cmp-table"></div>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-title">所选方式详情</h3>
+            <div id="detail-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-charts">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-charts">图表对比</h2>
+            <p class="section-sub">条形图显示总还款额（本金 + 利息）构成，折线图显示剩余本金随时间的走势。</p>
+          </div>
+        </div>
+        <div class="chart-two">
+          <div class="chart-box">
+            <h3>总还款额构成（本金 + 利息）</h3>
+            <p class="chart-note">条形越长，总还款额越高。</p>
+            <div class="bar-chart" id="bar-chart" role="group" aria-label="三种还款方式的总还款额构成条形对比"></div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-principal"></span>本金</span>
+              <span class="legend-item"><span class="dot dot-profit"></span>利息</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <h3>剩余本金走势</h3>
+            <p class="chart-note">开启提前还款后，所选方式的提前还款后剩余本金会以虚线显示。</p>
+            <div class="line-wrap">
+              <svg id="line-chart" class="line-svg" viewBox="0 0 640 300" role="img" aria-label="三种还款方式的剩余本金走势折线图"></svg>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-annuity"></span>等额本息</span>
+              <span class="legend-item"><span class="dot dot-equal"></span>等额本金</span>
+              <span class="legend-item"><span class="dot dot-bullet"></span>到期还本</span>
+              <span class="legend-item" id="legend-prepay" hidden><span class="dot dot-prepay"></span>计入提前还款</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-sched">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-sched">按月 · 按年还款计划表</h2>
+            <p class="section-sub">可按年或按月查看所选方式的还款计划，并下载 CSV。</p>
+          </div>
+        </div>
+        <div class="sched-controls">
+          <div class="sched-group">
+            <span class="sched-group-label">还款方式</span>
+            <div class="seg seg-auto" role="radiogroup" aria-label="还款方式">
+              <label class="seg-opt"><input type="radio" name="sched-method" value="annuity" checked><span>等额本息</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="equal"><span>等额本金</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="bullet"><span>到期还本</span></label>
+            </div>
+          </div>
+          <div class="sched-group">
+            <div class="seg seg-auto" role="radiogroup" aria-label="显示单位">
+              <label class="seg-opt"><input type="radio" name="sched-view" value="year" checked><span>按年</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-view" value="month"><span>按月</span></label>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-csv">下载 CSV</button>
+          </div>
+        </div>
+        <details class="sched-details" open>
+          <summary>收起 / 展开还款计划表</summary>
+          <div class="sched-body">
+            <p class="sched-meta" id="schedule-meta"></p>
+            <div id="schedule-table"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">推荐免费工具</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../zh/">
+            <span class="related-tag">Web Tools 首页</span>
+            <strong>免费网页工具首页 — 计算器·转换器合集</strong>
+            <span class="related-desc">在这里集中查看包括贷款利息计算器在内的全部免费工具。无需注册和安装，每天都有新工具上线。</span>
+            <span class="related-cta">查看全部工具 →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/en/">
+            <span class="related-tag">股息 · 贷款 (EN)</span>
+            <strong>股息 ETF · 贷款利息现金流计算器 (EN)</strong>
+            <span class="related-desc">计算股息 ETF 的税后月收入、扣除贷款利息后的净现金流。</span>
+            <span class="related-cta">打开计算器 →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/en/">
+            <span class="related-tag">股息 · 个股 (EN)</span>
+            <strong>个股预期股息计算器 (EN)</strong>
+            <span class="related-desc">计算个股与 ETF 的税后月股息、单次派息金额与目标月股息所需投资额。</span>
+            <span class="related-cta">打开计算器 →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">复利 · 投资 (EN)</span>
+            <strong>复利 · 定期投资模拟器 (EN)</strong>
+            <span class="related-desc">输入初始投资、每月定投和年化收益率，计算 5/10/20/30 年后的预计资产。</span>
+            <span class="related-cta">打开模拟器 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>等额本息和等额本金有什么区别？</summary>
+            <div class="faq-a"><p>等额本息是每月还款总额（本金+利息）相同，前期压力较小，但本金下降较慢，总利息更多。等额本金是每月偿还相同本金，首月月供较高，但剩余本金下降更快，总利息最少。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>提前还款手续费怎么算？</summary>
+            <div class="faq-a"><p>本工具按“手续费 = 提前还款金额 × 手续费率”简单计算（例：10 万元 × 0.7% = 700 元）。实际手续费因产品、还款时点和免收额度而异，请以贷款合同为准。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>到期还本适合什么情况？</summary>
+            <div class="faq-a"><p>到期前只付利息、到期一次性归还本金。每月负担最小，但总利息最多，需要提前安排好到期时的本金偿还计划。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">计算假设</h2>
+        <ul>
+          <li>月利率 = 年利率 ÷ 12，期限按月份计算。</li>
+          <li>等额本息：月供 = 本金 × i ÷ (1 − (1 + i)<sup>−n</sup>)（i 为月利率，n = 总月数 − 宽限期月数）。宽限期只付剩余本金 × i。</li>
+          <li>等额本金：每月本金 = 本金 ÷ n，利息按每月剩余本金 × i 计算。</li>
+          <li>到期还本：到期前每月支付剩余本金 × i 的利息，到期一次性归还本金。</li>
+          <li>提前还款：在该时点扣除剩余本金后按同一方式重新计算。等额本息、等额本金保持月供/月本金不变以缩短期限，到期还本保持到期日不变。手续费 = 提前还款金额 × 手续费率。</li>
+          <li>实际金融机构的取整和计息天数规则可能造成小额差异。</li>
+          <li>输入的数据不会发送到服务器，只保存在本浏览器（localStorage）和分享链接中。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">本计算器仅供估算参考，实际贷款利息、手续费和还款额以金融机构的合同和计算规则为准。</p>
+      <p class="footer-meta">© 2026 Web Tools · 无 Cookie · 无追踪 · 所有计算均在浏览器内完成。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja" data-cur="JPY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ローン利息計算機 — 元利均等・元金均等・満期一括の3方式を比較 | Web Tools</title>
+  <meta name="description" content="借入額・年利・期間を入力すると、元利均等・元金均等・満期一括（利息のみ）の3つの返済方式の月々返済額・総利息・総返済額をひと目で比較。据置期間、繰上返済シミュレーション、月別・年別返済予定表、CSVダウンロード、リンク共有に対応した無料ツールです。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="ローン利息計算機 — 3つの返済方式をひと目で比較">
+  <meta property="og:description" content="借入額・年利・期間を入力して元利均等・元金均等・満期一括の月々返済額と総利息を比較。据置期間・繰上返済・CSV・リンク共有に対応。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ローン利息計算機 — 3つの返済方式をひと目で比較">
+  <meta name="twitter:description" content="借入額・年利・期間を入力して元利均等・元金均等・満期一括の月々返済額と総利息を比較。据置期間・繰上返済・CSV・リンク共有に対応。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ローン利息計算機",
+  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/",
+  "description": "借入額・年利・期間を入力すると、元利均等・元金均等・満期一括（利息のみ）の3つの返済方式の月々返済額・総利息・総返済額をひと目で比較。据置期間、繰上返済シミュレーション、月別・年別返済予定表、CSVダウンロード、リンク共有に対応した無料ツールです。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "元利均等と元金均等はどう違いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "元利均等は毎月の返済額（元金＋利息）が一定になる方式で、初回の負担が軽い一方、元金の減りが遅く総利息は多くなります。元金均等は毎月同じ元金を返す方式で、初回の返済額は大きくなりますが残高が早く減り、総利息は最も少なくなります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "繰上返済手数料はどう計算されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "この計算機では「手数料 = 繰上返済金額 × 手数料率」で単純計算します（例：100万円 × 0.7% = 7,000円）。実際の手数料は商品・返済時期・免除枠によって異なるため、契約内容をご確認ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "満期一括方式はどんなときに使いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "満期まで利息のみを支払い、満期に元金を一括で返済する方式です。毎月の負担は最も軽いですが総利息は最も多く、満期時の元金返済の計画が必要です。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3.5" width="16" height="17" rx="3"/>
+            <path d="M8 8.5h8M8 12.5h3.5M8 16h3.5M14 12l3 4M17 12l-3 4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ローン利息計算機</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語切替">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ホーム</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト/ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · インストール不要</p>
+        <h1>ローン利息計算機</h1>
+        <p class="hero-sub">借入額・年利・期間を入力すると、<strong>元利均等 · 元金均等 · 満期一括</strong>の月々返済額と総利息をひと目で比較できます。据置期間と繰上返済にも対応。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="loan-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">借入条件</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-principal">借入額</label>
+            <div class="input-unit">
+              <input id="in-principal" type="number" min="0" step="100000" value="30000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+            <div class="chips" role="group" aria-label="借入額">
+              <button type="button" class="chip" data-principal="5000000">500万</button>
+              <button type="button" class="chip" data-principal="10000000">1,000万</button>
+              <button type="button" class="chip" data-principal="30000000">3,000万</button>
+              <button type="button" class="chip" data-principal="50000000">5,000万</button>
+            </div>
+            <input id="in-principal-range" type="range" min="0" max="500000000" step="1000000" value="30000000" aria-label="借入額">
+            <p class="field-help" id="out-principal-help"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">年利 (%)</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="4" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="年利 (%)">
+              <button type="button" class="chip" data-rate="3">3.0%</button>
+              <button type="button" class="chip" data-rate="4">4.0%</button>
+              <button type="button" class="chip" data-rate="5">5.0%</button>
+              <button type="button" class="chip" data-rate="6">6.0%</button>
+            </div>
+            <input id="in-rate-range" type="range" min="0" max="15" step="0.1" value="4" aria-label="年利 (%)">
+            <p class="field-help">市場金利を参考にした例です。実際の金利は商品や信用力によって異なります。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-term">返済期間</label>
+            <div class="seg" role="radiogroup" aria-label="返済期間">
+              <label class="seg-opt"><input type="radio" name="term-unit" value="years" checked><span>年</span></label>
+              <label class="seg-opt"><input type="radio" name="term-unit" value="months"><span>か月</span></label>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-term" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" autocomplete="off">
+              <span class="unit">年</span>
+            </div>
+            <div class="tabs" role="group" aria-label="返済期間">
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10年</button>
+              <button type="button" class="tab" data-years="20" aria-pressed="false">20年</button>
+              <button type="button" class="tab is-active" data-years="30" aria-pressed="true">30年</button>
+              <button type="button" class="tab" data-years="40" aria-pressed="false">40年</button>
+            </div>
+            <p class="field-help">最大50年（600か月）まで計算できます。</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-grace">据置期間（利息のみ）</label>
+              <output class="range-out" id="out-grace" for="in-grace">0か月</output>
+            </div>
+            <div class="input-unit">
+              <input id="in-grace" type="number" min="0" step="1" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">か月</span>
+            </div>
+            <div class="chips" role="group" aria-label="据置期間（利息のみ）">
+              <button type="button" class="chip" data-grace="0">0か月</button>
+              <button type="button" class="chip" data-grace="6">6か月</button>
+              <button type="button" class="chip" data-grace="12">12か月</button>
+              <button type="button" class="chip" data-grace="24">24か月</button>
+              <button type="button" class="chip" data-grace="36">36か月</button>
+            </div>
+            <input id="in-grace-range" type="range" min="0" max="120" step="1" value="0" aria-label="据置期間（利息のみ）">
+            <p class="field-help">据置期間は元金を返さず利息のみを支払います。満期一括方式は据置期間にかかわらず満期まで利息のみです。</p>
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">繰上返済シミュレーション</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-prepay">
+                <input type="checkbox" id="opt-prepay">
+                <span class="opt-text"><strong>繰上返済を反映</strong><em>繰上返済手数料を含めて軽減利息と短縮期間を計算します。</em></span>
+              </label>
+            </div>
+            <div id="prepay-fields" class="is-disabled">
+              <div class="prepay-grid">
+                <div class="field">
+                  <label class="field-label" for="in-prepay-month">時期</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-month" type="number" min="1" step="1" value="12" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">か月</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-amount">返済金額</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-amount" type="number" min="0" step="100000" value="3000000" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">円</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-fee">手数料率</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-fee" type="number" min="0" max="20" step="0.1" value="0.7" inputmode="decimal" autocomplete="off" disabled>
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="field-help">時期はローン実行からの経過月数です。手数料 = 返済金額 × 手数料率。実際の手数料率は金融機関や商品によって異なりますので、契約内容をご確認ください。</p>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button type="button" class="btn btn-ghost" id="btn-reset">リセット</button>
+              <button type="button" class="btn" id="btn-unit">円単位で表示</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">結果サマリー</h2>
+          <div id="summary-body"></div>
+          <div id="prepay-result" hidden></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn" id="btn-link">共有リンクをコピー</button>
+          </div>
+          <p class="result-hint">入力した値はこのブラウザにのみ保存され、サーバーには送信されません。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">3つの返済方式を比較</h2>
+            <p class="section-sub">カードを押すと、右のサマリーと返済予定表がその方式に切り替わります。</p>
+          </div>
+        </div>
+        <div class="method-grid" id="method-cards"></div>
+        <div class="table-grid">
+          <div class="sub-card">
+            <h3 class="sub-title">方式別比較表</h3>
+            <div id="cmp-table"></div>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-title">選択した方式の詳細</h3>
+            <div id="detail-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-charts">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-charts">グラフで比較</h2>
+            <p class="section-sub">棒グラフは総返済額（元金 + 利息）の内訳、折れ線は残高の推移を表します。</p>
+          </div>
+        </div>
+        <div class="chart-two">
+          <div class="chart-box">
+            <h3>総返済額の内訳（元金 + 利息）</h3>
+            <p class="chart-note">棒が長いほど総返済額が多くなります。</p>
+            <div class="bar-chart" id="bar-chart" role="group" aria-label="3つの返済方式の総返済額の内訳を比較する棒グラフ"></div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-principal"></span>元金</span>
+              <span class="legend-item"><span class="dot dot-profit"></span>利息</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <h3>残高の推移</h3>
+            <p class="chart-note">繰上返済をオンにすると、選択した方式の繰上返済後の残高を点線で表示します。</p>
+            <div class="line-wrap">
+              <svg id="line-chart" class="line-svg" viewBox="0 0 640 300" role="img" aria-label="3つの返済方式の残高推移の折れ線グラフ"></svg>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-annuity"></span>元利均等</span>
+              <span class="legend-item"><span class="dot dot-equal"></span>元金均等</span>
+              <span class="legend-item"><span class="dot dot-bullet"></span>満期一括</span>
+              <span class="legend-item" id="legend-prepay" hidden><span class="dot dot-prepay"></span>繰上返済反映</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-sched">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-sched">月別・年別返済予定表</h2>
+            <p class="section-sub">選択した方式の返済予定を年別または月別で確認し、CSVでダウンロードできます。</p>
+          </div>
+        </div>
+        <div class="sched-controls">
+          <div class="sched-group">
+            <span class="sched-group-label">返済方式</span>
+            <div class="seg seg-auto" role="radiogroup" aria-label="返済方式">
+              <label class="seg-opt"><input type="radio" name="sched-method" value="annuity" checked><span>元利均等</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="equal"><span>元金均等</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="bullet"><span>満期一括</span></label>
+            </div>
+          </div>
+          <div class="sched-group">
+            <div class="seg seg-auto" role="radiogroup" aria-label="表示単位">
+              <label class="seg-opt"><input type="radio" name="sched-view" value="year" checked><span>年別</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-view" value="month"><span>月別</span></label>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-csv">CSVダウンロード</button>
+          </div>
+        </div>
+        <details class="sched-details" open>
+          <summary>返済予定表を閉じる / 開く</summary>
+          <div class="sched-body">
+            <p class="sched-meta" id="schedule-meta"></p>
+            <div id="schedule-table"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">あわせて使いたい無料ツール</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ホーム</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール</strong>
+            <span class="related-desc">ローン利息計算機を含むすべての無料ツールをひとつに。登録・インストール不要で、新しいツールを毎日追加しています。</span>
+            <span class="related-cta">ツール一覧を見る →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/ja/">
+            <span class="related-tag">配当 · ローン</span>
+            <strong>配当ETF・ローン利息 キャッシュフロー計算機</strong>
+            <span class="related-desc">配当ETFの税引後月間受取額、ローン利息差引後の純キャッシュフロー、金融所得総合課税の基準を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/ja/">
+            <span class="related-tag">配当 · 銘柄</span>
+            <strong>銘柄別 配当金シミュレーター</strong>
+            <span class="related-desc">銘柄別の税引後月額配当、1回あたり受取額、目標月額配当に必要な投資額を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/ja/">
+            <span class="related-tag">複利 · 投資</span>
+            <strong>複利・積立投資シミュレーター</strong>
+            <span class="related-desc">初期投資額・毎月の積立額・予想年利回りから5・10・20・30年後の予想資産を計算します。</span>
+            <span class="related-cta">シミュレーターを開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>元利均等と元金均等はどう違いますか？</summary>
+            <div class="faq-a"><p>元利均等は毎月の返済額（元金＋利息）が一定になる方式で、初回の負担が軽い一方、元金の減りが遅く総利息は多くなります。元金均等は毎月同じ元金を返す方式で、初回の返済額は大きくなりますが残高が早く減り、総利息は最も少なくなります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>繰上返済手数料はどう計算されますか？</summary>
+            <div class="faq-a"><p>この計算機では「手数料 = 繰上返済金額 × 手数料率」で単純計算します（例：100万円 × 0.7% = 7,000円）。実際の手数料は商品・返済時期・免除枠によって異なるため、契約内容をご確認ください。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>満期一括方式はどんなときに使いますか？</summary>
+            <div class="faq-a"><p>満期まで利息のみを支払い、満期に元金を一括で返済する方式です。毎月の負担は最も軽いですが総利息は最も多く、満期時の元金返済の計画が必要です。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提</h2>
+        <ul>
+          <li>月利 = 年利 ÷ 12、期間は月数で計算します。</li>
+          <li>元利均等：月額返済 = 元金 × i ÷ (1 − (1 + i)<sup>−n</sup>)（i = 月利、n = 全月数 − 据置月数）。据置期間は残高 × i のみを支払います。</li>
+          <li>元金均等：毎月の元金 = 元金 ÷ n、利息は毎月の残高 × i で計算します。</li>
+          <li>満期一括：満期まで残高 × i を利息として支払い、満期に元金を一括返済します。</li>
+          <li>繰上返済：その時点の残高から返済金額を差し引いた後、同じ方式で再計算します。元利均等・元金均等は月額（元金）を維持して期間を短縮し、満期一括は満期を維持します。手数料 = 返済金額 × 手数料率。</li>
+          <li>金融機関の端数処理や日割り計算の方法により、少額の差が生じることがあります。</li>
+          <li>入力した値はサーバーに送信されず、このブラウザ（localStorage）と共有リンクにのみ含まれます。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">この計算機は参考のための概算ツールです。実際の利息・手数料・返済額は金融機関の契約内容や計算方法により異なります。</p>
+      <p class="footer-meta">© 2026 Web Tools · Cookie・追跡なし · すべての計算はブラウザ内で実行されます。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

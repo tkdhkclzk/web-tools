@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko" data-cur="KRW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>대출이자 계산기 — 원리금균등·원금균등·만기일시 비교 | Web Tools</title>
+  <meta name="description" content="대출 원금·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액·총 이자·총 상환액을 한눈에 비교합니다. 거치기간, 중도상환 시뮬레이션, 월별·연도별 상환 스케줄 표, CSV 다운로드, 결과 링크 공유까지 무료로 제공합니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="대출이자 계산기 — 3가지 상환 방식 한눈에 비교">
+  <meta property="og:description" content="원금·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 비교. 거치기간·중도상환·CSV·링크 공유 지원.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="대출이자 계산기 — 3가지 상환 방식 한눈에 비교">
+  <meta name="twitter:description" content="원금·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 비교. 거치기간·중도상환·CSV·링크 공유 지원.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출이자 계산기",
+  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/",
+  "description": "대출 원금·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액·총 이자·총 상환액을 한눈에 비교합니다. 거치기간, 중도상환 시뮬레이션, 월별·연도별 상환 스케줄 표, CSV 다운로드, 결과 링크 공유까지 무료로 제공합니다.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "원리금균등과 원금균등은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원리금균등은 매달 갚는 원금과 이자의 합계(월 상환액)가 같도록 나눈 방식으로 첫 달 부담이 적지만 원금이 천천히 줄어 총 이자가 더 많습니다. 원금균등은 매달 원금을 똑같이 나눠 갚아 첫 달 상환액이 크지만 잔여 원금이 빨리 줄어 총 이자가 가장 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환 수수료는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 수수료 = 중도상환 금액 × 수수료율로 단순 계산합니다(예: 1,000만 원 × 0.7% = 7만 원). 실제 중도상환수수료는 상품·상환 시점·면제 한도에 따라 달라질 수 있으니 대출 약관을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만기일시 방식은 어떤 경우에 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만기까지 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고, 만기에 원금 상환 계획이 필요합니다."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3.5" width="16" height="17" rx="3"/>
+            <path d="M8 8.5h8M8 12.5h3.5M8 16h3.5M14 12l3 4M17 12l-3 4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">대출이자 계산기</span>
+          <span class="brand-tagline">Web Tools · 무료 웹 도구</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="언어 선택">
+          <a href="./" class="is-active" aria-current="page" lang="ko" hreflang="ko">KO</a>
+          <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+          <a href="ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../">← 허브</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="라이트/다크 테마 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">무료 · 가입 불필요 · 설치 불필요</p>
+        <h1>대출이자 계산기</h1>
+        <p class="hero-sub">대출 원금과 연 이자율, 기간을 입력하면 <strong>원리금균등 · 원금균등 · 만기일시</strong> 세 가지 상환 방식의 월 상환액과 총 이자를 한눈에 비교해 드립니다. 거치기간과 중도상환까지 반영해 보세요.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="loan-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">대출 조건</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-principal">대출 원금</label>
+            <div class="input-unit">
+              <input id="in-principal" type="number" min="0" step="100000" value="100000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="대출 원금">
+              <button type="button" class="chip" data-principal="10000000">1,000만</button>
+              <button type="button" class="chip" data-principal="30000000">3,000만</button>
+              <button type="button" class="chip" data-principal="50000000">5,000만</button>
+              <button type="button" class="chip" data-principal="100000000">1억</button>
+              <button type="button" class="chip" data-principal="300000000">3억</button>
+            </div>
+            <input id="in-principal-range" type="range" min="0" max="1000000000" step="1000000" value="100000000" aria-label="대출 원금">
+            <p class="field-help" id="out-principal-help"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">연 이자율</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="100" step="0.1" value="4" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" role="group" aria-label="연 이자율">
+              <button type="button" class="chip" data-rate="3">3.0%</button>
+              <button type="button" class="chip" data-rate="4">4.0%</button>
+              <button type="button" class="chip" data-rate="5">5.0%</button>
+              <button type="button" class="chip" data-rate="6">6.0%</button>
+            </div>
+            <input id="in-rate-range" type="range" min="0" max="15" step="0.1" value="4" aria-label="연 이자율">
+            <p class="field-help">시중 금리를 참고한 예시이며 실제 금리는 상품·신용도에 따라 다릅니다.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-term">대출 기간</label>
+            <div class="seg" role="radiogroup" aria-label="대출 기간">
+              <label class="seg-opt"><input type="radio" name="term-unit" value="years" checked><span>년</span></label>
+              <label class="seg-opt"><input type="radio" name="term-unit" value="months"><span>개월</span></label>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-term" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" autocomplete="off">
+              <span class="unit">년</span>
+            </div>
+            <div class="tabs" role="group" aria-label="대출 기간">
+              <button type="button" class="tab" data-years="10" aria-pressed="false">10년</button>
+              <button type="button" class="tab" data-years="20" aria-pressed="false">20년</button>
+              <button type="button" class="tab is-active" data-years="30" aria-pressed="true">30년</button>
+              <button type="button" class="tab" data-years="40" aria-pressed="false">40년</button>
+            </div>
+            <p class="field-help">최대 50년(600개월)까지 계산할 수 있습니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-grace">거치기간 (이자만 납부)</label>
+              <output class="range-out" id="out-grace" for="in-grace">0개월</output>
+            </div>
+            <div class="input-unit">
+              <input id="in-grace" type="number" min="0" step="1" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">개월</span>
+            </div>
+            <div class="chips" role="group" aria-label="거치기간 (이자만 납부)">
+              <button type="button" class="chip" data-grace="0">0개월</button>
+              <button type="button" class="chip" data-grace="6">6개월</button>
+              <button type="button" class="chip" data-grace="12">12개월</button>
+              <button type="button" class="chip" data-grace="24">24개월</button>
+              <button type="button" class="chip" data-grace="36">36개월</button>
+            </div>
+            <input id="in-grace-range" type="range" min="0" max="120" step="1" value="0" aria-label="거치기간 (이자만 납부)">
+            <p class="field-help">거치기간에는 원금을 갚지 않고 이자만 냅니다. 만기일시 방식은 거치기간과 관계없이 만기까지 이자만 냅니다.</p>
+          </div>
+
+          <fieldset class="options">
+            <legend class="options-legend">중도상환 시뮬레이션</legend>
+            <div class="opt-row">
+              <label class="opt-check" for="opt-prepay">
+                <input type="checkbox" id="opt-prepay">
+                <span class="opt-text"><strong>중도상환 반영</strong><em>중도상환 수수료를 포함해 절감 이자와 단축 기간을 계산합니다.</em></span>
+              </label>
+            </div>
+            <div id="prepay-fields" class="is-disabled">
+              <div class="prepay-grid">
+                <div class="field">
+                  <label class="field-label" for="in-prepay-month">시점</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-month" type="number" min="1" step="1" value="12" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">개월</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-amount">상환 금액</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-amount" type="number" min="0" step="100000" value="10000000" inputmode="numeric" autocomplete="off" disabled>
+                    <span class="unit">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-prepay-fee">수수료율</label>
+                  <div class="input-unit">
+                    <input id="in-prepay-fee" type="number" min="0" max="20" step="0.1" value="0.7" inputmode="decimal" autocomplete="off" disabled>
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="field-help">시점은 대출 실행 후 경과 개월 수입니다. 수수료 = 상환 금액 × 수수료율. 수수료율은 은행·상품별로 다르니 약관을 확인하세요.</p>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button type="button" class="btn btn-ghost" id="btn-reset">초기화</button>
+              <button type="button" class="btn" id="btn-unit">원 단위로 보기</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">결과 요약</h2>
+          <div id="summary-body"></div>
+          <div id="prepay-result" hidden></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">결과 복사</button>
+            <button type="button" class="btn" id="btn-link">공유 링크 복사</button>
+          </div>
+          <p class="result-hint">입력한 값은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">상환 방식 3종 비교</h2>
+            <p class="section-sub">카드를 누르면 오른쪽 요약과 상환 스케줄이 해당 방식으로 바뀝니다.</p>
+          </div>
+        </div>
+        <div class="method-grid" id="method-cards"></div>
+        <div class="table-grid">
+          <div class="sub-card">
+            <h3 class="sub-title">방식별 비교표</h3>
+            <div id="cmp-table"></div>
+          </div>
+          <div class="sub-card">
+            <h3 class="sub-title">선택한 방식 상세</h3>
+            <div id="detail-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-charts">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-charts">차트로 비교</h2>
+            <p class="section-sub">막대는 총 상환액(원금 + 이자) 구성을, 선은 기간에 따른 잔여 원금 추이를 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="chart-two">
+          <div class="chart-box">
+            <h3>총 상환액 구성 (원금 + 이자)</h3>
+            <p class="chart-note">막대가 길수록 총 상환액이 많습니다.</p>
+            <div class="bar-chart" id="bar-chart" role="group" aria-label="세 가지 상환 방식의 총 상환액 구성 막대 비교"></div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-principal"></span>원금</span>
+              <span class="legend-item"><span class="dot dot-profit"></span>이자</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <h3>잔여 원금 추이</h3>
+            <p class="chart-note">중도상환을 켜면 선택한 방식의 중도상환 후 잔여 원금을 점선으로 함께 보여 줍니다.</p>
+            <div class="line-wrap">
+              <svg id="line-chart" class="line-svg" viewBox="0 0 640 300" role="img" aria-label="세 가지 상환 방식의 잔여 원금 추이 선 그래프"></svg>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-annuity"></span>원리금균등</span>
+              <span class="legend-item"><span class="dot dot-equal"></span>원금균등</span>
+              <span class="legend-item"><span class="dot dot-bullet"></span>만기일시</span>
+              <span class="legend-item" id="legend-prepay" hidden><span class="dot dot-prepay"></span>중도상환 반영</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-sched">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-sched">월별 · 연도별 상환 스케줄</h2>
+            <p class="section-sub">선택한 방식의 상환 스케줄을 연도별 또는 월별로 확인하고 CSV로 내려받을 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="sched-controls">
+          <div class="sched-group">
+            <span class="sched-group-label">상환 방식</span>
+            <div class="seg seg-auto" role="radiogroup" aria-label="상환 방식">
+              <label class="seg-opt"><input type="radio" name="sched-method" value="annuity" checked><span>원리금균등</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="equal"><span>원금균등</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-method" value="bullet"><span>만기일시</span></label>
+            </div>
+          </div>
+          <div class="sched-group">
+            <div class="seg seg-auto" role="radiogroup" aria-label="보기 단위">
+              <label class="seg-opt"><input type="radio" name="sched-view" value="year" checked><span>연도별</span></label>
+              <label class="seg-opt"><input type="radio" name="sched-view" value="month"><span>월별</span></label>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-csv">CSV 다운로드</button>
+          </div>
+        </div>
+        <details class="sched-details" open>
+          <summary>상환 스케줄 표 접기 / 펼치기</summary>
+          <div class="sched-body">
+            <p class="sched-meta" id="schedule-meta"></p>
+            <div id="schedule-table"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">함께 쓰면 좋은 무료 도구</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../">
+            <span class="related-tag">Web Tools 허브</span>
+            <strong>무료 웹 도구 허브 — 계산기·변환기 모음</strong>
+            <span class="related-desc">대출이자 계산기를 포함한 모든 무료 도구를 한곳에서. 가입·설치 없이 바로 쓰고, 새로운 도구가 매일 추가됩니다.</span>
+            <span class="related-cta">도구 모아 보기 →</span>
+          </a>
+          <a class="related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/">
+            <span class="related-tag">배당 · 대출</span>
+            <strong>배당 ETF · 대출이자 현금흐름 계산기</strong>
+            <span class="related-desc">배당 ETF의 세후 월 실수령액과 대출이자 차감 후 순현금흐름, 금융소득종합과세 기준을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../stock-dividend-calculator/">
+            <span class="related-tag">배당 · 종목</span>
+            <strong>종목별 예상 배당금 계산기</strong>
+            <span class="related-desc">종목별 세후 월배당, 배당 1회 수령액, 금융소득종합과세 비중, 목표 월배당 필요 투자금을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../compound-growth-calculator/">
+            <span class="related-tag">복리 · 투자</span>
+            <strong>복리 · 적립식 투자 시뮬레이터</strong>
+            <span class="related-desc">초기 투자금·월 적립금·연 수익률로 5·10·20·30년 후 예상 자산과 누적 원금, 순수익을 계산합니다.</span>
+            <span class="related-cta">시뮬레이터 열기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>원리금균등과 원금균등은 어떻게 다른가요?</summary>
+            <div class="faq-a"><p>원리금균등은 매달 갚는 원금과 이자의 합계(월 상환액)가 같도록 나눈 방식으로 첫 달 부담이 적지만 원금이 천천히 줄어 총 이자가 더 많습니다. 원금균등은 매달 원금을 똑같이 나눠 갚아 첫 달 상환액이 크지만 잔여 원금이 빨리 줄어 총 이자가 가장 적습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>중도상환 수수료는 어떻게 계산되나요?</summary>
+            <div class="faq-a"><p>이 계산기는 수수료 = 중도상환 금액 × 수수료율로 단순 계산합니다(예: 1,000만 원 × 0.7% = 7만 원). 실제 중도상환수수료는 상품·상환 시점·면제 한도에 따라 달라질 수 있으니 대출 약관을 확인하세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>만기일시 방식은 어떤 경우에 쓰나요?</summary>
+            <div class="faq-a"><p>만기까지 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고, 만기에 원금 상환 계획이 필요합니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">계산 가정</h2>
+        <ul>
+          <li>월 이자율 = 연 이자율 ÷ 12, 상환 기간은 개월 수로 계산합니다.</li>
+          <li>원리금균등: 월 상환액 = 원금 × i ÷ (1 − (1 + i)<sup>−n</sup>) (i = 월 이자율, n = 전체 개월 − 거치 개월). 거치기간에는 잔여 원금 × i만 냅니다.</li>
+          <li>원금균등: 매달 원금 = 원금 ÷ n, 이자는 매월 잔여 원금 × i로 계산합니다.</li>
+          <li>만기일시: 만기까지 잔여 원금 × i를 이자로 내고 만기에 원금을 일시 상환합니다.</li>
+          <li>중도상환: 해당 시점 잔여 원금에서 상환 금액을 뺀 뒤 같은 방식으로 재계산합니다. 원리금균등·원금균등은 월 납입액을 유지해 기간을 단축하고, 만기일시는 만기를 유지합니다. 수수료는 상환 금액 × 수수료율입니다.</li>
+          <li>실제 금융기관의 원 단위 반올림·일수 계산 방식에 따라 소액 차이가 날 수 있습니다.</li>
+          <li>입력한 값은 서버로 전송되지 않으며 이 브라우저(localStorage)와 공유 링크에만 담깁니다.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">이 계산기는 참고용 추정 도구이며 실제 대출 이자·수수료·상환액은 금융기관의 약관과 계산 방식에 따라 달라질 수 있습니다.</p>
+      <p class="footer-meta">© 2026 Web Tools · 쿠키·추적 없음 · 모든 계산은 브라우저에서만 실행됩니다.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
