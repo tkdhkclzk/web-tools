@@ -826,17 +826,21 @@
       rows += '<tr><th>' + esc(label) + '</th><td>' + valueHTML + '</td></tr>';
     }
     tr(T.sum.method, '<b>' + esc(T.method[m]) + '</b>');
-    tr(T.first, esc(disp(b.firstPayment)) + ' <small class="exact-inline">' + fmtExact(b.firstPayment) + '</small>');
-    tr(T.avg, esc(disp(b.avgPayment)) + ' <small class="exact-inline">' + fmtExact(b.avgPayment) + '</small>');
+    var exactTail = (DISPLAY === 'exact' || CUR === 'USD') ? '' : null;
+    function withExact(v) {
+      return esc(disp(v)) + (exactTail === null ? ' <small class="exact-inline">' + fmtExact(v) + '</small>' : '');
+    }
+    tr(T.first, withExact(b.firstPayment));
+    tr(T.avg, withExact(b.avgPayment));
     if (state.grace > 0) {
       tr(T.graceRow, esc(disp(b.graceInterest)));
       tr(T.firstAfterGrace, esc(disp(b.firstAfterGrace)));
     }
-    tr(T.interest, esc(disp(b.totalInterest)) + ' <small class="exact-inline">' + fmtExact(b.totalInterest) + '</small>');
-    tr(T.total, esc(disp(b.totalPaid)) + ' <small class="exact-inline">' + fmtExact(b.totalPaid) + '</small>');
+    tr(T.interest, withExact(b.totalInterest));
+    tr(T.total, withExact(b.totalPaid));
     tr(T.vsLowest, diff <= 0.5 ? '<b class="profit-txt">' + T.lowest + '</b>' : '+' + esc(disp(diff)));
     if (pp && !pp.zero) {
-      tr(T.newInterest, esc(disp(pp.totalInterest)) + ' <small class="exact-inline">' + fmtExact(pp.totalInterest) + '</small>');
+      tr(T.newInterest, withExact(pp.totalInterest));
       tr(T.savedInterest, '<b class="profit-txt">' + esc(disp(pp.interestSaved)) + '</b>');
       tr(T.prepayFee, esc(disp(pp.fee)));
       tr(T.netSaved, '<b class="' + (pp.netSaved >= 0 ? 'profit-txt' : 'danger-txt') + '">' + esc(disp(pp.netSaved)) + '</b>');
