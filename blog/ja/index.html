@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ヒナの投資日和 — 市場・株分析と無料ツール</title>
+  <meta name="description" content="KOSPI、サムスン電子、SKハイニックス、ナスダック、金、銀、原油、エヌビディアなどの市場・株分析と無料の投資計算ツールを毎日やさしく解説します。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/blog/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/blog/zh/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ヒナの投資日和 — 市場・株分析と無料ツール">
+  <meta property="og:description" content="KOSPI、サムスン電子、SKハイニックス、ナスダック、金、銀、原油、エヌビディアなどの市場・株分析と無料の投資計算ツールを毎日やさしく解説します。">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/blog/ja/">
+  <meta property="og:site_name" content="ヒナの投資日和">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ヒナの投資日和 — 市場・株分析と無料ツール">
+  <meta name="twitter:description" content="KOSPI、サムスン電子、SKハイニックス、ナスダック、金、銀、原油、エヌビディアなどの市場・株分析と無料の投資計算ツールを毎日やさしく解説します。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M17 44V20M17 44h30' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M23 35l7-8 6 4 9-11' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "ヒナの投資日和", "description": "KOSPI、サムスン電子、SKハイニックス、ナスダック、金、銀、原油、エヌビディアなどの市場・株分析と無料の投資計算ツールを毎日やさしく解説します。", "url": "https://tkdhkclzk.github.io/web-tools/blog/ja/", "inLanguage": "ja"}</script>
+</head>
+<body>
+  <div class="page page--list">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="ヒナの投資日和 ホーム">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h8M8 11h5"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">ヒナの投資日和</span>
+          <span class="brand-tagline">投資ブログ</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語選択">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="ライト/ダークテーマ切替" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="blog-nav" aria-label="ハブ / チャート / ツール">
+      <div class="blog-nav-links">
+        <a href="../../ja/">ハブ</a>
+        <a href="../../market-chart/ja/">チャート</a>
+        <a href="../../ja/#tools-heading">ツール</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">ヒナの投資日和 · 投資ブログ</p>
+        <h1>ヒナの投資日和</h1>
+        <p class="hero-sub">毎日の市場・銘柄分析と無料の投資ツールを、やさしく整理してお届けします。チャートや計算ツールですぐ確認できます。</p>
+      </section>
+
+      <section aria-labelledby="posts-heading">
+        <div class="blog-controls">
+          <div class="filter-chips" role="group" aria-label="カテゴリ絞り込み">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">すべて <span class="chip-count">23</span></button>
+            <button type="button" class="filter-chip" data-filter="market" aria-pressed="false">市場・株分析 <span class="chip-count">19</span></button>
+            <button type="button" class="filter-chip" data-filter="tool" aria-pressed="false">無料ウェブツール <span class="chip-count">4</span></button>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="blog-search" type="search" autocomplete="off" placeholder="タイトル・本文を検索…" aria-label="ブログ記事を検索">
+          </div>
+        </div>
+
+        <div class="list-head">
+          <h2 class="section-title" id="posts-heading">記事一覧</h2>
+          <span class="section-count" id="result-count" data-template="{n}本" aria-live="polite">23本</span>
+        </div>
+
+        <div class="posts-grid" id="posts-grid">
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="kospi 5,173.41、次はどうなる？12/22チャートと2027年見通しを3分で整理 12月22日のkospiは5,173.41で取引を終えました（前日比 -2.21%）。 6月の高値9,385から44.9%下げた水準です。 一方で先行perは3.5倍と… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/kospi-ja.html">
+            <div class="post-thumb"><img src="../../charts/kospi-2026-12-22.png" alt="KOSPI 5,173.41、次はどうなる？12/22チャートと2027年見通しを3分で整理" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">KOSPI 5,173.41、次はどうなる？12/22チャートと2027年見通しを3分で整理</h3>
+              <p class="post-card-desc">12月22日のKOSPIは5,173.41で取引を終えました（前日比 -2.21%）。 6月の高値9,385から44.9%下げた水準です。 一方で先行PERは3.5倍と…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="サムスン電子 178,900ウォン、反発のサイン？12/22チャートと2027年見通し 12月22日のサムスン電子は178,900ウォンで取引を終えました（前日比 -3.61%）。 6月の高値374,500ウォンから52.2%下げ… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/samsung-ja.html">
+            <div class="post-thumb"><img src="../../charts/samsung-2026-12-22.png" alt="サムスン電子 178,900ウォン、反発のサイン？12/22チャートと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">サムスン電子 178,900ウォン、反発のサイン？12/22チャートと2027年見通し</h3>
+              <p class="post-card-desc">12月22日のサムスン電子は178,900ウォンで取引を終えました（前日比 -3.61%）。 6月の高値374,500ウォンから52.2%下げ…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="現代自動車 316,000ウォン、再び30万ウォン台へ！12/22チャートと2027年見通し 12月22日の現代自動車は316,000ウォンで取引を終えました（前日比 +0.64%）。 前日 +15.23%の急騰のあと、日中は327,500ウォンまで上昇し… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/hyundai-ja.html">
+            <div class="post-thumb"><img src="../../charts/hyundai-2026-12-22.png" alt="現代自動車 316,000ウォン、再び30万ウォン台へ！12/22チャートと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">現代自動車 316,000ウォン、再び30万ウォン台へ！12/22チャートと2027年見通し</h3>
+              <p class="post-card-desc">12月22日の現代自動車は316,000ウォンで取引を終えました（前日比 +0.64%）。 前日 +15.23%の急騰のあと、日中は327,500ウォンまで上昇し…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="skハイニックス 1,182,000ウォン、どこまで上がる？12/22チャートと2027年見通し 12月22日のskハイニックスは1,182,000ウォンで取引を終えました（前日比 -5.21%）。 6月の高値3,002,000ウォンから -60.6%… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/skhynix-ja.html">
+            <div class="post-thumb"><img src="../../charts/skhynix-2026-12-22.png" alt="SKハイニックス 1,182,000ウォン、どこまで上がる？12/22チャートと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">SKハイニックス 1,182,000ウォン、どこまで上がる？12/22チャートと2027年見通し</h3>
+              <p class="post-card-desc">12月22日のSKハイニックスは1,182,000ウォンで取引を終えました（前日比 -5.21%）。 6月の高値3,002,000ウォンから -60.6%…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="tool" data-date="2026-12-22" data-search="配当etfでローン利息を払っても残る？1分でわかる無料計算ツール 配当etfを持っていると毎月配当が入りますが、ローン利息を払ったら実際いくら残るのでしょうか。 頭の中で計算しようとすると意外とややこしいです。税金15.4%を引いて… 無料ウェブツール 2026-12-22">
+          <a class="post-card-link" href="../posts/tool-dividend-loan-ja.html">
+            <div class="post-thumb post-thumb--tool" aria-hidden="true"><span class="tool-emoji">💸</span><span class="tool-thumb-label">無料ウェブツール</span></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--tool">無料ウェブツール</span>
+              </div>
+              <h3 class="post-card-title">配当ETFでローン利息を払っても残る？1分でわかる無料計算ツール</h3>
+              <p class="post-card-desc">配当ETFを持っていると毎月配当が入りますが、ローン利息を払ったら実際いくら残るのでしょうか。 頭の中で計算しようとすると意外とややこしいです。税金15.4%を引いて…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="tool" data-date="2026-12-22" data-search="月100万ウォンの配当を受けるには？無料計算ツールで3秒チェック 「毎月100万ウォンの配当を受けるには、いくら投資すればいいの？」 配当利回り3%なら4億ウォン、5%なら2億4,000万ウォン…と頭で考えるとすぐこんがらがります。 無料ウェブツール 2026-12-22">
+          <a class="post-card-link" href="../posts/tool-stock-dividend-ja.html">
+            <div class="post-thumb post-thumb--tool" aria-hidden="true"><span class="tool-emoji">🪙</span><span class="tool-thumb-label">無料ウェブツール</span></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--tool">無料ウェブツール</span>
+              </div>
+              <h3 class="post-card-title">月100万ウォンの配当を受けるには？無料計算ツールで3秒チェック</h3>
+              <p class="post-card-desc">「毎月100万ウォンの配当を受けるには、いくら投資すればいいの？」 配当利回り3%なら4億ウォン、5%なら2億4,000万ウォン…と頭で考えるとすぐこんがらがります。</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="tool" data-date="2026-12-22" data-search="1,000万ウォンを20年運用したら？無料の複利シミュレーターで確認 「1,000万ウォンを年9%で20年運用したら、いくらになる？」 面倒であいまいに済ませがちな計算です。 初期投資額・毎月の積立額・利回り・期間を入れるだけで… 無料ウェブツール 2026-12-22">
+          <a class="post-card-link" href="../posts/tool-compound-growth-ja.html">
+            <div class="post-thumb post-thumb--tool" aria-hidden="true"><span class="tool-emoji">📈</span><span class="tool-thumb-label">無料ウェブツール</span></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--tool">無料ウェブツール</span>
+              </div>
+              <h3 class="post-card-title">1,000万ウォンを20年運用したら？無料の複利シミュレーターで確認</h3>
+              <p class="post-card-desc">「1,000万ウォンを年9%で20年運用したら、いくらになる？」 面倒であいまいに済ませがちな計算です。 初期投資額・毎月の積立額・利回り・期間を入れるだけで…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="ナスダック24,575、25,000超えで変わるのか？チャートと重要数字をやさしく解説 ナスダックは12月22日に1.77%下落し、24,575.21で取引を終えました。 10月6日の高値(27,600)から11月20日には22,618まで18%下げた後… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-nasdaq-ja.html">
+            <div class="post-thumb"><img src="../../charts/nasdaq-2026-12-22.png" alt="ナスダック24,575、25,000超えで変わるのか？チャートと重要数字をやさしく解説" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">ナスダック24,575、25,000超えで変わるのか？チャートと重要数字をやさしく解説</h3>
+              <p class="post-card-desc">ナスダックは12月22日に1.77%下落し、24,575.21で取引を終えました。 10月6日の高値(27,600)から11月20日には22,618まで18%下げた後…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="金3,608ドル、底値はここか？2027年反発の条件と重要数字をやさしく解説 国際金価格は12月22日に0.76%下落し、1トロイオンス3,608.10ドルで取引を終えました。 1月29日の史上最高値(日中5,586ドル)から35%以上下げた水準で… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-gold-ja.html">
+            <div class="post-thumb"><img src="../../charts/gold-2026-12-22.png" alt="金3,608ドル、底値はここか？2027年反発の条件と重要数字をやさしく解説" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">金3,608ドル、底値はここか？2027年反発の条件と重要数字をやさしく解説</h3>
+              <p class="post-card-desc">国際金価格は12月22日に0.76%下落し、1トロイオンス3,608.10ドルで取引を終えました。 1月29日の史上最高値(日中5,586ドル)から35%以上下げた水準で…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="銀41ドル、41%下落は終わったか？2027年反発の条件と重要数字 国際銀価格は12月22日に1.34%下落し、1トロイオンス41.37ドルで取引を終えました。 1月29日に121ドルを超えていた銀は高値から66%下げた水準で、今年だけで41%下落しています。 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-silver-ja.html">
+            <div class="post-thumb"><img src="../../charts/silver-2026-12-22.png" alt="銀41ドル、41%下落は終わったか？2027年反発の条件と重要数字" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">銀41ドル、41%下落は終わったか？2027年反発の条件と重要数字</h3>
+              <p class="post-card-desc">国際銀価格は12月22日に1.34%下落し、1トロイオンス41.37ドルで取引を終えました。 1月29日に121ドルを超えていた銀は高値から66%下げた水準で、今年だけで41%下落しています。</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="wti原油84ドル、再び90ドル超えはあるか？チャートと重要数字 wti原油は12月22日に2.65%上昇し、1バレル84.11ドルで取引を終えました。ブレントは91.01ドルです。 イランによるタンカー攻撃が再び増え、直近5営業日で12%以上上昇しました。 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-oil-ja.html">
+            <div class="post-thumb"><img src="../../charts/oil-2026-12-22.png" alt="WTI原油84ドル、再び90ドル超えはあるか？チャートと重要数字" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">WTI原油84ドル、再び90ドル超えはあるか？チャートと重要数字</h3>
+              <p class="post-card-desc">WTI原油は12月22日に2.65%上昇し、1バレル84.11ドルで取引を終えました。ブレントは91.01ドルです。 イランによるタンカー攻撃が再び増え、直近5営業日で12%以上上昇しました。</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="lgエナジーソリューション350,500、再上昇はあるか？ess・2027年見通しと重要数字 lgエナジーソリューションは12月22日に0.43%下落し、350,500ウォンで取引を終えました。 11月23日の安値291,500ウォンから20%反発しましたが… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-lgensol-ja.html">
+            <div class="post-thumb"><img src="../../charts/lgensol-2026-12-22.png" alt="LGエナジーソリューション350,500、再上昇はあるか？ESS・2027年見通しと重要数字" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">LGエナジーソリューション350,500、再上昇はあるか？ESS・2027年見通しと重要数字</h3>
+              <p class="post-card-desc">LGエナジーソリューションは12月22日に0.43%下落し、350,500ウォンで取引を終えました。 11月23日の安値291,500ウォンから20%反発しましたが…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="kodex 200ターゲットウィークリーカバードコール14,185、今買うべきか？分配金・税制・2027年見通し kodex 200ターゲットウィークリーカバードコールは12月22日に2.81%下落し、14,185ウォンで取引を終えました。 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-kodex200weekly-ja.html">
+            <div class="post-thumb"><img src="../../charts/kodex200weekly-2026-12-22.png" alt="KODEX 200ターゲットウィークリーカバードコール14,185、今買うべきか？分配金・税制・2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">KODEX 200ターゲットウィークリーカバードコール14,185、今買うべきか？分配金・税制・2027年見通し</h3>
+              <p class="post-card-desc">KODEX 200ターゲットウィークリーカバードコールは12月22日に2.81%下落し、14,185ウォンで取引を終えました。</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="qld 74ドル・tqqq 51ドル、2倍と3倍どちらが残る？ボラティリティ・ドラッグと2027年見通し qldは12月22日に4.17%下落して74.19ドル、tqqqは6.24%下落して50.81ドルで取引を終えました。 同じ日、ナスダック100は2.11%下落したので… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-qld-tqqq-ja.html">
+            <div class="post-thumb"><img src="../../charts/qld-tqqq-2026-12-22.png" alt="QLD 74ドル・TQQQ 51ドル、2倍と3倍どちらが残る？ボラティリティ・ドラッグと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">QLD 74ドル・TQQQ 51ドル、2倍と3倍どちらが残る？ボラティリティ・ドラッグと2027年見通し</h3>
+              <p class="post-card-desc">QLDは12月22日に4.17%下落して74.19ドル、TQQQは6.24%下落して50.81ドルで取引を終えました。 同じ日、ナスダック100は2.11%下落したので…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="s&amp;p500 7,282、来年8,400まで届くか？ウォール街の目標値と重要数字 s&amp;p500は12月22日に0.91%下落し、7,282.04で取引を終えました。 10月6日の史上最高値(7,818.93)から12月15日には6,893.46まで12%下げた後… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-sp500-ja.html">
+            <div class="post-thumb"><img src="../../charts/sp500-2026-12-22.png" alt="S&amp;P500 7,282、来年8,400まで届くか？ウォール街の目標値と重要数字" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">S&amp;P500 7,282、来年8,400まで届くか？ウォール街の目標値と重要数字</h3>
+              <p class="post-card-desc">S&amp;P500は12月22日に0.91%下落し、7,282.04で取引を終えました。 10月6日の史上最高値(7,818.93)から12月15日には6,893.46まで12%下げた後…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="2027年金利・世界経済の総まとめ：米4.6%・韓3.5%…家計と為替への影響 米国・ユーロ圏・日本は12月に、韓国は11月に利上げを行い、主要4中央銀行がそろって引き締めに舵を切りました。 米国は4.00〜4.25%、韓国は3.25%、ユーロ圏は2.75%… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-macro-2027-ja.html">
+            <div class="post-thumb"><img src="../../charts/macro-2027-2026-12-22.png" alt="2027年金利・世界経済の総まとめ：米4.6%・韓3.5%…家計と為替への影響" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">2027年金利・世界経済の総まとめ：米4.6%・韓3.5%…家計と為替への影響</h3>
+              <p class="post-card-desc">米国・ユーロ圏・日本は12月に、韓国は11月に利上げを行い、主要4中央銀行がそろって引き締めに舵を切りました。 米国は4.00〜4.25%、韓国は3.25%、ユーロ圏は2.75%…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="リアルティ・インカム58.91ドル、月分配5.6%は今買いか？チャート・ffo・2027年見通し リアルティ・インカムは12月22日に1.17%上昇し、58.91ドルで取引を終えました。 7月16日の65.75ドルから10月7日には53.35ドルまで金利圧力で19%下落した後… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch2-realty-income-ja.html">
+            <div class="post-thumb"><img src="../../charts/realty-income-2026-12-22.png" alt="リアルティ・インカム58.91ドル、月分配5.6%は今買いか？チャート・FFO・2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">リアルティ・インカム58.91ドル、月分配5.6%は今買いか？チャート・FFO・2027年見通し</h3>
+              <p class="post-card-desc">リアルティ・インカムは12月22日に1.17%上昇し、58.91ドルで取引を終えました。 7月16日の65.75ドルから10月7日には53.35ドルまで金利圧力で19%下落した後…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="日経平均 61,014、再び7万円台へ？12/22チャートと2027年見通しをやさしく解説 日経平均株価は12月22日、0.69%下落して61,013.60円で取引を終えました。 6月25日の最高値（72,366円）から11月20日の56,437円まで22%下落したあと… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch3-nikkei225-ja.html">
+            <div class="post-thumb"><img src="../../charts/nikkei225-2026-12-22.png" alt="日経平均 61,014、再び7万円台へ？12/22チャートと2027年見通しをやさしく解説" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">日経平均 61,014、再び7万円台へ？12/22チャートと2027年見通しをやさしく解説</h3>
+              <p class="post-card-desc">日経平均株価は12月22日、0.69%下落して61,013.60円で取引を終えました。 6月25日の最高値（72,366円）から11月20日の56,437円まで22%下落したあと…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="上海総合 3,603、底入れは済んだか？12/22チャートと2027年見通し 上海総合指数は12月22日、0.59%下落して3,603.06ポイントで取引を終えました。 5月13日の高値（4,243）から11月25日の3,476まで18%下げたあと… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch3-shanghai-ja.html">
+            <div class="post-thumb"><img src="../../charts/shanghai-2026-12-22.png" alt="上海総合 3,603、底入れは済んだか？12/22チャートと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">上海総合 3,603、底入れは済んだか？12/22チャートと2027年見通し</h3>
+              <p class="post-card-desc">上海総合指数は12月22日、0.59%下落して3,603.06ポイントで取引を終えました。 5月13日の高値（4,243）から11月25日の3,476まで18%下げたあと…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="エヌビディア 134.93ドル、底値はここか？輸出規制・格下げと2027年見通し エヌビディアは12月22日、4.60%下落して134.93ドルで取引を終えました。 10月6日の最高値（243.37ドル）から12月16日の118.25ドルまで51%下落したあと… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch4-nvidia-ja.html">
+            <div class="post-thumb"><img src="../../charts/nvidia-2026-12-22.png" alt="エヌビディア 134.93ドル、底値はここか？輸出規制・格下げと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">エヌビディア 134.93ドル、底値はここか？輸出規制・格下げと2027年見通し</h3>
+              <p class="post-card-desc">エヌビディアは12月22日、4.60%下落して134.93ドルで取引を終えました。 10月6日の最高値（243.37ドル）から12月16日の118.25ドルまで51%下落したあと…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="トヨタ自動車 3,573円、9か月ぶり高値！円安・目標株価引き上げと2027年見通し トヨタ自動車は12月22日、3.87%上昇して3,573円で取引を終えました。 場中には3,590円まで上がり、3月5日以来およそ9か月ぶりの高値を付けました。 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch4-toyota-ja.html">
+            <div class="post-thumb"><img src="../../charts/toyota-2026-12-22.png" alt="トヨタ自動車 3,573円、9か月ぶり高値！円安・目標株価引き上げと2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">トヨタ自動車 3,573円、9か月ぶり高値！円安・目標株価引き上げと2027年見通し</h3>
+              <p class="post-card-desc">トヨタ自動車は12月22日、3.87%上昇して3,573円で取引を終えました。 場中には3,590円まで上がり、3月5日以来およそ9か月ぶりの高値を付けました。</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="market" data-date="2026-12-22" data-search="テンセント 344.6香港ドル、半値水準から反発なるか？ai投資と2027年見通し テンセントは12月22日、1.37%下落して344.6香港ドルで取引を終えました。 1月13日の高値（639香港ドル）から11月23日の333香港ドルまで48%下げ… 市場・株分析 2026-12-22">
+          <a class="post-card-link" href="../posts/batch4-tencent-ja.html">
+            <div class="post-thumb"><img src="../../charts/tencent-2026-12-22.png" alt="テンセント 344.6香港ドル、半値水準から反発なるか？AI投資と2027年見通し" loading="lazy" decoding="async"></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--market">市場・株分析</span>
+              </div>
+              <h3 class="post-card-title">テンセント 344.6香港ドル、半値水準から反発なるか？AI投資と2027年見通し</h3>
+              <p class="post-card-desc">テンセントは12月22日、1.37%下落して344.6香港ドルで取引を終えました。 1月13日の高値（639香港ドル）から11月23日の333香港ドルまで48%下げ…</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        <article class="post-card" data-cat="tool" data-date="2026-12-22" data-search="元利均等・元金均等・満期一括、3,000万円・30年の利息をひと目で比較 ローンの返済方式を選ぶと、総利息が大きく変わります。 借入額・年利・期間を入力するだけで、元利均等・元金均等・満期一括の月々返済額と総利息を並べて比較できる無料の計算機です。 無料ウェブツール 2026-12-22">
+          <a class="post-card-link" href="../posts/loan-calculator-ja.html">
+            <div class="post-thumb post-thumb--tool" aria-hidden="true"><span class="tool-emoji">🏦</span><span class="tool-thumb-label">無料ウェブツール</span></div>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="badge badge-date">[2026-12-22]</span>
+                <span class="badge badge-cat badge-cat--tool">無料ウェブツール</span>
+              </div>
+              <h3 class="post-card-title">元利均等・元金均等・満期一括、3,000万円・30年の利息をひと目で比較</h3>
+              <p class="post-card-desc">ローンの返済方式を選ぶと、総利息が大きく変わります。 借入額・年利・期間を入力するだけで、元利均等・元金均等・満期一括の月々返済額と総利息を並べて比較できる無料の計算機です。</p>
+              <span class="post-card-cta">読む <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>検索結果がありません。別のキーワードやカテゴリで試してください。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ヒナの投資日和</p>
+      <p>Cookie・トラッキングなし · 登録不要 · 無料</p>
+    </footer>
+  </div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

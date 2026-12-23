@@ -15,6 +15,31 @@ A static hub of free, browser-based web tools — no sign-up, no install, and **
 - EN: <https://tkdhkclzk.github.io/web-tools/en/>
 - JA: <https://tkdhkclzk.github.io/web-tools/ja/>
 
+## Blog — 히나의 투자하루 (4 languages · 92 posts)
+
+Daily market/stock analysis and free-tool posts, published as plain static HTML.
+
+| Language | Blog home |
+|----------|-----------|
+| 한국어 (KO) | <https://tkdhkclzk.github.io/web-tools/blog/> |
+| 简体中文 (ZH-Hans) | <https://tkdhkclzk.github.io/web-tools/blog/zh/> |
+| English (EN) | <https://tkdhkclzk.github.io/web-tools/blog/en/> |
+| 日本語 (JA) | <https://tkdhkclzk.github.io/web-tools/blog/ja/> |
+
+- **4 list pages** (`blog/index.html`, `blog/zh/index.html`, `blog/en/index.html`, `blog/ja/index.html`): language switch, hub / chart / tools nav, light/dark theme toggle, category filter (market analysis / free web tools), live search, chart thumbnails and date badges.
+- **92 post pages** at `blog/posts/{id}.html` (23 topics × ko/zh/en/ja), each with `title`, meta description, canonical, hreflang (`ko`, `zh-Hans`, `en`, `ja`, `x-default` linking the same topic in all 4 languages) and Open Graph tags.
+- **Shared assets**: `blog/styles.css`, `blog/app.js` (vanilla HTML/CSS/JS, no build tooling, no cookies, no tracking).
+
+### Rebuilding the blog
+
+Post sources live in `work/blog-queue/queue.json` (23 topics × 4 languages). After editing or adding posts, rebuild everything in about a second:
+
+```bash
+python3 work/build_blog.py
+```
+
+The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blog/app.js` and the blog entries in `sitemap.xml`, then runs privacy, internal-link and SEO checks (exits non-zero on failure). It never sends e-mail.
+
 ## Tools
 
 | # | Tool | KO | ZH-Hans | EN | JA |
@@ -34,6 +59,10 @@ index.html      Korean landing page (/)
 zh/index.html   Simplified Chinese landing page (/zh/)
 en/index.html   English landing page (/en/)
 ja/index.html   Japanese landing page (/ja/)
+blog/           Blog home (KO) + zh/, en/, ja/ list pages
+blog/posts/     92 static post pages (/blog/posts/{id}.html)
+blog/styles.css Blog stylesheet (light/dark)
+blog/app.js     Blog theme toggle + category filter + live search
 styles.css      Shared stylesheet (responsive, light/dark)
 sitemap.xml     Sitemap with hreflang alternates
 robots.txt      Crawler rules
