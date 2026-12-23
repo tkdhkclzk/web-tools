@@ -484,7 +484,7 @@
           tail.push({ month: 0, payment: it2, principal: 0, interest: it2, balance: bal2, prepay: 0, fee: 0 });
         }
         var kmax2 = Math.max(1, N - t - graceLeft2);
-        var cnt = pAmt > 0 ? Math.min(Math.ceil(bal2 / pAmt), kmax2) : kmax2;
+        var cnt = pAmt > 0 ? Math.min(Math.ceil(bal2 / pAmt - 1e-9), kmax2) : kmax2;
         cnt = Math.max(1, cnt);
         for (var j = 1; j <= cnt; j++) {
           var it3 = bal2 * i;
@@ -492,6 +492,7 @@
           bal2 -= pr3;
           if (bal2 < 0.005) bal2 = 0;
           tail.push({ month: 0, payment: pr3 + it3, principal: pr3, interest: it3, balance: bal2, prepay: 0, fee: 0 });
+          if (bal2 <= 0) break;
         }
       } else {
         var bal3 = newBal;
