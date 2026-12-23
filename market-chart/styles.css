@@ -695,3 +695,25 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .chart-status .spinner { animation: none !important; }
 }
+
+/* ---------- Policy footer links ---------- */
+.site-footer .footer-links {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.site-footer .footer-links a {
+  color: var(--text-2);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .15s ease;
+}
+.site-footer .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+.site-footer .footer-links a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }

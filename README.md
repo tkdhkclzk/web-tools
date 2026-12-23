@@ -53,6 +53,10 @@ The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blo
 
 New tools are added daily under `/{tool-slug}/` (with `/zh/`, `/en/` and `/ja/` variants when available).
 
+## Required pages — About · Privacy · Contact · Disclaimer (4 languages)
+
+AdSense-required static pages: `about/`, `privacy/`, `contact/`, `disclaimer/` — each in KO (`/<page>/`), ZH (`/<page>/zh/`), EN (`/<page>/en/`) and JA (`/<page>/ja/`), linked from the footer of the hub, every tool and the blog list pages; contact/partnership inquiries go through public GitHub Issues (<https://github.com/tkdhkclzk/web-tools/issues>).
+
 ## Structure
 
 ```
@@ -60,6 +64,10 @@ index.html      Korean landing page (/)
 zh/index.html   Simplified Chinese landing page (/zh/)
 en/index.html   English landing page (/en/)
 ja/index.html   Japanese landing page (/ja/)
+about/          About page (KO + zh/, en/, ja/)
+privacy/        Privacy Policy page (KO + zh/, en/, ja/)
+contact/        Contact page (KO + zh/, en/, ja/)
+disclaimer/     Disclaimer page (KO + zh/, en/, ja/)
 blog/           Blog home (KO) + zh/, en/, ja/ list pages
 blog/posts/     92 static post pages (/blog/posts/{id}.html)
 blog/styles.css Blog stylesheet (light/dark)

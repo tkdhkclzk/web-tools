@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
+# Google AdSense crawlers (site approval / ad serving)
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
 Sitemap: https://tkdhkclzk.github.io/web-tools/sitemap.xml
