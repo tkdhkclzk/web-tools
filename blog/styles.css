@@ -414,7 +414,8 @@ a { color: var(--accent); }
   background: linear-gradient(135deg, var(--accent-soft), var(--surface-2) 70%);
 }
 
-.tool-emoji { font-size: 2.4rem; line-height: 1; }
+.tool-icon { display: inline-flex; width: 44px; height: 44px; color: var(--accent); }
+.tool-icon svg { width: 100%; height: 100%; }
 .tool-thumb-label { font-size: 0.76rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
 
 .post-card-body {
@@ -750,7 +751,7 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 .post-checklist { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .post-summary-card .post-checklist { margin: 0; }
 .post-checklist li { display: flex; gap: 8px; font-size: 15.5px; line-height: 1.7; }
-.post-check-mark { flex: none; color: var(--post-accent); font-weight: 800; }
+.post-check-mark { flex: none; min-width: 1.1em; color: var(--post-accent); font-weight: 800; font-variant-numeric: tabular-nums; }
 .post-check-text { min-width: 0; }
 
 .post-body .post-table-card { margin: 4px 0 22px; border: 1px solid var(--post-border); border-radius: 12px; overflow: hidden; }
