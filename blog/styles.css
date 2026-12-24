@@ -701,6 +701,7 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
   .header-actions { gap: 8px; }
   .lang-switch a { min-width: 38px; padding: 6px 8px; }
+  .brand-name { white-space: nowrap; }
   .theme-toggle { width: 36px; height: 36px; }
   .hero { padding: 20px 0 18px; }
   .posts-grid { gap: 14px; }
@@ -847,6 +848,13 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .post-body .post-cta-btn { width: 100%; padding: 13px 16px; }
   .related-posts { padding: 14px 14px 12px; }
   .post-checklist li, .post-qa-a, .post-qa-q { font-size: 15px; }
+}
+
+@media (max-width: 420px) {
+  .site-header { gap: 8px; }
+  .brand-name { font-size: 0.9rem; letter-spacing: -0.02em; }
+  .lang-switch a { min-width: 32px; padding: 6px 5px; font-size: 0.74rem; }
+  .header-actions { gap: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
