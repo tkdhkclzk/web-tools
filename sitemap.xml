@@ -431,7 +431,7 @@
   </url>
   <url>
     <loc>https://tkdhkclzk.github.io/web-tools/blog/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/"/>
@@ -442,7 +442,7 @@
   </url>
   <url>
     <loc>https://tkdhkclzk.github.io/web-tools/blog/zh/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/"/>
@@ -453,7 +453,7 @@
   </url>
   <url>
     <loc>https://tkdhkclzk.github.io/web-tools/blog/en/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/"/>
@@ -464,7 +464,7 @@
   </url>
   <url>
     <loc>https://tkdhkclzk.github.io/web-tools/blog/ja/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/"/>
@@ -1484,5 +1484,109 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/loan-calculator-en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/loan-calculator-ja.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/loan-calculator-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-zh.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-en.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ja.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/stock-average-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-en.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ja.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/dsr-mortgage-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-en.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ja.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/schd-2027-ko.html"/>
   </url>
 </urlset>
