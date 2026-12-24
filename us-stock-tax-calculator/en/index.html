@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>US Stock Capital Gains Tax Calculator — Short-Term vs Long-Term, Netting, Loss Harvesting | Web Tools</title>
+  <meta name="description" content="Enter each US stock or ETF trade to estimate federal capital gains tax: short-term ordinary brackets (10%–37%) or long-term 0%/15%/20%, gain-loss netting, fees, optional state tax and 3.8% NIIT. Includes tax-loss harvesting savings, short-term vs long-term comparison table, FAQ and a 30-day wash-sale reminder.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="US Stock Capital Gains Tax Calculator — Short-Term vs Long-Term &amp; Loss Harvesting">
+  <meta property="og:description" content="Net your gains and losses, pick a short-term ordinary bracket or a long-term 0/15/20% rate, add state tax and NIIT, and see the tax owed, effective rate and tax-loss harvesting savings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="US Stock Capital Gains Tax Calculator — Short-Term vs Long-Term &amp; Loss Harvesting">
+  <meta name="twitter:description" content="Net your gains and losses, pick a short-term ordinary bracket or a long-term 0/15/20% rate, add state tax and NIIT, and see the tax owed, effective rate and tax-loss harvesting savings.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "US Stock Capital Gains Tax Calculator",
+  "url": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/",
+  "description": "Enter each US stock or ETF trade to estimate federal capital gains tax: short-term ordinary brackets (10%–37%) or long-term 0%/15%/20%, gain-loss netting, fees, optional state tax and 3.8% NIIT. Includes tax-loss harvesting savings, short-term vs long-term comparison table, FAQ and a 30-day wash-sale reminder.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does this calculator estimate my US capital gains tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For each trade it subtracts your cost basis and fees from the sale proceeds to get the gain or loss. It then nets all gains and losses for the year and applies your selected federal rate (short-term ordinary bracket, or long-term 0%, 15% or 20%) plus an optional state rate and the 3.8% NIIT. The result is an estimate — it does not apply deductions, credits or the exact stacking of capital gains on top of ordinary income."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do short-term or long-term rates apply to my trade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The holding period decides it. If you held the security for one year or less, the gain is short-term and taxed at your ordinary income bracket (10%–37% federal) plus state tax. Hold it for more than one year and the gain is long-term, taxed at the lower 0%, 15% or 20% long-term rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the long-term capital gains brackets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reference figures for 2025: 0% for taxable income up to $48,350 (single) or $96,700 (married filing jointly); 15% up to $533,400 (single) or $600,050 (MFJ); 20% above those levels. Thresholds are indexed for inflation each year, so confirm the numbers for your tax year with the IRS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does tax-loss harvesting lower my tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Realizing a loss on one position can offset gains realized on others in the same year. If your net gain is $4,985 and you harvest a $1,500 loss, your taxable gain falls to $3,485 and your tax drops by $1,500 × your combined rate. Net losses beyond your gains can offset up to $3,000 of ordinary income per year, and the remainder carries forward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the wash-sale rule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you sell a stock or ETF at a loss and buy the same or a substantially identical security within 30 days before or after the sale, the IRS disallows the loss for tax purposes. Wait more than 30 days before repurchasing if you want the loss to count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my state tax capital gains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most states tax capital gains as ordinary income at state rates, some states have no income tax, and a few tax long-term gains differently. Enter your state's marginal rate in the state field (0 if your state has no income tax). Rules vary — check your state tax authority."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 3.8% Net Investment Income Tax (NIIT)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a 3.8% federal surtax on net investment income for taxpayers with modified adjusted gross income above $200,000 (single) or $250,000 (married filing jointly). These thresholds are not indexed for inflation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I report capital gains on my US tax return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Report individual sales on Form 8949, summarize them on Schedule D (Form 1040) and carry the result to your return. Your broker's Form 1099-B shows proceeds and cost basis. This calculator is an estimate and is not tax advice."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l5-5 4 4 7-8"/>
+            <path d="M15 8h5v5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">US Stock Capital Gains Tax Calculator</span>
+          <span class="brand-tagline">Web Tools · Free online tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · No install</p>
+        <h1>US Stock Capital Gains Tax Calculator</h1>
+        <p class="hero-sub">Selling US stocks or ETFs this year? Enter each trade to see your <strong>net capital gain, short-term vs long-term federal tax, state tax, effective rate and after-tax profit</strong>. Includes a tax-loss harvesting planner and a short-term vs long-term comparison table.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Trades &amp; tax settings</h2>
+
+          <div class="field">
+            <span class="field-label" id="lbl-mode">Input method</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-mode">
+              <label class="seg-opt"><input type="radio" name="mode" value="amount" checked><span>Cost basis &amp; proceeds</span></label>
+              <label class="seg-opt"><input type="radio" name="mode" value="price"><span>Price × shares</span></label>
+            </div>
+            <p class="field-help">Use 'Cost basis &amp; proceeds' if you know the dollar amounts, or 'Price × shares' if you know the buy/sell prices and share count. Your entries are kept when you switch.</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-holding">Holding period</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-holding">
+              <label class="seg-opt"><input type="radio" name="holding" value="short" checked><span>Short-term (≤ 1 year)</span></label>
+              <label class="seg-opt"><input type="radio" name="holding" value="long"><span>Long-term (&gt; 1 year)</span></label>
+            </div>
+            <p class="field-help">Short-term gains are taxed at ordinary income rates. Hold for more than one year and long-term 0%/15%/20% rates apply.</p>
+          </div>
+
+          <div class="field" id="field-short">
+            <label class="field-label" for="fed-chips">Federal ordinary bracket (short-term)</label>
+            <div class="chips" id="fed-chips" role="group">
+              <button type="button" class="chip" data-fed="10">10%</button>
+              <button type="button" class="chip" data-fed="12">12%</button>
+              <button type="button" class="chip is-active" data-fed="22">22%</button>
+              <button type="button" class="chip" data-fed="24">24%</button>
+              <button type="button" class="chip" data-fed="32">32%</button>
+              <button type="button" class="chip" data-fed="35">35%</button>
+              <button type="button" class="chip" data-fed="37">37%</button>
+            </div>
+            <p class="field-help">Your marginal federal bracket while holding one year or less. This is a simplified selector — actual tax uses progressive brackets.</p>
+          </div>
+
+          <div class="field" id="field-long" hidden>
+            <span class="field-label" id="lbl-lt">Long-term federal rate</span>
+            <div class="tabs tabs-3" id="lt-tabs" role="group" aria-label="Long-term federal rate">
+              <button type="button" class="tab" data-lt="0" aria-pressed="false">0%</button>
+              <button type="button" class="tab is-active" data-lt="15" aria-pressed="true">15%</button>
+              <button type="button" class="tab" data-lt="20" aria-pressed="false">20%</button>
+            </div>
+            <p class="field-help">Long-term rates depend on taxable income (reference thresholds, 2025): <b>0%</b> up to $48,350 single / $96,700 MFJ; <b>15%</b> up to $533,400 / $600,050; <b>20%</b> above. Thresholds are adjusted each year — confirm with the IRS for your tax year.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-staterate">State income tax rate</label>
+            <div class="input-unit">
+              <input id="in-staterate" type="number" min="0" max="20" step="0.1" value="0" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="state-chips" role="group">
+              <button type="button" class="chip" data-state="0">0% (no state tax)</button>
+              <button type="button" class="chip" data-state="5">5%</button>
+              <button type="button" class="chip" data-state="6">6%</button>
+              <button type="button" class="chip" data-state="9">9%</button>
+            </div>
+            <p class="field-help">Optional. Most states tax capital gains as ordinary income at your state marginal rate. Enter 0 if your state has no income tax.</p>
+          </div>
+
+          <div class="field">
+            <label class="check-row" for="in-niit">
+              <input id="in-niit" type="checkbox">
+              <span class="check-text"><strong>Add 3.8% Net Investment Income Tax (NIIT)</strong><em>Applies when modified AGI exceeds $200,000 (single) or $250,000 (married filing jointly).</em></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-trades">Trades</span>
+            <div class="trade-rows" id="trade-rows" role="group" aria-labelledby="lbl-trades"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-row">+ Add trade</button>
+            <p class="field-help">Add one row per sale. Include losing positions too — they offset gains. Fees are treated as a cost that reduces the gain.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-extraloss">Tax-loss harvesting — additional loss to realize (USD)</label>
+            <div class="input-unit">
+              <input id="in-extraloss" type="number" min="0" step="1000" value="" placeholder="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+            <div class="chips" id="extra-chips" role="group">
+              <button type="button" class="chip" data-extra="1000">+$1,000</button>
+              <button type="button" class="chip" data-extra="3000">+$3,000</button>
+              <button type="button" class="chip" data-extra="10000">+$10,000</button>
+            </div>
+            <p class="field-help">If you plan to sell a losing position before December 31, enter the loss to see the tax saved. Losses offset gains in the same year. Watch the wash-sale rule: don't buy the same or a substantially identical security within 30 days before or after the sale.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">Result summary</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn" id="btn-link">Copy share link</button>
+          </div>
+          <p class="result-hint">Your inputs stay in this browser and are never sent to a server.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">Scenario comparison</h2>
+            <p class="section-sub">See how the holding period, netting and harvesting an extra loss change the tax on the same trades.</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-table">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-table">Tax by net capital gain — short-term vs long-term</h2>
+            <p class="section-sub">Compare short-term and long-term tax at your selected rates across common gain levels. Your current net gain is highlighted.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="tax-table-wrap"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">How US capital gains tax is calculated</h2>
+          <p class="guide-lead">This page estimates federal (and optional state) capital gains tax on gains from selling US-listed stocks, ETFs and similar securities. Brokers report proceeds, cost basis and fees on Form 1099-B; you report the sales on Form 8949 and Schedule D.</p>
+          <ol class="guide-steps">
+          <li><strong>Per-trade gain</strong> = sale proceeds − cost basis − fees</li>
+          <li><strong>Net capital gain</strong> = gains − losses across the year (short-term and long-term are netted within their own groups first, then against each other)</li>
+          <li><strong>Federal rate</strong>: short-term (1 year or less) at your ordinary bracket (10%–37%); long-term (more than 1 year) at 0%, 15% or 20% depending on taxable income</li>
+          <li><strong>State income tax</strong>: most states tax capital gains as ordinary income — enter your state's marginal rate</li>
+          <li><strong>NIIT</strong>: add 3.8% when modified AGI exceeds $200,000 (single) / $250,000 (married filing jointly)</li>
+          </ol>
+          <div class="guide-example"><strong>Example</strong> — a $4,985 gain and a $1,010 loss net to a $3,975 gain. At a 22% federal bracket and 5% state tax (27% combined) the tax is about <strong>$1,073</strong>. If the position had been held more than a year and qualified for the 15% long-term rate, the combined rate would be 20% and the tax about $795.</div>
+          <h3>Short-term vs long-term</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Short-term</th><th>Long-term</th></tr></thead>
+              <tbody>
+<tr><th>Holding period</th><td>1 year or less</td><td>More than 1 year</td></tr>
+<tr><th>Federal rate</th><td>10%–37% ordinary brackets</td><td>0% / 15% / 20%</td></tr>
+<tr><th>Netting order</th><td>Short-term losses offset short-term gains first</td><td>Long-term losses offset long-term gains first</td></tr>
+<tr><th>Wash-sale rule</th><td>Applies (30 days before/after)</td><td>Applies (30 days before/after)</td></tr>
+<tr><th>NIIT 3.8%</th><td>Yes, above the MAGI threshold</td><td>Yes, above the MAGI threshold</td></tr>
+<tr><th>Forms</th><td>Form 8949 + Schedule D</td><td>Form 8949 + Schedule D</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">Long-term bracket thresholds are reference figures for 2025 (taxable income): 0% up to $48,350 single / $96,700 MFJ; 15% up to $533,400 / $600,050; 20% above. Thresholds are inflation-adjusted — confirm the figures for your tax year with the IRS.</p>
+          <h3>Checklist before you file</h3>
+          <ul>
+          <li><strong>✔️ Hold more than one year</strong> where it fits your plan — long-term rates can be far lower than ordinary brackets.</li>
+          <li><strong>✔️ Harvest losses before December 31</strong> — a realized loss offsets gains in the same tax year. Don't repurchase the same or a substantially identical security within 30 days (wash-sale rule).</li>
+          <li><strong>✔️ Use the $3,000 rule</strong> — net capital losses can offset up to $3,000 of ordinary income per year; the rest carries forward to future years.</li>
+          <li><strong>✔️ Add state tax and NIIT</strong> — state rates range from 0% to over 10%, and the 3.8% NIIT applies to high earners.</li>
+          <li><strong>✔️ Check your 1099-B cost basis</strong> — include reinvested dividends and fees in your basis, and adjust for any return-of-capital distributions.</li>
+          <li><strong>✔️ Consider tax-advantaged accounts</strong> — frequent trading fits better in IRAs, 401(k)s and HSAs where gains are tax-deferred or tax-free.</li>
+          </ul>
+          <h3>Common mistakes</h3>
+          <ul>
+          <li>Applying one blended rate to both short-term and long-term gains</li>
+          <li>Forgetting state tax and the 3.8% NIIT</li>
+          <li>Repurchasing a sold loser within the 30-day wash-sale window and losing the loss</li>
+          <li>Leaving fees or reinvested dividends out of the cost basis</li>
+          <li>Assuming a capital loss deducts 100% against ordinary income (only $3,000 per year for net losses)</li>
+          </ul>
+          <p class="guide-more">Related calculators: <a href="../../stock-average-calculator/en/">Stock Average Down &amp; Break-Even Calculator</a> · <a href="../../stock-dividend-calculator/en/">Stock Dividend Calculator</a> · <a href="../../compound-growth-calculator/en/">Compound Growth Calculator</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">More free tools to pair with this</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free web tools hub — calculators &amp; converters</strong>
+            <span class="related-desc">All free tools in one place, including this capital gains tax calculator. No sign-up or install, and new tools are added daily.</span>
+            <span class="related-cta">Browse tools →</span>
+          </a>
+          <a class="related-card" href="../../stock-average-calculator/en/">
+            <span class="related-tag">Stocks · Cost basis</span>
+            <strong>Stock Average Down &amp; Break-Even Calculator</strong>
+            <span class="related-desc">Enter each purchase to get your new average cost, fee-aware break-even price (BEP) and unrealized P/L.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/en/">
+            <span class="related-tag">Dividends · Income</span>
+            <strong>Stock Dividend Calculator — annual dividend income</strong>
+            <span class="related-desc">Enter shares and dividend per share to project annual dividends, yield on cost and monthly income.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">Compounding · Investing</span>
+            <strong>Compound Growth Calculator — 5/10/20/30 years</strong>
+            <span class="related-desc">Enter an initial amount, monthly contribution and annual return to project your balance, contributions and net gain.</span>
+            <span class="related-cta">Open simulator →</span>
+          </a>
+          <a class="related-card" href="../../dsr-mortgage-calculator/en/">
+            <span class="related-tag">Loans · Affordability</span>
+            <strong>DSR &amp; Mortgage Affordability Calculator</strong>
+            <span class="related-desc">Enter income, DTI limit, existing debts and a stress buffer to see the maximum mortgage and monthly P&amp;I.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does this calculator estimate my US capital gains tax?</summary>
+            <div class="faq-a"><p>For each trade it subtracts your cost basis and fees from the sale proceeds to get the gain or loss. It then nets all gains and losses for the year and applies your selected federal rate (short-term ordinary bracket, or long-term 0%, 15% or 20%) plus an optional state rate and the 3.8% NIIT. The result is an estimate — it does not apply deductions, credits or the exact stacking of capital gains on top of ordinary income.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do short-term or long-term rates apply to my trade?</summary>
+            <div class="faq-a"><p>The holding period decides it. If you held the security for one year or less, the gain is short-term and taxed at your ordinary income bracket (10%–37% federal) plus state tax. Hold it for more than one year and the gain is long-term, taxed at the lower 0%, 15% or 20% long-term rates.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What are the long-term capital gains brackets?</summary>
+            <div class="faq-a"><p>Reference figures for 2025: 0% for taxable income up to $48,350 (single) or $96,700 (married filing jointly); 15% up to $533,400 (single) or $600,050 (MFJ); 20% above those levels. Thresholds are indexed for inflation each year, so confirm the numbers for your tax year with the IRS.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does tax-loss harvesting lower my tax?</summary>
+            <div class="faq-a"><p>Realizing a loss on one position can offset gains realized on others in the same year. If your net gain is $4,985 and you harvest a $1,500 loss, your taxable gain falls to $3,485 and your tax drops by $1,500 × your combined rate. Net losses beyond your gains can offset up to $3,000 of ordinary income per year, and the remainder carries forward.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is the wash-sale rule?</summary>
+            <div class="faq-a"><p>If you sell a stock or ETF at a loss and buy the same or a substantially identical security within 30 days before or after the sale, the IRS disallows the loss for tax purposes. Wait more than 30 days before repurchasing if you want the loss to count.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does my state tax capital gains?</summary>
+            <div class="faq-a"><p>Most states tax capital gains as ordinary income at state rates, some states have no income tax, and a few tax long-term gains differently. Enter your state's marginal rate in the state field (0 if your state has no income tax). Rules vary — check your state tax authority.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is the 3.8% Net Investment Income Tax (NIIT)?</summary>
+            <div class="faq-a"><p>It is a 3.8% federal surtax on net investment income for taxpayers with modified adjusted gross income above $200,000 (single) or $250,000 (married filing jointly). These thresholds are not indexed for inflation.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Where do I report capital gains on my US tax return?</summary>
+            <div class="faq-a"><p>Report individual sales on Form 8949, summarize them on Schedule D (Form 1040) and carry the result to your return. Your broker's Form 1099-B shows proceeds and cost basis. This calculator is an estimate and is not tax advice.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">Calculation assumptions</h2>
+        <ul>
+          <li>Per-trade gain = sale proceeds − cost basis − fees. In price mode, cost basis = buy price × shares and proceeds = sell price × shares.</li>
+          <li>Net capital gain = total gains − total losses for the year. This simplified calculator nets all trades together before applying one rate (in practice short-term and long-term are netted within their own groups first).</li>
+          <li>Federal tax = max(0, net capital gain) × (federal rate + state rate + NIIT). No standard deduction or annual exemption is applied to capital gains here.</li>
+          <li>Short-term federal rate = your selected ordinary bracket (10%–37%). Long-term rate = 0%, 15% or 20% reference thresholds (2025 figures; confirm current IRS data).</li>
+          <li>State tax = net gain × state rate. Most states tax capital gains as ordinary income; rules differ by state.</li>
+          <li>NIIT = net gain × 3.8% when enabled (MAGI above $200,000 single / $250,000 MFJ).</li>
+          <li>Tax-loss harvesting saving = current tax − max(0, net gain − additional loss) × combined rate. Wash-sale rule: a loss is disallowed if you buy a substantially identical security within 30 days before or after the sale.</li>
+          <li>Net losses: up to $3,000 of net capital loss may offset ordinary income per year; the excess carries forward. Not modelled as a refund here.</li>
+          <li>Inputs are never sent to a server; they stay in this browser (localStorage) and the share link.</li>
+          <li>Reference estimate only — not tax advice. Confirm with the IRS, your state and a tax professional.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is an estimation only and is not tax advice. Actual tax depends on your full return, holding periods, state rules and IRS guidance. Confirm with the IRS or a tax professional before filing.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · All calculations run in your browser.</p>
+      <nav class="footer-links" aria-label="Site information">
+        <a href="../../about/en/">About</a>
+        <a href="../../privacy/en/">Privacy Policy</a>
+        <a href="../../contact/en/">Contact</a>
+        <a href="../../disclaimer/en/">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

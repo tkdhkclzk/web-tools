@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・為替レート対応 | Web Tools</title>
+  <meta name="description" content="米国株・ETFの売却損益を銘柄ごとに入力すると、損益通算と必要経費（手数料）、為替レート（例：150円/USD）を反映した譲渡所得税20.315%（所得税15%＋復興特別所得税0.315%＋住民税5%）の目安、税引後の手取り、実効税率をすぐに計算します。NISA非課税との比較、追加損失確定の節税シミュレーション、譲渡益別の比較表、確定申告の注意点まで。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・NISA比較">
+  <meta property="og:description" content="米国株の売却益と損失を入力すると、損益通算・手数料・為替レートを反映した譲渡所得税20.315%、NISAとの差額、追加損失の節税額を計算します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・NISA比較">
+  <meta name="twitter:description" content="米国株の売却益と損失を入力すると、損益通算・手数料・為替レートを反映した譲渡所得税20.315%、NISAとの差額、追加損失の節税額を計算します。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "米国株 譲渡所得税・損益通算 計算ツール",
+  "url": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/",
+  "description": "米国株・ETFの売却損益を銘柄ごとに入力すると、損益通算と必要経費（手数料）、為替レート（例：150円/USD）を反映した譲渡所得税20.315%（所得税15%＋復興特別所得税0.315%＋住民税5%）の目安、税引後の手取り、実効税率をすぐに計算します。NISA非課税との比較、追加損失確定の節税シミュレーション、譲渡益別の比較表、確定申告の注意点まで。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "米国株の譲渡所得税はいくらですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "上場株式等の譲渡所得は申告分離課税で、税率は20.315%（所得税15% + 復興特別所得税0.315% + 住民税5%）です。譲渡益（売却価額 − 取得価額 − 手数料）にこの税率を掛けます。NISA口座の譲渡益は非課税です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "損益通算とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "同じ年（1月1日〜12月31日）の上場株式等の譲渡益と譲渡損失を相殺することです。利益70万円・損失15万円なら、通算後の譲渡益は55万円、税金は約111,732円になります。損失が残る場合は、確定申告をすると最長3年間繰り越して翌年以降の譲渡益と相殺できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為替レートはどう適用しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "円換算には約定日のTTM（仲値）を使うのが一般的です。取得価額は取得日のレート、売却価額は売却日のレートで換算します。このツールでは基準為替レート（例：150円/USD）を一括適用するか、銘柄ごとに買付為替・売却為替を入力して計算できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "特定口座と一般口座の違いは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "特定口座（源泉徴収あり）は売却時に証券会社が20.315%を源泉徴収するため、確定申告は原則不要です。一般口座や特定口座（源泉徴収なし）は自分で確定申告をして納税します。他の口座との損益通算や損失の繰越控除には申告が必要です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "NISAで買った米国株は課税されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "新NISAの成長投資枠・つみたて投資枠で買った上場株式等の譲渡益・配当は非課税です。ただしNISAの損失は損益通算できず、特定口座の利益とも相殺できません。配当には米国で10%の源泉徴収がかかる場合があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "損失は翌年に繰り越せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "確定申告をすると、上場株式等の譲渡損失を最長3年間繰り越して、翌年以降の譲渡益と相殺できます。申告しなかった年があると繰越控除は適用されないため、毎年申告して手続きを続ける必要があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "確定申告はいつ、どんなとき必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "給与所得者で特定口座（源泉徴収あり）のみの場合は、原則として確定申告は不要です。一般口座、特定口座（源泉徴収なし）、損失の繰越控除を受ける場合、複数口座の損益通算を行う場合などは、翌年2月16日〜3月15日に確定申告します（還付申告は1月から）。住民税は翌年6月頃に課税されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "手数料は差し引けますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。売買手数料や諸費用は必要経費として譲渡益から差し引けます。このツールでは銘柄ごとの手数料（USD）を売却時の為替レートで円換算して差し引きます。米国株の取引は円換算した金額で計算される点に注意してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "米国側でも税金がかかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "日本の居住者が米国株式を売却する場合、譲渡益は原則として米国では課税されません。一方、配当は日米租税条約により米国で10%が源泉徴収され、日本で外国税額控除などの調整を行います。口座や銘柄によって扱いが異なる場合があるため、証券会社の案内をご確認ください。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l5-5 4 4 7-8"/>
+            <path d="M15 8h5v5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">米国株 譲渡所得税・損益通算 計算ツール</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語選択">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ハブ</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト/ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · インストール不要</p>
+        <h1>米国株 譲渡所得税・損益通算 計算ツール</h1>
+        <p class="hero-sub">米国株・ETFを売却したときの税金はいくら？銘柄ごとの買付・売却金額、為替レート、手数料を入力すると、<strong>損益通算 → 必要経費控除 → 税率20.315%</strong>で譲渡所得税の目安と税引後の手取り、実効税率をすぐに計算します。NISAとの比較や追加損失確定の節税シミュレーション付き。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">取引内容と税の条件</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-fx">為替レート (円/USD)</label>
+            <div class="input-unit">
+              <input id="in-fx" type="number" min="0" step="1" value="150" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+            <div class="chips" id="fx-chips" role="group">
+              <button type="button" class="chip" data-fx="140">140円</button>
+              <button type="button" class="chip" data-fx="145">145円</button>
+              <button type="button" class="chip" data-fx="150">150円</button>
+              <button type="button" class="chip" data-fx="155">155円</button>
+              <button type="button" class="chip" data-fx="160">160円</button>
+            </div>
+            <p class="field-help">買付為替・売却為替を空欄にした銘柄に適用する基準レートです。実際には取得日・譲渡日のTTM（仲値）を使うのが一般的なので、銘柄ごとに「買付為替・売却為替」を直接入力できます。入力値はこのブラウザにのみ保存されます。</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-mode">入力方式</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-mode">
+              <label class="seg-opt"><input type="radio" name="mode" value="amount" checked><span>買付・売却金額 (USD)</span></label>
+              <label class="seg-opt"><input type="radio" name="mode" value="price"><span>単価 × 数量</span></label>
+            </div>
+            <p class="field-help">金額が分かる場合は「金額」、単価と数量が分かる場合は「単価 × 数量」で入力してください。切り替えても入力値は保持されます。</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-trades">銘柄ごとの売却損益</span>
+            <div class="trade-rows" id="trade-rows" role="group" aria-labelledby="lbl-trades"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-row">+ 銘柄を追加</button>
+            <p class="field-help">売却した銘柄ごとに1行ずつ入力してください。損失銘柄も入れると損益通算で税金が減ることを確認できます。手数料・諸費用は必要経費として差し引かれます。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-extraloss">追加で損失確定する金額 (円)</label>
+            <div class="input-unit">
+              <input id="in-extraloss" type="number" min="0" step="1000" value="" placeholder="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+            <div class="chips" id="extra-chips" role="group">
+              <button type="button" class="chip" data-extra="100000">+10万円</button>
+              <button type="button" class="chip" data-extra="500000">+50万円</button>
+              <button type="button" class="chip" data-extra="1000000">+100万円</button>
+            </div>
+            <p class="field-help">年末までに損失銘柄を追加で売却する場合、その損失金額を円で入力してみてください。譲渡益がその分だけ減り、節税額を計算します。損失は同年（1/1〜12/31）の売却益とのみ通算でき、確定申告をすれば最長3年間繰り越せます。</p>
+          </div>
+
+          <p class="field-note">税率 <b>20.315%</b>（所得税15% + 復興特別所得税0.315% + 住民税5%）・申告分離課税。NISA口座なら譲渡益・配当が非課税です（損益通算は不可）。</p>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">リセット</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">計算結果</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn" id="btn-link">共有リンクをコピー</button>
+          </div>
+          <p class="result-hint">入力値はこのブラウザにのみ保存され、サーバーには送信されません。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">節税シナリオ比較</h2>
+            <p class="section-sub">損益通算・NISA・追加損失の確定が税金をいくら減らすか、同じ条件で比較します。</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-table">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-table">譲渡益別の譲渡所得税</h2>
+            <p class="section-sub">損益通算後の譲渡益ごとに、特定口座（20.315%）とNISA（非課税）の税額を比較します。現在の値が強調されます。</p>
+          </div>
+        </div>
+        <div class="card table-card" id="tax-table-wrap"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">米国株の譲渡所得税と損益通算のしくみ</h2>
+          <p class="guide-lead">日本の居住者が米国株式・ETFを売却して得た譲渡益は、上場株式等の譲渡所得として申告分離課税の対象になります（税率20.315%）。NISA口座の譲渡益は非課税です。計算ツールは次の順で税金を計算します。</p>
+          <ol class="guide-steps">
+          <li><strong>売却価額（円）</strong> = 売却金額(USD) × 売却日の為替レート</li>
+          <li><strong>取得価額（円）</strong> = 買付金額(USD) × 取得日の為替レート &nbsp;·&nbsp; 手数料(USD) × 売却日のレートは必要経費として差し引き</li>
+          <li><strong>銘柄ごとの売却損益</strong> = 売却価額 − 取得価額 − 必要経費</li>
+          <li><strong>損益通算後の譲渡益</strong> = 利益銘柄の合計 − 損失銘柄の合計（同年 1/1〜12/31 の売却分）</li>
+          <li><strong>譲渡所得税の目安</strong> = 譲渡益 × 20.315%（所得税15% + 復興特別所得税0.315% + 住民税5%）</li>
+          </ol>
+          <div class="guide-example"><strong>計算例</strong> — 利益70万円 + 損失15万円 = 損益通算55万円 → 譲渡所得税は 55万円 × 20.315% = <strong>111,732円</strong>。損失を入れずに利益だけで計算すると 70万円 × 20.315% = 142,205円なので、<strong>損失確定で30,473円の節税</strong>になります。</div>
+          <h3>口座区分ごとの違い</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>項目</th><th>特定口座（源泉徴収あり）</th><th>一般口座・特定口座（源泉なし）</th><th>NISA</th></tr></thead>
+              <tbody>
+<tr><th>税率</th><td>20.315%</td><td>20.315%</td><td>0%（非課税）</td></tr>
+<tr><th>確定申告</th><td>原則不要</td><td>必要</td><td>不要</td></tr>
+<tr><th>損益通算</th><td>口座内は自動。他口座との通算は申告</td><td>申告で通算</td><td>不可（対象外）</td></tr>
+<tr><th>損失の繰越</th><td>申告すれば最長3年</td><td>申告で最長3年</td><td>不可</td></tr>
+<tr><th>手数料</th><td>自動で差し引き</td><td>申告で必要経費</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">特定口座（源泉徴収あり）は原則として確定申告不要ですが、損失の繰越控除を受ける場合は確定申告が必要です。制度は年により見直されることがあるため、国税庁・証券会社の案内をご確認ください。</p>
+          <h3>確定申告の時期と準備</h3>
+          <ul>
+          <li><strong>✔️ 年末までに損失を確定</strong> — 同じ年（1/1〜12/31）の売却益と損益通算できます。年末ぎりぎりは約定・受渡日のずれに注意してください。</li>
+          <li><strong>✔️ 申告期間は翌年2月16日〜3月15日</strong> — 還付申告は翌年1月から受け付けています。住民税は翌年6月頃に課税されます。</li>
+          <li><strong>✔️ 為替は約定日のTTM</strong> — 取得価額は取得日、売却価額は売却日のTTM（仲値）で円換算します。円安・円高で損益が変わるため、銘柄ごとの為替を入力するとより正確です。</li>
+          <li><strong>✔️ 手数料は必要経費</strong> — 売買手数料・諸費用は譲渡益から差し引けます。</li>
+          <li><strong>✔️ 損失の繰越は3年</strong> — 確定申告をすると、譲渡損失を最長3年間繰り越して翌年以降の譲渡益と相殺できます（申告しなかった年があると適用されません）。</li>
+          <li><strong>✔️ NISA枠の活用</strong> — 新NISAの成長投資枠では米国株・ETFも非課税。ただしNISAの損失は損益通算できません。</li>
+          </ul>
+          <h3>よくある間違い</h3>
+          <ul>
+          <li>利益銘柄だけで計算し、損失銘柄を入力しない</li>
+          <li>すべての銘柄を同じ為替レートで円換算する</li>
+          <li>一般口座・特定口座（源泉なし）なのに確定申告を忘れる</li>
+          <li>NISAの損失を特定口座の利益と相殺できると考える（通算不可）</li>
+          <li>特定口座（源泉徴収あり）でも申告が必要なケース（損失の繰越控除など）を見落とす</li>
+          </ul>
+          <p class="guide-more">関連ツール: <a href="../../stock-average-calculator/ja/">株式ナンピン買い・平均取得単価計算機</a> · <a href="../../stock-dividend-calculator/ja/">配当金計算機</a> · <a href="../../compound-growth-calculator/ja/">複利・積立投資シミュレーター</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">あわせて使いたいツール</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ハブ</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール集</strong>
+            <span class="related-desc">この譲渡所得税計算ツールを含む無料ツールを一か所に。登録・インストール不要で、新しいツールを毎日追加しています。</span>
+            <span class="related-cta">ツールを見る →</span>
+          </a>
+          <a class="related-card" href="../../stock-average-calculator/ja/">
+            <span class="related-tag">株式 · 平均単価</span>
+            <strong>株式ナンピン買い・平均取得単価計算機</strong>
+            <span class="related-desc">分割買付の平均取得単価と手数料込みの損益分岐点(BEP)、現在値の評価損益を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/ja/">
+            <span class="related-tag">配当 · 配当金</span>
+            <strong>配当金計算機 — 銘柄別の年間配当</strong>
+            <span class="related-desc">保有株数と1株あたり配当金から、銘柄別の年間配当金と利回りを計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/ja/">
+            <span class="related-tag">複利 · 投資</span>
+            <strong>複利・積立投資シミュレーター</strong>
+            <span class="related-desc">初期投資額・毎月の積立額・年利回りから5・10・20・30年後の予想資産と累計元本、純利益を計算します。</span>
+            <span class="related-cta">シミュレーターを開く →</span>
+          </a>
+          <a class="related-card" href="../../dsr-mortgage-calculator/ja/">
+            <span class="related-tag">ローン · 返済</span>
+            <strong>住宅ローン借入可能額シミュレーター</strong>
+            <span class="related-desc">年収・返済負担率・金利・既存ローンから、ストレス金利を適用した借入可能額と毎月返済額を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>米国株の譲渡所得税はいくらですか？</summary>
+            <div class="faq-a"><p>上場株式等の譲渡所得は申告分離課税で、税率は20.315%（所得税15% + 復興特別所得税0.315% + 住民税5%）です。譲渡益（売却価額 − 取得価額 − 手数料）にこの税率を掛けます。NISA口座の譲渡益は非課税です。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>損益通算とは何ですか？</summary>
+            <div class="faq-a"><p>同じ年（1月1日〜12月31日）の上場株式等の譲渡益と譲渡損失を相殺することです。利益70万円・損失15万円なら、通算後の譲渡益は55万円、税金は約111,732円になります。損失が残る場合は、確定申告をすると最長3年間繰り越して翌年以降の譲渡益と相殺できます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>為替レートはどう適用しますか？</summary>
+            <div class="faq-a"><p>円換算には約定日のTTM（仲値）を使うのが一般的です。取得価額は取得日のレート、売却価額は売却日のレートで換算します。このツールでは基準為替レート（例：150円/USD）を一括適用するか、銘柄ごとに買付為替・売却為替を入力して計算できます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>特定口座と一般口座の違いは？</summary>
+            <div class="faq-a"><p>特定口座（源泉徴収あり）は売却時に証券会社が20.315%を源泉徴収するため、確定申告は原則不要です。一般口座や特定口座（源泉徴収なし）は自分で確定申告をして納税します。他の口座との損益通算や損失の繰越控除には申告が必要です。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>NISAで買った米国株は課税されますか？</summary>
+            <div class="faq-a"><p>新NISAの成長投資枠・つみたて投資枠で買った上場株式等の譲渡益・配当は非課税です。ただしNISAの損失は損益通算できず、特定口座の利益とも相殺できません。配当には米国で10%の源泉徴収がかかる場合があります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>損失は翌年に繰り越せますか？</summary>
+            <div class="faq-a"><p>確定申告をすると、上場株式等の譲渡損失を最長3年間繰り越して、翌年以降の譲渡益と相殺できます。申告しなかった年があると繰越控除は適用されないため、毎年申告して手続きを続ける必要があります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>確定申告はいつ、どんなとき必要ですか？</summary>
+            <div class="faq-a"><p>給与所得者で特定口座（源泉徴収あり）のみの場合は、原則として確定申告は不要です。一般口座、特定口座（源泉徴収なし）、損失の繰越控除を受ける場合、複数口座の損益通算を行う場合などは、翌年2月16日〜3月15日に確定申告します（還付申告は1月から）。住民税は翌年6月頃に課税されます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>手数料は差し引けますか？</summary>
+            <div class="faq-a"><p>はい。売買手数料や諸費用は必要経費として譲渡益から差し引けます。このツールでは銘柄ごとの手数料（USD）を売却時の為替レートで円換算して差し引きます。米国株の取引は円換算した金額で計算される点に注意してください。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>米国側でも税金がかかりますか？</summary>
+            <div class="faq-a"><p>日本の居住者が米国株式を売却する場合、譲渡益は原則として米国では課税されません。一方、配当は日米租税条約により米国で10%が源泉徴収され、日本で外国税額控除などの調整を行います。口座や銘柄によって扱いが異なる場合があるため、証券会社の案内をご確認ください。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提</h2>
+        <ul>
+          <li>銘柄ごとの譲渡損益 = 売却金額 × 売却為替 − 買付金額 × 買付為替 − 手数料 × 売却為替。為替を空欄にすると上部の基準為替レートを買付・売却の両方に使います。</li>
+          <li>損益通算後の譲渡益 = 利益銘柄の譲渡益合計 − 損失銘柄の譲渡損失合計。課税対象は max(0, 譲渡益)。上場株式等の譲渡所得には所得控除の適用はありません。</li>
+          <li>税額 = 譲渡益 × 20.315%（所得税15% + 復興特別所得税0.315% + 住民税5%）。1円未満は切り捨てています。</li>
+          <li>内訳は所得税等15.315%と住民税5%で按分し、合計は20.315%の税額と一致させています。</li>
+          <li>追加損失の節税額 = 現在の税額 − max(0, 譲渡益 − 追加損失) × 20.315%。譲渡損失は確定申告により最長3年間繰り越せます（申告手続きが必要）。</li>
+          <li>NISA口座では譲渡益・配当が非課税ですが、損益通算はできません。</li>
+          <li>税率・制度は参考であり、実際の税額は口座区分・為替レート（約定日TTM）・手数料・他の譲渡益により異なります。</li>
+          <li>入力値はサーバーに送信されず、このブラウザ(localStorage)と共有リンクにのみ保存されます。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">この計算ツールは参考用の試算ツールであり、税務アドバイスではありません。実際の税額は口座区分・為替レート・手数料・他の譲渡益・税制改正により異なります。申告前に国税庁・証券会社・税理士の案内をご確認ください。</p>
+      <p class="footer-meta">© 2026 Web Tools · Cookie・追跡なし · すべての計算はブラウザ内で実行されます。</p>
+      <nav class="footer-links" aria-label="サイト情報">
+        <a href="../../about/ja/">概要</a>
+        <a href="../../privacy/ja/">プライバシーポリシー</a>
+        <a href="../../contact/ja/">お問い合わせ</a>
+        <a href="../../disclaimer/ja/">免責事項</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

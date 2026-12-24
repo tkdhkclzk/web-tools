@@ -51,6 +51,7 @@ The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blo
 | 5 | Interactive Market Chart — 1D/1W/1M/1Y/5Y/ALL (일·주·월·년 인터랙티브 시세 차트) | [열기](https://tkdhkclzk.github.io/web-tools/market-chart/) | [(EN)](https://tkdhkclzk.github.io/web-tools/market-chart/en/) | [Open](https://tkdhkclzk.github.io/web-tools/market-chart/en/) | [開く](https://tkdhkclzk.github.io/web-tools/market-chart/ja/) |
 | 6 | Stock Average Down & Break-Even Calculator (주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점) | [열기](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/) | [打开](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/) | [Open](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/) |
 | 7 | DSR & Mortgage Affordability Calculator (DSR·주택담보대출 한도 계산기 — 스트레스 DSR 반영) | [열기](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/) |
+| 8 | US Stock Capital Gains Tax Calculator (미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산) | [열기](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/) |
 
 New tools are added daily under `/{tool-slug}/` (with `/zh/`, `/en/` and `/ja/` variants when available).
 
@@ -122,6 +123,19 @@ dsr-mortgage-calculator/
 ```
 
 Features (KO / EN / JA only — no zh page): stress DSR buffer presets (수도권 1.2%p · 지방 0.75%p · 일반 1.5%p · custom), DSR limit presets (bank 40% / non-bank 50%, EN DTI 36% / 43% QM, JA 30% / 35% / 40%), existing debt rows, maximum loan with and without the stress buffer, monthly payment and total interest at the actual rate, DSR usage gauge, income-by-rate comparison table (±1,000만 원 / ±0.5%p), localStorage autosave, copy result and shareable query-string links.
+
+### US Stock Capital Gains Tax Calculator files
+
+```
+us-stock-tax-calculator/
+  index.html      Korean page
+  en/index.html   English page
+  ja/index.html   Japanese page
+  app.js          Shared calculator logic + i18n strings (vanilla JS, no build)
+  styles.css      Page styles (shared design tokens)
+```
+
+Features (KO / EN / JA only — no zh page): up to 20 trade rows (ticker, cost basis/proceeds or price x shares, fees, optional per-trade buy/sell FX), gain/loss netting, KO 22% (national 20% + local 2%) with editable 2,500,000 KRW annual deduction and May filing guide, EN short-term ordinary bracket vs long-term 0/15/20% with state rate and optional 3.8% NIIT, JA 20.315% (income 15% + reconstruction 0.315% + resident 5%) with NISA comparison, tax-loss harvesting simulator, comparison cards and a gain-level table, localStorage autosave, copy result and shareable query-string links.
 
 ## License
 
