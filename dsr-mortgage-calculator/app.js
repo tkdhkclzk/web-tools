@@ -60,7 +60,7 @@
       compareAnnual: '연간 원리금 상환액',
       compareDiff: '한도 차이',
       compareMax: '최대 대출 가능액',
-      compareNotice: '같은 소득·금리·기간에서 스트레스 금리 <b>{s}%p</b>를 더하면 최대 한도가 <b>{from}</b>에서 <b>{to}</b>로 <b>{diff}</b> 줄어듭니다(약 {pct}%).',
+      compareNotice: '같은 소득·금리·기간에서 스트레스 금리 <b>{s}%p</b>를 더하면 최대 한도가 <b>{from}</b>에서 <b>{to}</b>으로 <b>{diff}</b> 줄어듭니다(약 {pct}%).',
       tableTitleCol: '연 소득',
       tableRateHead: '금리 {v}%',
       tableCurrent: '현재',
