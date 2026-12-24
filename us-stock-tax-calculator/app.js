@@ -108,6 +108,8 @@
       badgeRate: '세율 22%',
       caption: '총 양도차익 <b>{net}</b> − 기본공제 <b>{ded}</b> = 과세표준 <b>{taxable}</b> × <b>22%</b>',
       captionLoss: '손익통산 결과 순손실 <b>{loss}</b> — 낼 세금이 없습니다.',
+      captionZero: '매수·매도 금액을 입력하면 손익통산과 예상 양도소득세를 계산합니다.',
+      noticeZero: '아직 입력된 거래가 없습니다. 종목별 매수·매도 금액(또는 단가×수량)을 입력하면 손익통산과 22% 양도소득세를 바로 계산합니다.',
       statProceeds: '총 매도금액 (원환산)',
       statProceedsSub: '총 매수금액 {cost} · 수수료 {fee}',
       statNet: '손익통산 순양도차익',
@@ -125,6 +127,7 @@
       statEffSub: '세금 ÷ 양도차익 (명목 22%)',
       gaugeDed: '기본공제 사용률',
       gaugeDedVal: '{p}% / 한도 {d}',
+      gaugeDedOver: '· 한도 초과',
       gaugeLoss: '손실 상계율 (이익 대비 손실)',
       gaugeLossVal: '{p}% · 손실 −{l} / 이익 +{g}',
       noticeLoss: '올해 손익통산 결과가 순손실 <b>{loss}</b>입니다. 해외주식 양도손실은 다음 해로 이월되지 않으므로, 같은 해(1/1~12/31) 안에 이익 종목을 매도해 통산하지 않으면 세금 효과가 사라집니다.',
@@ -138,6 +141,7 @@
       cmpRowTax: '예상 세액',
       cmpRowSaving: '절감 세액',
       cmpRowGain: '이익만 합산',
+      cmpRowExtra: '추가 손실',
       cmpTitle2: '손익통산 안 함',
       cmpTitle3: '기본공제 미적용',
       cmpTitle4: '추가 손실 확정 후',
@@ -195,9 +199,11 @@
       badgeNetting: 'Netting applied',
       badgeShort: 'Short-term',
       badgeLong: 'Long-term',
-      badgeRate: '{v} combined',
+      badgeRate: '{v}% combined',
       caption: 'Net capital gain <b>{net}</b> × <b>{rate}%</b> combined (federal {fed}% + state {st}%{niit})',
       captionLoss: 'Net capital loss of <b>{loss}</b> — no tax owed this year.',
+      captionZero: 'Enter your trades to see the estimated tax owed.',
+      noticeZero: 'No trades entered yet. Add your cost basis and proceeds (or price × shares) to see the net capital gain and estimated tax.',
       statProceeds: 'Total sale proceeds',
       statProceedsSub: 'Cost basis {cost} · fees {fee}',
       statNet: 'Net capital gain',
@@ -226,11 +232,13 @@
       cmpRowNet: 'Net capital gain',
       cmpRowRate: 'Combined rate',
       cmpRowTax: 'Estimated tax',
-      cmpRowSaving: 'Tax saved',
+      cmpRowSaving: 'Tax difference',
       cmpRowGain: 'Gains only',
+      cmpRowExtra: 'Harvested loss',
       cmpTitle2: '{other} instead @ {rate}%',
       cmpTitle3: 'Without netting (gains only)',
       cmpTitle4: 'After harvesting {extra} loss',
+      cmpTitle4None: 'After harvesting a loss',
       cmpNone: 'None',
       cmpExtraNone: 'Enter a loss to harvest to see the tax saved',
       cmpNote: 'Netting saves <b>{net}</b> in tax. Adding a harvested loss of <b>{extra}</b> would save another <b>{extraSave}</b>.',
@@ -284,6 +292,8 @@
       badgeRate: '税率 20.315%',
       caption: '譲渡益 <b>{net}</b> × <b>20.315%</b>（所得税15%＋復興特別所得税0.315%＋住民税5%）',
       captionLoss: '損益通算の結果、譲渡損失 <b>{loss}</b> — 税金はかかりません。',
+      captionZero: '金額を入力すると税額の目安を計算します。',
+      noticeZero: 'まだ取引が入力されていません。銘柄ごとの買付・売却金額（または単価×数量）を入力すると、損益通算と譲渡所得税20.315%の目安を計算します。',
       statProceeds: '売却代金合計（円換算）',
       statProceedsSub: '取得価額 {cost}・手数料 {fee}',
       statNet: '損益通算後の譲渡益',
@@ -314,6 +324,7 @@
       cmpRowTax: '税額の目安',
       cmpRowSaving: '節税額',
       cmpRowGain: '利益のみ合算',
+      cmpRowExtra: '追加損失',
       cmpTitle2: 'NISA（非課税）',
       cmpTitle3: '損益通算なし（利益のみ課税）',
       cmpTitle4: '追加の損失確定後',
@@ -440,8 +451,8 @@
     var a = Math.round(Math.abs(v));
     var sign = v < 0 ? '-' : '';
     if (CUR === 'USD') {
-      if (a >= 1000000) return sign + '$' + fmtNum(a / 1000000, 1) + 'M';
-      if (a >= 1000) return sign + '$' + fmtNum(a / 1000, a >= 10000 ? 0 : 1) + 'K';
+      if (a >= 1000000) return sign + '$' + fmtNum(a / 1000000, 2) + 'M';
+      if (a >= 10000) return sign + '$' + fmtNum(a / 1000, a >= 100000 ? 0 : 1) + 'K';
       return sign + '$' + fmtNum(a, 0);
     }
     if (CUR === 'KRW') {
@@ -449,8 +460,8 @@
       if (a >= 10000) return sign + fmtNum(a / 10000, a >= 1000000 ? 1 : 0) + '만';
       return sign + fmtNum(a, 0) + '원';
     }
-    if (a >= 100000000) return sign + fmtNum(a / 100000000, 1) + '億円';
-    if (a >= 10000) return sign + fmtNum(a / 10000, a >= 1000000 ? 1 : 0) + '万円';
+    if (a >= 100000000) return sign + fmtNum(a / 100000000, a >= 1000000000 ? 0 : 2) + '億円';
+    if (a >= 1000000) return sign + fmtNum(a / 10000, a >= 10000000 ? 0 : 1) + '万円';
     return sign + fmtNum(a, 0) + '円';
   }
 
@@ -538,7 +549,8 @@
       c.afterTax = netGain - tax;
       c.effRate = netGain > 0 ? tax / netGain * 100 : 0;
       c.dedRemaining = Math.max(0, ded - Math.max(0, netGain));
-      c.dedUsedPct = ded > 0 ? clamp(Math.max(0, netGain) / ded * 100, 0, 200) : 0;
+      c.dedUsedPct = ded > 0 ? Math.max(0, netGain) / ded * 100 : 0;
+      c.dedOver = ded > 0 && netGain > ded;
       c.rateLabel = '22';
       c.marginal = KR_RATE;
     } else if (MODE === 'us') {
@@ -617,7 +629,9 @@
 
     html += '<div class="result-total">' + money(c.tax) + '</div>';
 
-    if (c.netGain <= 0) {
+    if (c.netGain === 0) {
+      html += '<p class="result-caption">' + esc(T.captionZero) + '</p>';
+    } else if (c.netGain < 0) {
       html += '<p class="result-caption">' + tf(T.captionLoss, { loss: esc(fmtCompact(c.losses)) }) + '</p>';
     } else if (MODE === 'kr') {
       html += '<p class="result-caption">' + tf(T.caption, {
@@ -695,7 +709,7 @@
     if (MODE === 'kr') {
       var dedW = clamp(c.dedUsedPct, 0, 100);
       html += '<div class="gauge-row"><div class="gauge-head"><span class="gauge-label">' + esc(T.gaugeDed) + '</span><span class="gauge-val">' +
-        esc(tf(T.gaugeDedVal, { p: fmtNum(c.dedUsedPct, 0), d: fmtCompact(c.ded) })) + '</span></div>';
+        esc(tf(T.gaugeDedVal, { p: fmtNum(dedW, 0), d: fmtCompact(c.ded) }) + (c.dedOver ? ' ' + T.gaugeDedOver : '')) + '</span></div>';
       html += '<div class="gauge-track"><span class="gauge-fill ' + (c.dedUsedPct >= 100 ? 'gauge-profit' : 'gauge-avg') +
         '" style="width:' + dedW.toFixed(1) + '%"></span><i class="gauge-limit" style="left:100%"></i></div></div>';
     }
@@ -706,7 +720,9 @@
     html += '</div>';
 
     /* notice */
-    if (c.netGain <= 0) {
+    if (c.netGain === 0) {
+      html += '<div class="notice notice-info">' + esc(T.noticeZero) + '</div>';
+    } else if (c.netGain < 0) {
       html += '<div class="notice notice-warn">' + tf(T.noticeLoss, { loss: esc(fmtCompact(Math.abs(c.netGain))) }) + '</div>';
     } else if (MODE === 'kr' && c.taxable <= 0) {
       html += '<div class="notice notice-ok">' + tf(T.noticeNoTax, {
@@ -767,7 +783,7 @@
         [T.cmpRowSaving, plus(c.savedDed), 'profit-txt']
       ], false);
       html += cmpCard(T.cmpTitle4, c.taxAfter, c.extra > 0 ? '' : esc(T.cmpExtraNone), [
-        [T.cmpRowGain, c.extra > 0 ? '−' + esc(fmtShort(c.extra)) : esc(T.cmpNone)],
+        [T.cmpRowExtra, c.extra > 0 ? '−' + esc(fmtShort(c.extra)) : esc(T.cmpNone)],
         [T.cmpRowTax, esc(fmtShort(c.taxAfter))],
         [T.cmpRowSaving, plus(c.savedExtra), 'profit-txt']
       ], false, c.extra <= 0);
@@ -801,8 +817,8 @@
         [T.cmpRowTax, esc(fmtShort(c.taxNoNet))],
         [T.cmpRowSaving, plus(c.savedNet), 'profit-txt']
       ], false);
-      html += cmpCard(tf(T.cmpTitle4, { extra: fmtShort(c.extra) }), c.taxAfter, c.extra > 0 ? '' : esc(T.cmpExtraNone), [
-        [T.cmpRowGain, c.extra > 0 ? '−' + esc(fmtShort(c.extra)) : esc(T.cmpNone)],
+      html += cmpCard(c.extra > 0 ? tf(T.cmpTitle4, { extra: fmtShort(c.extra) }) : T.cmpTitle4None, c.taxAfter, c.extra > 0 ? '' : esc(T.cmpExtraNone), [
+        [T.cmpRowExtra, c.extra > 0 ? '−' + esc(fmtShort(c.extra)) : esc(T.cmpNone)],
         [T.cmpRowTax, esc(fmtShort(c.taxAfter))],
         [T.cmpRowSaving, plus(c.savedExtra), 'profit-txt']
       ], false, c.extra <= 0);
@@ -831,7 +847,7 @@
         [T.cmpRowSaving, plus(c.savedNet), 'profit-txt']
       ], false);
       html += cmpCard(T.cmpTitle4, c.taxAfter, c.extra > 0 ? '' : esc(T.cmpExtraNone), [
-        [T.cmpRowGain, c.extra > 0 ? '−' + esc(fmtShort(c.extra)) : esc(T.cmpNone)],
+        [T.cmpRowExtra, c.extra > 0 ? '−' + esc(fmtShort(c.extra)) : esc(T.cmpNone)],
         [T.cmpRowTax, esc(fmtShort(c.taxAfter))],
         [T.cmpRowSaving, plus(c.savedExtra), 'profit-txt']
       ], false, c.extra <= 0);
