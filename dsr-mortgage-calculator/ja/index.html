@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>住宅ローン借入可能額・返済負担率(DSR)シミュレーター — 年収・金利・ストレス金利で計算 | Web Tools</title>
+  <meta name="description" content="年収・返済負担率の上限（30%・35%など）・既存ローンの年間返済額・金利・ストレス金利・借入期間を入力すると、住宅ローンの借入可能額、毎月の返済額、総利息、返済負担率をすぐ計算。ストレス金利あり・なしの比較、年収別・金利別の早見表、元利均等・元金均等・利息のみの比較にも対応した無料ツールです。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="住宅ローン借入可能額・返済負担率(DSR)シミュレーター">
+  <meta property="og:description" content="年収と返済負担率の上限、金利、既存ローンから、ストレス金利を適用した借入可能額と毎月返済額・総利息を計算。年収別・金利別の比較表付き。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="住宅ローン借入可能額・返済負担率(DSR)シミュレーター">
+  <meta name="twitter:description" content="年収と返済負担率の上限、金利、既存ローンから、ストレス金利を適用した借入可能額と毎月返済額・総利息を計算。年収別・金利別の比較表付き。">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 30L32 12l22 18'/%3E%3Cpath d='M15 27v24h34V27'/%3E%3Cpath d='M26 51V37h12v14'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "住宅ローン借入可能額・返済負担率(DSR)シミュレーター",
+  "url": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/",
+  "description": "年収・返済負担率の上限（30%・35%など）・既存ローンの年間返済額・金利・ストレス金利・借入期間を入力すると、住宅ローンの借入可能額、毎月の返済額、総利息、返済負担率をすぐ計算。ストレス金利あり・なしの比較、年収別・金利別の早見表、元利均等・元金均等・利息のみの比較にも対応した無料ツールです。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "返済負担率（DSR）とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "年収に占めるすべてのローンの年間返済額の割合です。住宅ローン以外に自動車ローンやカードローンがある場合、その年間返済額も含めて計算します。金融機関はこの比率が一定以下になるように借入額を決めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "借入可能額はどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "年間返済額の上限 = 年収 × 返済負担率の上限 − 既存ローンの年間返済額。この金額を、ストレス金利を加えた金利と期間・返済方式で逆算して借入可能額を求めます。例：年収600万円・返済負担率35%・金利1.5%・ストレス加算1.0%・35年元利均等の場合、借入可能額は約4,895万円です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ストレス金利とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "金利上昇に備えて、審査上の返済負担率を計算するときだけ加える金利です。実際の返済金利には加算されません。このシミュレーターでは、ストレス金利を加えた場合と加えない場合の借入可能額を並べて表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "元利均等と元金均等はどう違いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "元利均等は毎月の返済額が一定で、最初は利息の割合が大きくなります。元金均等は毎月の元金が一定で、初回の返済額は大きくなりますが、残高が早く減るため総利息は少なくなります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "既存ローンがあると借入額はどれくらい減りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "既存ローンの年間返済額だけ、新しい住宅ローンに回せる年間返済額が減ります。年収600万円・返済負担率35%なら年間210万円の枠のうち、既存ローンの年間返済額を差し引いた分が新しいローンに使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "フラット35の返済負担率の基準は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "フラット35では年収400万円未満は30%以下、年収400万円以上は35%以下が基準です。民間金融機関は35〜40%程度を目安に設定している場合が多く、実際の基準は金融機関の審査により異なります。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5 12 4l9 7.5"/>
+            <path d="M5.5 10.5V20h13v-9.5"/>
+            <path d="M9.5 20v-6h5v6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">住宅ローン借入可能額シミュレーター</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語選択">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ハブ</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト/ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · インストール不要</p>
+        <h1>住宅ローン借入可能額・返済負担率(DSR)シミュレーター</h1>
+        <p class="hero-sub">年収と返済負担率の上限、金利、既存ローンを入力すると、<strong>ストレス金利を適用した借入可能額</strong>と、実際の金利での毎月返済額・総利息をすぐに計算します。年収別・金利別の比較表と返済負担率ゲージ付き。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">ローンの条件</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-income">年収（税込）</label>
+            <div class="input-unit">
+              <input id="in-income" type="number" min="0" step="100000" value="6000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+            <div class="chips" id="income-chips" role="group">
+              <button type="button" class="chip" data-income="4000000">400万円</button>
+              <button type="button" class="chip" data-income="6000000">600万円</button>
+              <button type="button" class="chip" data-income="8000000">800万円</button>
+              <button type="button" class="chip" data-income="10000000">1,000万円</button>
+            </div>
+            <p class="field-help">額面（税引前）の年収で計算します。入力値はこのブラウザにのみ保存されます。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">金利（年）</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="30" step="0.1" value="1.5" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="rate-chips" role="group">
+              <button type="button" class="chip" data-rate="1.0">1.0%</button>
+              <button type="button" class="chip" data-rate="1.5">1.5%</button>
+              <button type="button" class="chip" data-rate="2.0">2.0%</button>
+              <button type="button" class="chip" data-rate="2.5">2.5%</button>
+            </div>
+            <p class="field-help">一般的な例です。実際の金利は金融機関・プラン・変動/固定で異なります。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-term">借入期間</label>
+            <div class="tabs tabs-5" id="term-tabs" role="group" aria-label="借入期間">
+              <button type="button" class="tab" data-years="15" aria-pressed="false">15年</button>
+              <button type="button" class="tab" data-years="25" aria-pressed="false">25年</button>
+              <button type="button" class="tab is-active" data-years="30" aria-pressed="true">30年</button>
+              <button type="button" class="tab is-active" data-years="35" aria-pressed="true">35年</button>
+              <button type="button" class="tab" data-years="40" aria-pressed="false">40年</button>
+            </div>
+            <div class="input-unit">
+              <input id="in-term" type="number" min="1" max="50" step="1" value="35" inputmode="numeric" autocomplete="off">
+              <span class="unit">年</span>
+            </div>
+            <p class="field-help">最大50年まで計算できます。</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-method">返済方式</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-method">
+                <label class="seg-opt"><input type="radio" name="method" value="annuity" checked><span>元利均等</span></label>
+                <label class="seg-opt"><input type="radio" name="method" value="equal"><span>元金均等</span></label>
+                <label class="seg-opt"><input type="radio" name="method" value="bullet"><span>利息のみ</span></label>
+            </div>
+            <p class="field-help">元利均等は毎月の返済額が一定、元金均等は初回が高く徐々に減ります。利息のみは満期まで利息だけを支払います。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-stress">ストレス金利の加算</label>
+            <div class="chips" id="stress-chips" role="group">
+              <button type="button" class="chip" data-stress="0.5">+0.5%</button>
+              <button type="button" class="chip" data-stress="1.0">+1.0%</button>
+              <button type="button" class="chip" data-stress="1.5">+1.5%</button>
+              <button type="button" class="chip" data-stress="0">なし 0%</button>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-stress" type="number" min="0" max="15" step="0.05" value="1.0" inputmode="decimal" autocomplete="off">
+              <span class="unit">%p</span>
+            </div>
+            <p class="field-note">プリセットは<b>参考例</b>です。実際のストレス金利は金融機関・審査方針・プランにより異なります（+0.5〜1.0%程度が例）。異なる場合は直接入力してください。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-dsrlimit">返済負担率の上限</label>
+            <div class="chips" id="dsr-chips" role="group">
+              <button type="button" class="chip" data-dsr="30">30%</button>
+              <button type="button" class="chip" data-dsr="35">35%</button>
+              <button type="button" class="chip" data-dsr="40">40%</button>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-dsrlimit" type="number" min="1" max="100" step="1" value="35" inputmode="numeric" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-help">フラット35では年収400万円未満は30%以下、400万円以上は35%以下が基準です。民間金融機関は35〜40%程度を目安にしている場合が多く、実際の基準は金融機関により異なります。</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-debt">既存ローンの年間返済額</span>
+            <div class="buy-rows debt-rows" id="debt-rows"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-debt">+ 既存ローンを追加</button>
+            <p class="field-help">自動車ローン・カードローン・教育ローンなど、すでに返済中のローンの年間返済額を入力すると、その分だけ新しい住宅ローンの借入可能額が減ります。なければ空欄のままでください。</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">初期化</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">計算結果</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn" id="btn-link">共有リンクをコピー</button>
+          </div>
+          <p class="result-hint">入力値はこのブラウザにのみ保存され、サーバーには送信されません。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">ストレス金利あり vs なし</h2>
+            <p class="section-sub">同じ条件で、ストレス金利を加えた場合と加えない場合の借入可能額を比較します。</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-table">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-table">年収別・金利別の借入可能額</h2>
+            <p class="section-sub">入力した条件の周辺（年収 ±100万円 · 金利 ±0.5%）の借入可能額を一覧で確認できます。</p>
+          </div>
+        </div>
+        <div class="card table-card" id="limit-table-wrap"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">あわせて使いたいツール</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ハブ</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール集</strong>
+            <span class="related-desc">この住宅ローン計算機を含む無料ツールを一か所に。登録・インストール不要で、新しいツールを毎日追加しています。</span>
+            <span class="related-cta">ツールを見る →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/ja/">
+            <span class="related-tag">ローン · 返済</span>
+            <strong>ローン利息計算機 — 3つの返済方式を比較</strong>
+            <span class="related-desc">借入額・金利・期間から元利均等・元金均等・満期一括の毎月返済額と総利息、返済予定表を確認できます。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/ja/">
+            <span class="related-tag">複利 · 投資</span>
+            <strong>複利・積立投資シミュレーター</strong>
+            <span class="related-desc">初期投資額・毎月の積立額・年利回りから5・10・20・30年後の予想資産と累計元本、純利益を計算します。</span>
+            <span class="related-cta">シミュレーターを開く →</span>
+          </a>
+          <a class="related-card" href="../../stock-average-calculator/ja/">
+            <span class="related-tag">株式 · 平均単価</span>
+            <strong>株式ナンピン買い・平均取得単価計算機</strong>
+            <span class="related-desc">分割買付の平均取得単価と手数料・税金込みの損益分岐点(BEP)、現在値の評価損益を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>返済負担率（DSR）とは何ですか？</summary>
+            <div class="faq-a"><p>年収に占めるすべてのローンの年間返済額の割合です。住宅ローン以外に自動車ローンやカードローンがある場合、その年間返済額も含めて計算します。金融機関はこの比率が一定以下になるように借入額を決めます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>借入可能額はどう計算しますか？</summary>
+            <div class="faq-a"><p>年間返済額の上限 = 年収 × 返済負担率の上限 − 既存ローンの年間返済額。この金額を、ストレス金利を加えた金利と期間・返済方式で逆算して借入可能額を求めます。例：年収600万円・返済負担率35%・金利1.5%・ストレス加算1.0%・35年元利均等の場合、借入可能額は約4,895万円です。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>ストレス金利とは何ですか？</summary>
+            <div class="faq-a"><p>金利上昇に備えて、審査上の返済負担率を計算するときだけ加える金利です。実際の返済金利には加算されません。このシミュレーターでは、ストレス金利を加えた場合と加えない場合の借入可能額を並べて表示します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>元利均等と元金均等はどう違いますか？</summary>
+            <div class="faq-a"><p>元利均等は毎月の返済額が一定で、最初は利息の割合が大きくなります。元金均等は毎月の元金が一定で、初回の返済額は大きくなりますが、残高が早く減るため総利息は少なくなります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>既存ローンがあると借入額はどれくらい減りますか？</summary>
+            <div class="faq-a"><p>既存ローンの年間返済額だけ、新しい住宅ローンに回せる年間返済額が減ります。年収600万円・返済負担率35%なら年間210万円の枠のうち、既存ローンの年間返済額を差し引いた分が新しいローンに使えます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>フラット35の返済負担率の基準は？</summary>
+            <div class="faq-a"><p>フラット35では年収400万円未満は30%以下、年収400万円以上は35%以下が基準です。民間金融機関は35〜40%程度を目安に設定している場合が多く、実際の基準は金融機関の審査により異なります。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提</h2>
+        <ul>
+          <li>月利 = 年利 ÷ 12、期間は月数で計算します。ストレス金利 = 実際の金利 + ストレス金利の加算。</li>
+          <li>元利均等：毎月返済額 = 元金 × i ÷ (1 − (1 + i)<sup>−n</sup>)（i = 月利、n = 月数）。返済負担率の年間返済額 = 毎月返済額 × 12（ストレス金利基準）。</li>
+          <li>元金均等：初年度の年間返済額 = 元金 × [12/n + i × (12 − 66/n)]。毎月返済額は初月と平均を併記します。</li>
+          <li>利息のみ（満期一括）：年間返済額 = 元金 ÷ min(借入期間, 10年) + 元金 × ストレス金利。毎月返済額は利息のみで、元金は満期に一括返済とします。</li>
+          <li>借入可能額 = max(0, 年収 × 返済負担率の上限 − 既存ローンの年間返済額) ÷ 選択した返済方式の年間返済係数。</li>
+          <li>ストレス金利のプリセットと返済負担率の上限は参考例です。実際の基準は金融機関・時期・プランにより異なるためご確認ください。</li>
+          <li>金融機関の端数処理・日割り計算・優遇金利・据置期間・繰上返済条件などにより結果が異なる場合があります。</li>
+          <li>入力値はサーバーに送信されず、このブラウザ(localStorage)と共有リンクにのみ保存されます。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">このシミュレーターは参考用の試算ツールです。実際の借入可能額は金融機関・商品・地域・施行時期の規制により異なります。借入前に金融機関の審査結果をご確認ください。</p>
+      <p class="footer-meta">© 2026 Web Tools · Cookie・追跡なし · すべての計算はブラウザ内で実行されます。</p>
+      <nav class="footer-links" aria-label="サイト情報">
+        <a href="../../about/ja/">概要</a>
+        <a href="../../privacy/ja/">プライバシーポリシー</a>
+        <a href="../../contact/ja/">お問い合わせ</a>
+        <a href="../../disclaimer/ja/">免責事項</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

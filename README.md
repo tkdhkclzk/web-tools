@@ -50,6 +50,7 @@ The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blo
 | 4 | Loan Interest Calculator (대출이자 계산기 — 원리금균등·원금균등·만기일시 비교) | [열기](https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/) | [打开](https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/zh/) | [Open](https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/) |
 | 5 | Interactive Market Chart — 1D/1W/1M/1Y/5Y/ALL (일·주·월·년 인터랙티브 시세 차트) | [열기](https://tkdhkclzk.github.io/web-tools/market-chart/) | [(EN)](https://tkdhkclzk.github.io/web-tools/market-chart/en/) | [Open](https://tkdhkclzk.github.io/web-tools/market-chart/en/) | [開く](https://tkdhkclzk.github.io/web-tools/market-chart/ja/) |
 | 6 | Stock Average Down & Break-Even Calculator (주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점) | [열기](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/) | [打开](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/) | [Open](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/) |
+| 7 | DSR & Mortgage Affordability Calculator (DSR·주택담보대출 한도 계산기 — 스트레스 DSR 반영) | [열기](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/) |
 
 New tools are added daily under `/{tool-slug}/` (with `/zh/`, `/en/` and `/ja/` variants when available).
 
@@ -108,6 +109,19 @@ stock-average-calculator/
 ```
 
 Features: split-buy average price for up to 20 purchases (fractional shares), fee/tax-aware break-even price (BEP), unrealized P/L and return at the current price, target-average solver (shares and amount needed), KRW/USD/JPY/CNY currency switch, localStorage autosave, copy result and shareable query-string links.
+
+### DSR & Mortgage Affordability Calculator files
+
+```
+dsr-mortgage-calculator/
+  index.html      Korean page
+  en/index.html   English page
+  ja/index.html   Japanese page
+  app.js          Shared calculator logic + i18n strings (vanilla JS, no build)
+  styles.css      Page styles (shared design tokens)
+```
+
+Features (KO / EN / JA only — no zh page): stress DSR buffer presets (수도권 1.2%p · 지방 0.75%p · 일반 1.5%p · custom), DSR limit presets (bank 40% / non-bank 50%, EN DTI 36% / 43% QM, JA 30% / 35% / 40%), existing debt rows, maximum loan with and without the stress buffer, monthly payment and total interest at the actual rate, DSR usage gauge, income-by-rate comparison table (±1,000만 원 / ±0.5%p), localStorage autosave, copy result and shareable query-string links.
 
 ## License
 

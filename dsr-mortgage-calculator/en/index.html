@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer | Web Tools</title>
+  <meta name="description" content="Enter your gross annual income, target DTI limit (36% conventional or 43% QM), existing monthly debts, interest rate, stress buffer and term to see the maximum mortgage you can afford — plus monthly P&amp;I, total interest, DTI usage and an income-by-rate comparison table. Free, no sign-up.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer">
+  <meta property="og:description" content="See the maximum mortgage your income supports under a 36% or 43% DTI limit, with a +0.5% / +1.0% stress buffer, monthly P&amp;I and total interest.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer">
+  <meta name="twitter:description" content="See the maximum mortgage your income supports under a 36% or 43% DTI limit, with a +0.5% / +1.0% stress buffer, monthly P&amp;I and total interest.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 30L32 12l22 18'/%3E%3Cpath d='M15 27v24h34V27'/%3E%3Cpath d='M26 51V37h12v14'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mortgage Affordability & DTI Limit Calculator",
+  "url": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/",
+  "description": "Enter your gross annual income, target DTI limit (36% conventional or 43% QM), existing monthly debts, interest rate, stress buffer and term to see the maximum mortgage you can afford — plus monthly P&I, total interest, DTI usage and an income-by-rate comparison table. Free, no sign-up.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a mortgage affordability / DTI calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It estimates the largest mortgage you can qualify for from your gross income and a debt-to-income (DTI) limit. Lenders compare your total monthly debt payments — including the new mortgage's principal and interest — with your gross monthly income. Your available annual debt service is income × DTI limit − existing debts, and the loan is solved backwards from that budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use the 36% or 43% DTI limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "36% is a common conventional benchmark; 43% is the Qualified Mortgage (QM) cap for many loans. Some programs allow higher limits. A higher limit increases the maximum mortgage but leaves less room in your budget — use the figure your lender quotes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a stress buffer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A stress buffer adds a percentage-point margin to your interest rate when you are qualified, to check that you could still pay if rates rise. This calculator shows the maximum mortgage both with and without the buffer, so you can see how much it reduces your limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are monthly P&I and total interest calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a fixed-rate mortgage, monthly P&I = principal × i ÷ (1 − (1 + i)^−n), where i = annual rate ÷ 12 and n = number of months. Total interest = monthly P&I × n − principal. Equal principal and interest-only options are shown for comparison."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the stress-tested loan smaller than the plain DTI loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The stress buffer raises the qualifying rate, so the same annual debt-service budget supports less principal. For example, a $90,000 income with a 36% DTI limit and no other debt supports about $406K at a 7.0% qualifying rate (6.5% + 0.5%) versus about $427K at 6.5%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include property tax, insurance and HOA dues?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — this calculator covers principal and interest only. Lenders often include property taxes, homeowners insurance, HOA dues and mortgage insurance in a fuller housing-payment test; add those to your existing debts or lower the DTI limit to leave room for them."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5 12 4l9 7.5"/>
+            <path d="M5.5 10.5V20h13v-9.5"/>
+            <path d="M9.5 20v-6h5v6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Mortgage &amp; DTI Calculator</span>
+          <span class="brand-tagline">Web Tools · Free online tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · No install</p>
+        <h1>Mortgage Affordability &amp; DTI Limit Calculator</h1>
+        <p class="hero-sub">Enter your <strong>gross annual income</strong>, target <strong>DTI limit</strong> (36% or 43% QM), existing monthly debts, interest rate and a stress buffer to see the <strong>maximum mortgage</strong> you can afford — plus monthly P&amp;I, total interest, a DTI usage gauge and a comparison table.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Loan details</h2>
+
+          <div class="field">
+            <label class="field-label" for="in-income">Annual gross income</label>
+            <div class="input-unit">
+              <input id="in-income" type="number" min="0" step="1000" value="90000" inputmode="numeric" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+            <div class="chips" id="income-chips" role="group">
+              <button type="button" class="chip" data-income="60000">$60,000</button>
+              <button type="button" class="chip" data-income="90000">$90,000</button>
+              <button type="button" class="chip" data-income="120000">$120,000</button>
+              <button type="button" class="chip" data-income="150000">$150,000</button>
+            </div>
+            <p class="field-help">Use gross (pre-tax) income. Values stay in your browser only.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-rate">Interest rate (annual)</label>
+            <div class="input-unit">
+              <input id="in-rate" type="number" min="0" max="30" step="0.1" value="6.5" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="rate-chips" role="group">
+              <button type="button" class="chip" data-rate="5.5">5.5%</button>
+              <button type="button" class="chip" data-rate="6.5">6.5%</button>
+              <button type="button" class="chip" data-rate="7.5">7.5%</button>
+              <button type="button" class="chip" data-rate="8.5">8.5%</button>
+            </div>
+            <p class="field-help">Example market rates — your actual rate depends on lender, credit profile and points.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-term">Loan term</label>
+            <div class="tabs tabs-3" id="term-tabs" role="group" aria-label="Loan term">
+              <button type="button" class="tab" data-years="15" aria-pressed="false">15 yr</button>
+              <button type="button" class="tab" data-years="20" aria-pressed="false">20 yr</button>
+              <button type="button" class="tab is-active" data-years="30" aria-pressed="true">30 yr</button>
+            </div>
+            <div class="input-unit">
+              <input id="in-term" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" autocomplete="off">
+              <span class="unit">yr</span>
+            </div>
+            <p class="field-help">Up to 50 years can be calculated.</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-method">Repayment method</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-method">
+                <label class="seg-opt"><input type="radio" name="method" value="annuity" checked><span>Fixed P&amp;I</span></label>
+                <label class="seg-opt"><input type="radio" name="method" value="equal"><span>Equal principal</span></label>
+                <label class="seg-opt"><input type="radio" name="method" value="bullet"><span>Interest-only</span></label>
+            </div>
+            <p class="field-help">Fixed P&amp;amp;I keeps the monthly payment constant. Equal principal starts higher and falls over time. Interest-only pays interest until maturity.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-stress">Stress buffer (added to the rate)</label>
+            <div class="chips" id="stress-chips" role="group">
+              <button type="button" class="chip" data-stress="0.5">+0.5%p</button>
+              <button type="button" class="chip" data-stress="1.0">+1.0%p</button>
+              <button type="button" class="chip" data-stress="1.5">+1.5%p</button>
+              <button type="button" class="chip" data-stress="0">None 0%p</button>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-stress" type="number" min="0" max="15" step="0.05" value="0.5" inputmode="decimal" autocomplete="off">
+              <span class="unit">%p</span>
+            </div>
+            <p class="field-note">Presets are <b>examples only</b>. Stress-test margins vary by lender, regulator and loan type (a +0.5% to +1.0% buffer is common). If your lender uses a different figure, enter it directly.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-dsrlimit">Target DTI limit</label>
+            <div class="chips" id="dsr-chips" role="group">
+              <button type="button" class="chip" data-dsr="36">36% conventional</button>
+              <button type="button" class="chip" data-dsr="43">43% QM</button>
+            </div>
+            <div class="input-unit" style="margin-top:8px;">
+              <input id="in-dsrlimit" type="number" min="1" max="100" step="1" value="36" inputmode="numeric" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-help">U.S. lenders often cap total debt payments at 36% (conventional) or 43% (Qualified Mortgage). Limits vary by program, lender and credit profile.</p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="lbl-debt">Existing monthly debt payments</span>
+            <div class="buy-rows debt-rows" id="debt-rows"></div>
+            <button type="button" class="btn add-row-btn" id="btn-add-debt">+ Add debt</button>
+            <p class="field-help">Auto loans, student loans, credit cards, personal loans — enter the monthly payment for each. The annual total is subtracted from your DTI budget. Leave empty if none.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">Result summary</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn" id="btn-link">Copy share link</button>
+          </div>
+          <p class="result-hint">Your inputs stay in this browser and are never sent to a server.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">With vs. without the stress buffer</h2>
+            <p class="section-sub">Compare the maximum mortgage under the same terms, with and without the stress buffer added to your rate.</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-table">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-table">Maximum mortgage by income and rate</h2>
+            <p class="section-sub">See the maximum mortgage around your inputs (income ±$10,000 · rate ±0.5%p) under the stress buffer.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="limit-table-wrap"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">More free tools to pair with this</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free web tools hub — calculators &amp; converters</strong>
+            <span class="related-desc">All free tools in one place, including this mortgage calculator. No sign-up or install, and new tools are added daily.</span>
+            <span class="related-cta">Browse tools →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/en/">
+            <span class="related-tag">Loans · Repayment</span>
+            <strong>Loan Interest Calculator — 3 repayment methods</strong>
+            <span class="related-desc">Compare annuity, equal principal and bullet repayment — monthly payment, total interest and full amortization schedule.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">Compounding · Investing</span>
+            <strong>Compound Growth Calculator — 5/10/20/30 years</strong>
+            <span class="related-desc">Enter an initial amount, monthly contribution and annual return to project your balance, contributions and net gain.</span>
+            <span class="related-cta">Open simulator →</span>
+          </a>
+          <a class="related-card" href="../../stock-average-calculator/en/">
+            <span class="related-tag">Stocks · Cost basis</span>
+            <strong>Stock Average Down &amp; Break-Even Calculator</strong>
+            <span class="related-desc">Enter each purchase to get your new average cost, fee-aware break-even price (BEP) and unrealized P/L.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is a mortgage affordability / DTI calculator?</summary>
+            <div class="faq-a"><p>It estimates the largest mortgage you can qualify for from your gross income and a debt-to-income (DTI) limit. Lenders compare your total monthly debt payments — including the new mortgage's principal and interest — with your gross monthly income. Your available annual debt service is income × DTI limit − existing debts, and the loan is solved backwards from that budget.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Should I use the 36% or 43% DTI limit?</summary>
+            <div class="faq-a"><p>36% is a common conventional benchmark; 43% is the Qualified Mortgage (QM) cap for many loans. Some programs allow higher limits. A higher limit increases the maximum mortgage but leaves less room in your budget — use the figure your lender quotes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is a stress buffer?</summary>
+            <div class="faq-a"><p>A stress buffer adds a percentage-point margin to your interest rate when you are qualified, to check that you could still pay if rates rise. This calculator shows the maximum mortgage both with and without the buffer, so you can see how much it reduces your limit.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How are monthly P&amp;I and total interest calculated?</summary>
+            <div class="faq-a"><p>For a fixed-rate mortgage, monthly P&amp;I = principal × i ÷ (1 − (1 + i)^−n), where i = annual rate ÷ 12 and n = number of months. Total interest = monthly P&amp;I × n − principal. Equal principal and interest-only options are shown for comparison.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why is the stress-tested loan smaller than the plain DTI loan?</summary>
+            <div class="faq-a"><p>The stress buffer raises the qualifying rate, so the same annual debt-service budget supports less principal. For example, a $90,000 income with a 36% DTI limit and no other debt supports about $406K at a 7.0% qualifying rate (6.5% + 0.5%) versus about $427K at 6.5%.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does this include property tax, insurance and HOA dues?</summary>
+            <div class="faq-a"><p>No — this calculator covers principal and interest only. Lenders often include property taxes, homeowners insurance, HOA dues and mortgage insurance in a fuller housing-payment test; add those to your existing debts or lower the DTI limit to leave room for them.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">Calculation assumptions</h2>
+        <ul>
+          <li>Monthly rate = annual rate ÷ 12; the term is calculated in months. Qualifying (stress) rate = actual rate + stress buffer.</li>
+          <li>Fixed P&amp;I: monthly P&amp;I = principal × i ÷ (1 − (1 + i)<sup>−n</sup>) (i = monthly rate, n = months). Annual debt service for DTI = monthly P&amp;I × 12 at the qualifying rate.</li>
+          <li>Equal principal: first-year debt service = principal × [12/n + i × (12 − 66/n)]. The monthly payment is shown as month 1 and as the average.</li>
+          <li>Interest-only: annual debt service = principal ÷ min(term, 10 years) + principal × qualifying rate (principal treated as amortised over up to 10 years, a common DSR convention). The monthly payment shown is interest only.</li>
+          <li>Maximum mortgage = max(0, income × DTI limit − existing annual debt payments) ÷ the annual debt-service factor for the chosen repayment method.</li>
+          <li>Stress buffer presets and DTI limits are examples; confirm your lender's and program's current rules.</li>
+          <li>Rounding, fees, taxes, insurance and lender overlays can change your actual approval.</li>
+          <li>Inputs are never sent to a server; they stay in this browser (localStorage) and the share link only.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is for estimation only. Actual loan limits depend on the lender, product, region and regulations in effect. Confirm your lender's underwriting before borrowing.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · All calculations run in your browser.</p>
+      <nav class="footer-links" aria-label="Site information">
+        <a href="../../about/en/">About</a>
+        <a href="../../privacy/en/">Privacy Policy</a>
+        <a href="../../contact/en/">Contact</a>
+        <a href="../../disclaimer/en/">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>
