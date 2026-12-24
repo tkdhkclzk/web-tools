@@ -138,6 +138,10 @@
   ]
 }
   </script>
+<!-- BREADCRUMB-LD -->
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "米国株 譲渡所得税・損益通算 計算ツール", "item": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/"}]}
+  </script>
 </head>
 <body>
   <div class="page">
@@ -410,7 +414,24 @@
           <li>入力値はサーバーに送信されず、このブラウザ(localStorage)と共有リンクにのみ保存されます。</li>
         </ul>
       </section>
-    </main>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">関連計算ツール &amp; ガイド</h2>
+      <p class="wt-related-label">無料計算ツール</p>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../stock-average-calculator/ja/"><span class="wt-related-kicker">計算ツール</span><span class="wt-related-name">株式ナンピン買い・平均取得単価計算機</span><span class="wt-related-desc">ナンピン後の平均単価・損益分岐点</span></a></li>
+        <li><a class="wt-related-card" href="../../stock-dividend-calculator/ja/"><span class="wt-related-kicker">計算ツール</span><span class="wt-related-name">銘柄別 配当金シミュレーター</span><span class="wt-related-desc">銘柄ごとの税引後月分配と目標額</span></a></li>
+        <li><a class="wt-related-card" href="../../compound-growth-calculator/ja/"><span class="wt-related-kicker">計算ツール</span><span class="wt-related-name">複利・積立投資シミュレーター</span><span class="wt-related-desc">5・10・20・30年後の予想資産</span></a></li>
+      </ul>
+      <p class="wt-related-label">あわせて読みたい記事</p>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../blog/posts/stock-average-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">ナンピン平均取得単価・損益分岐点(BEP)の無料計算機 — 3,200円100株＋2,800円200株の平均単価は？</span><span class="wt-related-desc">株価が下がったときに買い増し（ナンピン）すると、平均取得単価はいくら下がるのでしょうか。 買付価格と数量を回数ごとに入力するだけで…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/schd-2027-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">SCHD 分配金成長率0.8％なのに総リターン29.3％？2027年も保有を続けて大丈夫？</span><span class="wt-related-desc">SCHDの2026年の分配金は、ほぼ横ばいでした。年間の1株あたり分配金は1.0557ドルで、前年比わずか+0.8％です。 ところが…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/us-stock-tax-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">米国株で利益70万円・損失15万円なら税金はいくら？損益通算と税率20.315%をやさしく計算</span><span class="wt-related-desc">米国株やETFを売却したときの税金、ちゃんと計算できていますか？ 上場株式等の譲渡益は 損益通算 → 必要経費（手数料）控除 →…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
 
     <footer class="site-footer">
       <p class="disclaimer">この計算ツールは参考用の試算ツールであり、税務アドバイスではありません。実際の税額は口座区分・為替レート・手数料・他の譲渡益・税制改正により異なります。申告前に国税庁・証券会社・税理士の案内をご確認ください。</p>

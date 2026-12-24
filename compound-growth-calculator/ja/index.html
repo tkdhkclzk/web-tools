@@ -94,6 +94,10 @@
       ]
     }
   </script>
+<!-- BREADCRUMB-LD -->
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "複利・積立投資シミュレーター", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/"}]}
+  </script>
 </head>
 <body>
   <div class="page">
@@ -422,7 +426,24 @@
           <li>入力値はサーバーに送信されず、このブラウザ（localStorage）と共有リンクにのみ保存されます。</li>
         </ul>
       </section>
-    </main>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">関連計算ツール &amp; ガイド</h2>
+      <p class="wt-related-label">無料計算ツール</p>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../stock-dividend-calculator/ja/"><span class="wt-related-kicker">計算ツール</span><span class="wt-related-name">銘柄別 配当金シミュレーター</span><span class="wt-related-desc">銘柄ごとの税引後月分配と目標額</span></a></li>
+        <li><a class="wt-related-card" href="../../loan-interest-calculator/ja/"><span class="wt-related-kicker">計算ツール</span><span class="wt-related-name">ローン利息計算機</span><span class="wt-related-desc">元利均等・元金均等・満期一括を比較</span></a></li>
+        <li><a class="wt-related-card" href="https://tkdhkclzk.github.io/dividend-loan-calculator/ja/" target="_blank" rel="noopener"><span class="wt-related-kicker">計算ツール</span><span class="wt-related-name">配当ETF・ローン利息キャッシュフロー計算機</span><span class="wt-related-desc">配当でローン利息を払えるか</span></a></li>
+      </ul>
+      <p class="wt-related-label">あわせて読みたい記事</p>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../blog/posts/tool-compound-growth-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">1,000万ウォンを20年運用したら？無料の複利シミュレーターで確認</span><span class="wt-related-desc">「1,000万ウォンを年9%で20年運用したら、いくらになる？」 面倒であいまいに済ませがちな計算です。…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/schd-2027-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">SCHD 分配金成長率0.8％なのに総リターン29.3％？2027年も保有を続けて大丈夫？</span><span class="wt-related-desc">SCHDの2026年の分配金は、ほぼ横ばいでした。年間の1株あたり分配金は1.0557ドルで、前年比わずか+0.8％です。 ところが…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/batch2-sp500-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">S&amp;P500 7,282、来年8,400まで届くか？ウォール街の目標値と重要数字</span><span class="wt-related-desc">S&amp;P500は12月22日に0.91%下落し、7,282.04で取引を終えました。 10月6日の史上最高値(7,818.93)から12月15日には6…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
 
     <footer class="site-footer">
       <p class="disclaimer">この計算機は単純な複利を仮定したシミュレーションであり、実際の利回り・税金・手数料は変動します。<b>投資勧誘ではありません</b>。</p>

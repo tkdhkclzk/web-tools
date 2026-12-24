@@ -15,7 +15,7 @@ A static hub of free, browser-based web tools — no sign-up, no install, and **
 - EN: <https://tkdhkclzk.github.io/web-tools/en/>
 - JA: <https://tkdhkclzk.github.io/web-tools/ja/>
 
-## Blog — 히나의 투자하루 (4 languages · 92 posts)
+## Blog — 히나의 머니노트 (4 languages · 92 posts)
 
 Daily market/stock analysis and free-tool posts, published as plain static HTML.
 
