@@ -449,6 +449,8 @@ a { color: var(--accent); }
 .badge-cat { background: var(--accent-soft); color: var(--accent); }
 .badge-cat--tool { background: rgba(16, 185, 129, .14); color: #047857; }
 :root[data-theme="dark"] .badge-cat--tool { color: #6ee7b7; }
+.badge-cat--realestate { background: rgba(234, 88, 12, .14); color: #c2410c; }
+:root[data-theme="dark"] .badge-cat--realestate { color: #fdba74; }
 
 .post-card-title {
   margin: 0;
