@@ -448,10 +448,27 @@ a { color: var(--accent); }
 }
 
 .badge-cat { background: var(--accent-soft); color: var(--accent); }
-.badge-cat--tool { background: rgba(16, 185, 129, .14); color: #047857; }
-:root[data-theme="dark"] .badge-cat--tool { color: #6ee7b7; }
+.badge-cat--stocks { background: var(--accent-soft); color: var(--accent); }
+.badge-cat--market { background: rgba(124, 58, 237, .12); color: #6d28d9; }
+:root[data-theme="dark"] .badge-cat--market { color: #c4b5fd; }
 .badge-cat--realestate { background: rgba(234, 88, 12, .14); color: #c2410c; }
 :root[data-theme="dark"] .badge-cat--realestate { color: #fdba74; }
+.badge-cat--usmoney { background: rgba(14, 165, 233, .14); color: #0369a1; }
+:root[data-theme="dark"] .badge-cat--usmoney { color: #7dd3fc; }
+.badge-cat--nisa { background: rgba(219, 39, 119, .12); color: #be185d; }
+:root[data-theme="dark"] .badge-cat--nisa { color: #f9a8d4; }
+.badge-cat--tax { background: rgba(220, 38, 38, .12); color: #b91c1c; }
+:root[data-theme="dark"] .badge-cat--tax { color: #fca5a5; }
+.badge-cat--loans { background: rgba(13, 148, 136, .14); color: #0f766e; }
+:root[data-theme="dark"] .badge-cat--loans { color: #5eead4; }
+.badge-cat--money { background: rgba(16, 185, 129, .14); color: #047857; }
+:root[data-theme="dark"] .badge-cat--money { color: #6ee7b7; }
+.badge-cat--auto { background: rgba(71, 85, 105, .14); color: #334155; }
+:root[data-theme="dark"] .badge-cat--auto { color: #cbd5e1; }
+.badge-cat--tech { background: rgba(99, 102, 241, .14); color: #4338ca; }
+:root[data-theme="dark"] .badge-cat--tech { color: #a5b4fc; }
+.badge-cat--deals { background: rgba(234, 179, 8, .18); color: #a16207; }
+:root[data-theme="dark"] .badge-cat--deals { color: #fde047; }
 
 .post-card-title {
   margin: 0;
