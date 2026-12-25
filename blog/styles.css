@@ -469,6 +469,8 @@ a { color: var(--accent); }
 :root[data-theme="dark"] .badge-cat--tech { color: #a5b4fc; }
 .badge-cat--deals { background: rgba(234, 179, 8, .18); color: #a16207; }
 :root[data-theme="dark"] .badge-cat--deals { color: #fde047; }
+.badge-cat--travel { background: rgba(20, 184, 166, .16); color: #0f766e; }
+:root[data-theme="dark"] .badge-cat--travel { color: #5eead4; }
 
 .post-card-title {
   margin: 0;
