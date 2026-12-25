@@ -430,13 +430,13 @@
 
     html += '<dl class="stat-grid">';
     html += '<div class="stat"><dt>연금저축·IRP 세액공제 환급</dt><dd class="profit-txt">' + money(c.credit) +
-      '<span class="stat-sub">공제대상 ' + esc(fmtShort(c.deductible)) + ' × ' + esc(fmtNum(c.ratePct, 1)) + '% (국세 ' + esc(fmtShort(c.creditNat)) + ' + 지방 ' + esc(fmtShort(c.creditLoc)) + ')</span></dd></div>';
+      '<span class="stat-sub">공제대상 ' + esc(fmtShort(c.deductible)) + ' × ' + esc(fmtNum(c.ratePct, 1)) + '% (국세 ' + esc(fmtExact(c.creditNat)) + ' + 지방 ' + esc(fmtExact(c.creditLoc)) + ')</span></dd></div>';
     html += '<div class="stat"><dt>세액공제 대상 납입액</dt><dd>' + money(c.deductible) +
       '<span class="stat-sub">연금저축 ' + esc(fmtShort(c.pensionUsed)) + ' + IRP ' + esc(fmtShort(c.irpUsed)) + ' / 합산 한도 ' + esc(fmtShort(K.TOTAL_CAP)) + '</span></dd></div>';
     html += '<div class="stat"><dt>한도 초과 납입액</dt><dd' + (c.excess > 0 ? ' class="loss-txt"' : '') + '>' + money(c.excess) +
       '<span class="stat-sub">' + (c.excess > 0 ? '세액공제 없음 · 과세이연만' : '한도 내 납입') + '</span></dd></div>';
     html += '<div class="stat"><dt>ISA 절세액 (일반계좌 대비)</dt><dd class="profit-txt">' + money(c.isaSave) +
-      '<span class="stat-sub">ISA 세금 ' + esc(fmtShort(c.isaTax)) + ' · 일반계좌 세금 ' + esc(fmtShort(c.genTax)) + '</span></dd></div>';
+      '<span class="stat-sub">ISA 세금 ' + esc(fmtExact(c.isaTax)) + ' · 일반계좌 세금 ' + esc(fmtExact(c.genTax)) + '</span></dd></div>';
     html += '<div class="stat"><dt>ISA 운용 순이익</dt><dd>' + money(c.profit) +
       '<span class="stat-sub">납입 ' + esc(fmtShort(c.principal)) + ' → 평가 ' + esc(fmtShort(c.fv)) + ' (' + esc(fmtNum(c.returnPct, 1)) + '% × ' + c.years + '년)</span></dd></div>';
     html += '<div class="stat"><dt>ISA 만기 전환 추가 환급</dt><dd class="profit-txt">' + money(c.transferCredit) +
@@ -608,7 +608,16 @@
         ['After-tax value', esc(fmtShort(c.taxableAfter))]
       ], c.bestName === 'taxable');
       ch += '</div>';
-      ch += '<p class="compare-note">With the same take-home pay, the best account adds <b>' + esc(fmtExact(c.vsTaxable)) + '</b> over the taxable account. The pre-tax account is ahead of Roth by <b>' + esc(fmtExact(c.tradAfter - c.rothAfter)) + '</b> — pre-tax wins when your retirement tax rate is lower than today\'s bracket; Roth wins in the opposite case.</p>';
+      var preRoth = c.tradAfter - c.rothAfter;
+      var preRothTxt;
+      if (Math.abs(preRoth) < 0.5) {
+        preRothTxt = 'The pre-tax account and Roth come out <b>the same</b> when today\'s bracket equals your retirement rate.';
+      } else if (preRoth > 0) {
+        preRothTxt = 'The pre-tax account is ahead of Roth by <b>' + esc(fmtExact(preRoth)) + '</b>.';
+      } else {
+        preRothTxt = 'Roth is ahead of the pre-tax account by <b>' + esc(fmtExact(-preRoth)) + '</b>.';
+      }
+      ch += '<p class="compare-note">With the same take-home pay, the best account adds <b>' + esc(fmtExact(c.vsTaxable)) + '</b> over the taxable account. ' + preRothTxt + ' Pre-tax wins when your retirement tax rate is lower than today\'s bracket; Roth wins in the opposite case.</p>';
       wrap.innerHTML = ch;
     }
 
