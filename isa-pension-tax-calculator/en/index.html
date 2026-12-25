@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tax-Advantaged Retirement &amp; ISA Savings Calculator — 401(k), Traditional IRA vs Roth IRA vs Taxable | Web Tools</title>
+  <meta name="description" content="Enter your income and annual savings to compare a Traditional 401(k)/IRA (pre-tax), a Roth IRA/401(k) (tax-free) and a taxable brokerage account after tax. Uses 2026 limits ($24,500 401(k) + $7,500 IRA), your marginal bracket, retirement tax rate, 0/15/20% capital gains and dividend drag, with worked examples and FAQ.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Tax-Advantaged Retirement &amp; ISA Savings Calculator — 401(k)/Traditional IRA vs Roth IRA vs Taxable">
+  <meta property="og:description" content="Same take-home pay into a pre-tax 401(k)/Traditional IRA, a Roth IRA and a taxable account — see the after-tax value at retirement and how much the tax-advantaged account adds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tax-Advantaged Retirement &amp; ISA Savings Calculator — 401(k)/Traditional IRA vs Roth IRA vs Taxable">
+  <meta name="twitter:description" content="Compare pre-tax 401(k)/Traditional IRA, Roth IRA and a taxable brokerage account after tax using 2026 contribution limits.">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tax-Advantaged Retirement & ISA Savings Calculator",
+  "url": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/",
+  "description": "Enter your income and annual savings to compare a Traditional 401(k)/IRA (pre-tax), a Roth IRA/401(k) (tax-free) and a taxable brokerage account after tax. Uses 2026 limits ($24,500 401(k) + $7,500 IRA), your marginal bracket, retirement tax rate, 0/15/20% capital gains and dividend drag, with worked examples and FAQ.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between a Traditional 401(k)/IRA and a Roth IRA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Traditional 401(k) or deductible IRA is funded with pre-tax money: contributions lower your taxable income now, and withdrawals in retirement are taxed as ordinary income. A Roth IRA or Roth 401(k) is funded with after-tax money: there is no deduction now, but qualified withdrawals — including all the growth — are tax-free. The winner depends mainly on whether your tax rate in retirement is lower or higher than today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the 2026 contribution limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 2026 the IRS allows $24,500 of employee deferrals to a 401(k), 403(b) or governmental 457 plan (plus an $8,000 catch-up at age 50+, or $11,250 for ages 60–63). IRA contributions rise to $7,500 with an additional $1,100 catch-up at 50+. The combined 401(k) + IRA limit used here is $32,000 a year. Employer match is on top of your deferral limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator gross up the pre-tax contribution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To compare the accounts fairly, the same take-home pay goes into each. A $10,000 after-tax contribution costs you $10,000 from your bank account. Putting the same $10,000 of salary into a pre-tax 401(k) only reduces your take-home pay by $10,000 × (1 − your bracket): at a 22% bracket you can defer about $12,821 pre-tax for the same $10,000 of after-tax cost. That extra contribution is where the pre-tax tax saving shows up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which account wins — pre-tax, Roth, or taxable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your retirement tax rate is lower than today's marginal bracket, the pre-tax 401(k)/Traditional IRA usually comes out ahead. If you expect a higher rate later (or you are in a low bracket now), Roth wins. Both beat a taxable brokerage account because the taxable account pays capital gains tax on its growth and yearly tax on dividends. When today's and retirement rates are equal, pre-tax and Roth come out about the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tax rate should I assume for retirement withdrawals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the marginal rate you expect on the pre-tax withdrawals when you actually take them. A common starting point is 22% (the 22% bracket spans roughly $50,400 to $105,700 of taxable income for a single filer in 2026), but it depends on your other income in retirement. Try 12% and 24% as a range to see how sensitive the answer is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the taxable account taxed in this calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The taxable account receives after-tax dollars and its dividends are taxed each year at your long-term capital gains rate, which lowers the effective annual return by dividend yield × gains rate. When you sell, the gain above your contributions is taxed at the long-term rate (0%, 15% or 20% depending on income). This is an estimate — the exact treatment depends on what you hold and how long you hold it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I contribute to a 401(k) and an IRA in the same year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The 401(k) limit ($24,500 in 2026) and the IRA limit ($7,500) are separate. Whether a Traditional IRA contribution is deductible depends on your income and whether you have a workplace plan; Roth IRA eligibility phases out at higher incomes. This calculator assumes the amounts you enter fit inside the combined $32,000 limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about the 10% early withdrawal penalty and required minimum distributions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pre-tax 401(k) and Traditional IRA withdrawals before age 59½ generally face a 10% penalty plus ordinary income tax. Roth contributions can be withdrawn anytime, but Roth earnings need a qualified withdrawal (age 59½ and 5 years). Required minimum distributions start at age 75 for people born in 1960 or later. These rules are not modelled here — the calculator shows the long-run tax advantage if you leave the money invested until retirement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include state income tax or an employer match?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It models federal marginal rates and the long-term capital gains rate only. A state income tax would change the gross-up and the retirement rate roughly in proportion, and an employer match adds free money on top of the pre-tax advantage. Add your state rate to the bracket you enter if you want a rough combined view."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Tax-Advantaged Retirement & ISA Savings Calculator", "item": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/"}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l5-5 4 4 7-8"/>
+            <path d="M15 8h5v5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Retirement &amp; ISA Savings Calculator</span>
+          <span class="brand-tagline">Web Tools · Free online tools</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light and dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · No sign-up · Nothing to install</p>
+        <h1>Tax-Advantaged Retirement &amp; ISA Savings Calculator</h1>
+        <p class="hero-sub">Should your next dollar go into a pre-tax 401(k)/Traditional IRA, a Roth IRA, or a regular brokerage account? Enter the same take-home pay into each and see the <strong>after-tax value at retirement</strong>. 2026 limits are already set ($24,500 for a 401(k), $7,500 for an IRA), and the example values load a result the moment the page opens.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Income and annual savings</h2>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-income">Gross annual income</label>
+              <span class="inline-badge" id="bracket-badge">Marginal bracket: 22% (from income)</span>
+            </div>
+            <div class="input-unit">
+              <input id="in-income" type="number" min="0" step="5000" value="100000" inputmode="numeric" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+            <div class="chips" id="income-chips" role="group" aria-label="Income examples">
+              <button type="button" class="chip" data-income="60000">$60K</button>
+              <button type="button" class="chip" data-income="100000">$100K</button>
+              <button type="button" class="chip" data-income="150000">$150K</button>
+              <button type="button" class="chip" data-income="200000">$200K</button>
+            </div>
+            <p class="field-help">Used to pick your 2026 federal marginal bracket for a single filer when the rate below is set to Auto. Filing jointly? Pick your bracket manually.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-currate">Current marginal tax rate (federal)</label>
+            <div class="input-unit">
+              <select id="in-currate">
+                <option value="auto" selected>Auto — from income (single filer)</option>
+                <option value="10">10%</option>
+                <option value="12">12%</option>
+                <option value="22">22%</option>
+                <option value="24">24%</option>
+                <option value="32">32%</option>
+                <option value="35">35%</option>
+                <option value="37">37%</option>
+              </select>
+            </div>
+            <p class="field-help">The rate that decides how much pre-tax salary equals your after-tax savings. A 24% bracket means $10,000 after tax equals about $13,158 pre-tax.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-retrate">Tax rate on withdrawals in retirement</label>
+            <div class="input-unit">
+              <select id="in-retrate">
+                <option value="0">0%</option>
+                <option value="10">10%</option>
+                <option value="12">12%</option>
+                <option value="22" selected>22%</option>
+                <option value="24">24%</option>
+                <option value="32">32%</option>
+                <option value="35">35%</option>
+              </select>
+            </div>
+            <p class="field-help">The marginal rate you expect to pay on Traditional 401(k)/IRA withdrawals. Lower than today's bracket? Pre-tax usually wins. Higher? Roth usually wins.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-invest">Annual amount invested (after tax)</label>
+            <div class="input-unit">
+              <input id="in-invest" type="number" min="0" step="500" value="10000" inputmode="numeric" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+            <div class="chips" id="invest-chips" role="group" aria-label="Annual amount examples">
+              <button type="button" class="chip" data-invest="5000">$5,000</button>
+              <button type="button" class="chip" data-invest="10000">$10,000</button>
+              <button type="button" class="chip" data-invest="15000">$15,000</button>
+              <button type="button" class="chip" data-invest="24500">$24,500</button>
+            </div>
+            <p class="field-help">The same take-home pay goes into each account. The pre-tax account is grossed up to the equivalent pre-tax salary, so all three start from the same budget.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-return">Annual return</label>
+            <div class="input-unit">
+              <input id="in-return" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="return-chips" role="group" aria-label="Return examples">
+              <button type="button" class="chip" data-return="5">5%</button>
+              <button type="button" class="chip" data-return="7">7%</button>
+              <button type="button" class="chip" data-return="8">8%</button>
+              <button type="button" class="chip" data-return="10">10%</button>
+            </div>
+            <p class="field-help">Expected annual return before tax on an index fund. Contributions are assumed to go in at the end of each year.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-years">Years until retirement</label>
+            <div class="input-unit">
+              <input id="in-years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric" autocomplete="off">
+              <span class="unit">years</span>
+            </div>
+            <div class="chips" id="years-chips" role="group" aria-label="Year examples">
+              <button type="button" class="chip" data-years="10">10 yrs</button>
+              <button type="button" class="chip" data-years="20">20 yrs</button>
+              <button type="button" class="chip" data-years="30">30 yrs</button>
+            </div>
+            <p class="field-help">How long the money stays invested before withdrawal at retirement.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-ltcg">Long-term capital gains rate (taxable account)</label>
+            <div class="input-unit">
+              <select id="in-ltcg">
+                <option value="0">0%</option>
+                <option value="15" selected>15%</option>
+                <option value="20">20%</option>
+              </select>
+            </div>
+            <p class="field-help">The federal rate on long-term gains for your income in retirement. 15% applies to most middle- and upper-middle-income taxpayers.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-divyield">Dividend yield (taxed each year in the taxable account)</label>
+            <div class="input-unit">
+              <input id="in-divyield" type="number" min="0" max="10" step="0.1" value="1.5" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="divyield-chips" role="group" aria-label="Dividend yield examples">
+              <button type="button" class="chip" data-divyield="0">0%</button>
+              <button type="button" class="chip" data-divyield="1.5">1.5%</button>
+              <button type="button" class="chip" data-divyield="2">2%</button>
+            </div>
+            <p class="field-help">In a taxable account, dividends are taxed yearly at your capital gains rate before they are reinvested — a small but steady drag that the tax-advantaged accounts avoid.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">Result</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn" id="btn-link">Copy share link</button>
+          </div>
+          <p class="result-hint">Your inputs stay in this browser only and are never sent to a server.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">Account comparison</h2>
+            <p class="section-sub">Pre-tax 401(k)/Traditional IRA vs Roth IRA/401(k) vs a taxable brokerage account, each funded with the same take-home pay.</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-table">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-table">After-tax value by time horizon</h2>
+            <p class="section-sub">Same inputs, different holding periods. Your current horizon is highlighted.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="tax-table-wrap"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">How the comparison is calculated</h2>
+          <p class="guide-lead">The three accounts differ in when the tax is paid: before the money goes in (Roth), as it comes out (Traditional), or along the way (taxable). The calculator puts each on the same after-tax footing so the comparison is fair.</p>
+          <ol class="guide-steps">
+          <li><strong>Same take-home pay</strong> — pre-tax contribution = after-tax amount ÷ (1 − current bracket). At 24%: $10,000 → $13,158.</li>
+          <li><strong>Future value</strong> = C × ((1 + r)<sup>n</sup> − 1) ÷ r, with the annual contribution at the end of each year.</li>
+          <li><strong>After-tax at retirement</strong> — pre-tax: balance × (1 − retirement rate); Roth: balance (qualified withdrawals are tax-free); taxable: balance − (balance − contributions) × long-term gains rate, with yearly dividend tax reducing the return.</li>
+          <li><strong>Advantage</strong> = best after-tax value − taxable after-tax value.</li>
+          </ol>
+          <div class="guide-example"><strong>Example 1 — $10,000 a year for 20 years at 7%, 22% bracket now and in retirement</strong><br>Pre-tax: $12,821 a year grows to $525,583; withdraw at 22% → <strong>$409,955</strong>. Roth: $10,000 a year grows to <strong>$409,955</strong>, tax-free. Taxable: with a 1.5% dividend yield taxed at 15% each year the balance reaches $400,022; selling leaves $30,003 of capital gains tax → <strong>$370,019</strong>. The tax-advantaged accounts add about <strong>$39,936</strong> over the taxable account. When today's and retirement rates match, pre-tax and Roth tie.</div>
+          <div class="guide-example"><strong>Example 2 — same, but a 24% bracket today and 22% in retirement</strong><br>The pre-tax contribution rises to $13,158 a year (same $10,000 take-home pay). Balance at 7%: $539,414; after 22% tax on withdrawal: <strong>$420,743</strong>, versus <strong>$409,955</strong> for Roth — pre-tax comes out <strong>$10,788</strong> ahead. That gap is the whole argument for filling the pre-tax account while you are in a higher bracket than you expect later.</div>
+
+          <h3>Traditional 401(k)/IRA vs Roth IRA vs taxable brokerage</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Feature</th><th>Traditional 401(k)/IRA</th><th>Roth IRA/401(k)</th><th>Taxable brokerage</th></tr></thead>
+              <tbody>
+<tr><th>Contributions</th><td>Pre-tax — lowers taxable income now</td><td>After-tax — no deduction now</td><td>After-tax — no deduction</td></tr>
+<tr><th>Growth</th><td>Tax-deferred</td><td>Tax-free (qualified)</td><td>Dividends taxed yearly; gains at sale</td></tr>
+<tr><th>Withdrawals</th><td>Ordinary income tax</td><td>Tax-free if qualified (59½ + 5 years)</td><td>Long-term capital gains rate (0/15/20%)</td></tr>
+<tr><th>2026 limits</th><td>$24,500 401(k) + $7,500 IRA (+ catch-up)</td><td>$24,500 401(k) + $7,500 IRA (+ catch-up)</td><td>No limit</td></tr>
+<tr><th>Early access</th><td>10% penalty + income tax before 59½ (exceptions apply)</td><td>Contributions anytime; earnings need a qualified withdrawal</td><td>Anytime</td></tr>
+<tr><th>Required withdrawals</th><td>RMDs start at age 75 (born 1960+)</td><td>No RMDs</td><td>None</td></tr>
+<tr><th>Best when</th><td>Retirement rate below today's bracket</td><td>Retirement rate above today's bracket, or early in career</td><td>Retirement accounts maxed out or money needed sooner</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">2026 limits from IRS Notice 2025-67: $24,500 elective deferrals, $8,000 catch-up at 50+ ($11,250 at ages 60–63), $7,500 IRA limit with $1,100 catch-up. Roth IRA income limits and Traditional IRA deductibility phase-outs depend on filing status and whether you have a workplace plan.</p>
+
+          <h3>Checklist before you decide</h3>
+          <ul>
+          <li><strong>Capture the full employer match first</strong> — it is an instant return that no account comparison can beat. It is not included in this calculator.</li>
+          <li><strong>Compare your bracket today with your expected retirement rate</strong> — that single comparison decides most of the pre-tax vs Roth call.</li>
+          <li><strong>Max out tax-advantaged space before a taxable account</strong> — $24,500 + $7,500 = $32,000 a year in 2026.</li>
+          <li><strong>Remember the 10% early withdrawal penalty</strong> — retirement accounts are for retirement; keep an emergency fund in a taxable account.</li>
+          <li><strong>State tax is not included</strong> — add your state rate to the bracket you enter for a rough combined picture.</li>
+          </ul>
+          <h3>Common mistakes</h3>
+          <ul>
+          <li>Comparing a $10,000 Roth contribution with a $10,000 pre-tax contribution — that favours Roth artificially. Compare the same take-home pay.</li>
+          <li>Assuming your retirement rate equals today's bracket when it is likely lower after you stop working.</li>
+          <li>Forgetting the yearly tax on dividends in a taxable account.</li>
+          <li>Skipping the employer match to fund an IRA first.</li>
+          <li>Withdrawing from a pre-tax account before 59½ and paying the 10% penalty.</li>
+          </ul>
+          <p class="guide-more">Related calculators: <a href="../../us-stock-tax-calculator/en/">US Stock Capital Gains Tax Calculator</a> · <a href="../../compound-growth-calculator/en/">Compound Growth Calculator</a> · <a href="../../stock-dividend-calculator/en/">Stock Dividend Calculator</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">Free tools worth using next</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free Web Tools Hub — calculators and converters</strong>
+            <span class="related-desc">Every free tool in one place, including this retirement savings calculator. No sign-up or install, with a new tool added every day.</span>
+            <span class="related-cta">Browse all tools →</span>
+          </a>
+          <a class="related-card" href="../../us-stock-tax-calculator/en/">
+            <span class="related-tag">Tax · Capital gains</span>
+            <strong>US Stock Capital Gains Tax Calculator</strong>
+            <span class="related-desc">Net gains and losses trade by trade and see short-term vs long-term federal tax, state tax, NIIT and loss-harvesting savings.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">Compounding · Investing</span>
+            <strong>Compound Growth Calculator</strong>
+            <span class="related-desc">Project 5, 10, 20 and 30-year growth from an initial amount, monthly contribution and annual return.</span>
+            <span class="related-cta">Open simulator →</span>
+          </a>
+          <a class="related-card" href="../../stock-dividend-calculator/en/">
+            <span class="related-tag">Dividends</span>
+            <strong>Stock Dividend Calculator</strong>
+            <span class="related-desc">Estimate annual dividends and yield by holding, or work backwards from a monthly income target.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../dsr-mortgage-calculator/en/">
+            <span class="related-tag">Mortgage · DTI</span>
+            <strong>DSR &amp; Mortgage Affordability Calculator</strong>
+            <span class="related-desc">See how much mortgage your income supports under DTI limits of 36% or 43%, with a stress-test buffer.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is the difference between a Traditional 401(k)/IRA and a Roth IRA?</summary>
+            <div class="faq-a"><p>A Traditional 401(k) or deductible IRA is funded with pre-tax money: contributions lower your taxable income now, and withdrawals in retirement are taxed as ordinary income. A Roth IRA or Roth 401(k) is funded with after-tax money: there is no deduction now, but qualified withdrawals — including all the growth — are tax-free. The winner depends mainly on whether your tax rate in retirement is lower or higher than today.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What are the 2026 contribution limits?</summary>
+            <div class="faq-a"><p>For 2026 the IRS allows $24,500 of employee deferrals to a 401(k), 403(b) or governmental 457 plan (plus an $8,000 catch-up at age 50+, or $11,250 for ages 60–63). IRA contributions rise to $7,500 with an additional $1,100 catch-up at 50+. The combined 401(k) + IRA limit used here is $32,000 a year. Employer match is on top of your deferral limit.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why does the calculator gross up the pre-tax contribution?</summary>
+            <div class="faq-a"><p>To compare the accounts fairly, the same take-home pay goes into each. A $10,000 after-tax contribution costs you $10,000 from your bank account. Putting the same $10,000 of salary into a pre-tax 401(k) only reduces your take-home pay by $10,000 × (1 − your bracket): at a 22% bracket you can defer about $12,821 pre-tax for the same $10,000 of after-tax cost. That extra contribution is where the pre-tax tax saving shows up.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Which account wins — pre-tax, Roth, or taxable?</summary>
+            <div class="faq-a"><p>If your retirement tax rate is lower than today's marginal bracket, the pre-tax 401(k)/Traditional IRA usually comes out ahead. If you expect a higher rate later (or you are in a low bracket now), Roth wins. Both beat a taxable brokerage account because the taxable account pays capital gains tax on its growth and yearly tax on dividends. When today's and retirement rates are equal, pre-tax and Roth come out about the same.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What tax rate should I assume for retirement withdrawals?</summary>
+            <div class="faq-a"><p>Use the marginal rate you expect on the pre-tax withdrawals when you actually take them. A common starting point is 22% (the 22% bracket spans roughly $50,400 to $105,700 of taxable income for a single filer in 2026), but it depends on your other income in retirement. Try 12% and 24% as a range to see how sensitive the answer is.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How is the taxable account taxed in this calculator?</summary>
+            <div class="faq-a"><p>The taxable account receives after-tax dollars and its dividends are taxed each year at your long-term capital gains rate, which lowers the effective annual return by dividend yield × gains rate. When you sell, the gain above your contributions is taxed at the long-term rate (0%, 15% or 20% depending on income). This is an estimate — the exact treatment depends on what you hold and how long you hold it.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I contribute to a 401(k) and an IRA in the same year?</summary>
+            <div class="faq-a"><p>Yes. The 401(k) limit ($24,500 in 2026) and the IRA limit ($7,500) are separate. Whether a Traditional IRA contribution is deductible depends on your income and whether you have a workplace plan; Roth IRA eligibility phases out at higher incomes. This calculator assumes the amounts you enter fit inside the combined $32,000 limit.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What about the 10% early withdrawal penalty and required minimum distributions?</summary>
+            <div class="faq-a"><p>Pre-tax 401(k) and Traditional IRA withdrawals before age 59½ generally face a 10% penalty plus ordinary income tax. Roth contributions can be withdrawn anytime, but Roth earnings need a qualified withdrawal (age 59½ and 5 years). Required minimum distributions start at age 75 for people born in 1960 or later. These rules are not modelled here — the calculator shows the long-run tax advantage if you leave the money invested until retirement.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does this calculator include state income tax or an employer match?</summary>
+            <div class="faq-a"><p>No. It models federal marginal rates and the long-term capital gains rate only. A state income tax would change the gross-up and the retirement rate roughly in proportion, and an employer match adds free money on top of the pre-tax advantage. Add your state rate to the bracket you enter if you want a rough combined view.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">Assumptions and sources</h2>
+        <ul>
+          <li>Current bracket: 2026 federal brackets for a single filer (10% up to $12,400; 12% to $50,400; 22% to $105,700; 24% to $201,775; 32% to $256,225; 35% to $640,600; 37% above) when set to Auto; you can override it manually.</li>
+          <li>Same take-home pay: pre-tax contribution = after-tax amount ÷ (1 − current marginal rate), capped at $32,000 (2026: $24,500 401(k) + $7,500 IRA).</li>
+          <li>Future value uses end-of-year contributions: C × ((1 + r)<sup>n</sup> − 1) ÷ r.</li>
+          <li>Taxable account: effective return = annual return − dividend yield × long-term gains rate; capital gains tax on (balance − contributions) at the long-term rate at sale.</li>
+          <li>Pre-tax withdrawals are taxed at your assumed retirement rate; Roth qualified withdrawals are tax-free. State income tax, employer match, NIIT, catch-up contributions, RMDs and the 10% early withdrawal penalty are not modelled.</li>
+          <li>Reference estimate only — not tax advice. Confirm limits, brackets and eligibility with the IRS and a tax professional.</li>
+          <li>Inputs are never sent to a server; they stay in this browser (localStorage) and the share link.</li>
+        </ul>
+      </section>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">Guides worth reading next</h2>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../blog/posts/us-stock-tax-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">Short-Term or Long-Term? $4,767 Gain Costs $1,049 at 22% vs $715 at 15%</span><span class="wt-related-desc">Sold some US stocks or ETFs this year? Before you file, it helps to know whether the gain is short-term or long-term — the difference can be…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/schd-2027-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">SCHD Dividend Growth Just 0.8% but Total Return 29.3% — Should You Still Hold It in 2027?</span><span class="wt-related-desc">SCHD barely raised its 2026 dividend. The annual payout per share came to $1.0557, up just 0.8% from a year earlier. Yet its 2026 total retu…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/dsr-mortgage-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">$90,000 Income: How Much Mortgage Can You Afford? 36% DTI + 0.5% Stress Test</span><span class="wt-related-desc">How big a mortgage does a $90,000 income support? Enter your gross annual income, target DTI limit (36% or the 43% QM cap), existing monthly…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is an estimation only and is not tax or investment advice. Actual results depend on your full return, filing status, state rules and future law changes. Confirm with the IRS or a tax professional before acting.</p>
+      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · All calculations run in your browser.</p>
+      <nav class="footer-links" aria-label="Site information">
+        <a href="../../about/en/">About</a>
+        <a href="../../privacy/en/">Privacy Policy</a>
+        <a href="../../contact/en/">Contact</a>
+        <a href="../../disclaimer/en/">Disclaimer</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

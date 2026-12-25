@@ -52,6 +52,7 @@ The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blo
 | 6 | Stock Average Down & Break-Even Calculator (주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점) | [열기](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/) | [打开](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/zh/) | [Open](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/) |
 | 7 | DSR & Mortgage Affordability Calculator (DSR·주택담보대출 한도 계산기 — 스트레스 DSR 반영) | [열기](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/) |
 | 8 | US Stock Capital Gains Tax Calculator (미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산) | [열기](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/) |
+| 9 | ISA · Pension · IRP Tax Savings Calculator (ISA·연금저축·IRP 절세 계산기 — 세액공제 900만·ISA 비과세·만기 전환) | [열기](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/) |
 
 New tools are added daily under `/{tool-slug}/` (with `/zh/`, `/en/` and `/ja/` variants when available).
 
@@ -136,6 +137,19 @@ us-stock-tax-calculator/
 ```
 
 Features (KO / EN / JA only — no zh page): up to 20 trade rows (ticker, cost basis/proceeds or price x shares, fees, optional per-trade buy/sell FX), gain/loss netting, KO 22% (national 20% + local 2%) with editable 2,500,000 KRW annual deduction and May filing guide, EN short-term ordinary bracket vs long-term 0/15/20% with state rate and optional 3.8% NIIT, JA 20.315% (income 15% + reconstruction 0.315% + resident 5%) with NISA comparison, tax-loss harvesting simulator, comparison cards and a gain-level table, localStorage autosave, copy result and shareable query-string links.
+
+### ISA · Pension · IRP Tax Savings Calculator files
+
+```
+isa-pension-tax-calculator/
+  index.html      Korean page
+  en/index.html   English page
+  ja/index.html   Japanese page
+  app.js          Shared calculator logic (vanilla JS, no build)
+  styles.css      Page styles (shared design tokens)
+```
+
+Features (KO / EN / JA only — no zh page): KO — pension savings (연금저축, 6M KRW cap) + IRP (9M combined cap) tax credit at 16.5% / 13.2% by gross salary threshold (55M KRW, incl. local income tax), brokerage ISA (20M/yr · 100M total cap, 2M general / 4M seomin tax-free, 9.9% separate taxation vs 15.4% taxable account), ISA maturity rollover to a pension account (10% of the rolled amount, capped at 3M KRW in extra credit), usage gauges, scenario comparison cards and a credit-by-contribution table; EN — Traditional 401(k)/IRA (pre-tax) vs Roth IRA/401(k) vs taxable brokerage on the same take-home pay with 2026 limits ($24,500 401(k) + $7,500 IRA), 2026 single-filer bracket gross-up, retirement tax rate, 0/15/20% long-term gains and dividend drag; JA — iDeCo monthly contribution (2026-12 limits: 62,000 yen employee / 75,000 yen self-employed) with income-tax deduction + tax-free growth vs 新NISA (3.6M/yr · 18M lifetime cap, tax-free) vs 特定口座 20.315%. localStorage autosave, copy result, shareable query-string links, dark mode, 360px+ responsive, FAQPage + BreadcrumbList JSON-LD.
 
 ## License
 
