@@ -541,7 +541,7 @@ a { color: var(--accent); }
   overflow-wrap: anywhere;
 }
 
-.post-body p { margin: 0 0 18px; }
+.post-body p { margin: 0 0 20px; }
 .post-body h1 { font-size: clamp(1.4rem, 3.2vw, 1.8rem); line-height: 1.4; margin: 0 0 16px; color: var(--post-h1); }
 .post-body h2, .post-body h3 { color: var(--post-h1); line-height: 1.4; margin: 26px 0 12px; }
 .post-body strong { color: var(--post-h1); }
@@ -605,6 +605,8 @@ a.post-nav-item:hover { border-color: var(--border-strong); transform: translate
 a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 
 .post-nav-next { text-align: right; align-items: flex-end; }
+.post-nav-next:not(.is-empty) { border-color: var(--post-linkborder); background: var(--post-box); }
+.post-nav-next:not(.is-empty):hover { border-color: var(--accent); }
 
 .post-nav-label { font-size: 0.76rem; font-weight: 700; color: var(--accent); }
 .post-nav-title {
@@ -631,7 +633,7 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   box-shadow: var(--shadow);
 }
 
-.related-title { margin: 0 0 12px; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; }
+.related-title { margin: 0 0 12px; padding-left: 10px; border-left: 3px solid var(--post-accent); font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; }
 
 .related-tools-list {
   list-style: none;
@@ -755,15 +757,19 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 }
 
 .post-body .post-summary-card {
-  margin: 0 0 26px;
-  padding: 16px 16px 14px;
+  margin: 0 0 28px;
+  padding: 18px 18px 16px;
   background: var(--post-box);
-  border: 1px solid var(--post-border);
-  border-left: 4px solid var(--post-accent);
-  border-radius: 14px;
+  border: 1px solid var(--post-linkborder);
+  border-left: 5px solid var(--post-accent);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 26, 46, .05), 0 10px 24px -18px rgba(37, 99, 235, .35);
 }
 
-.post-summary-title { margin: 0 0 10px; font-size: 0.9rem; font-weight: 800; color: var(--post-accent); }
+.post-summary-title { margin: 0 0 12px; font-size: 0.96rem; font-weight: 800; letter-spacing: 0.01em; color: var(--post-accent); }
+
+.post-summary-card .post-checklist { gap: 12px; }
+.post-summary-card .post-check-mark { color: var(--post-accent); }
 
 .post-checklist { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .post-summary-card .post-checklist { margin: 0; }
@@ -811,6 +817,9 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 .post-qa-item { padding: 12px 14px; border: 1px solid var(--post-border); border-radius: 12px; background: var(--surface-2); }
 .post-qa-q { display: flex; gap: 8px; margin: 0 0 6px; font-size: 15px; font-weight: 800; line-height: 1.6; color: var(--post-heading); }
 .post-qa-a { display: flex; gap: 8px; margin: 0; font-size: 15px; line-height: 1.75; color: var(--post-text); }
+.post-qa-a + .post-qa-a { margin-top: 8px; }
+.post-qa-a--cont { padding-left: 28px; }
+.post-why + .post-why { margin-top: 0; }
 .post-qa-badge {
   flex: none;
   display: inline-flex;
@@ -868,6 +877,30 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .post-body .post-cta-btn { width: 100%; padding: 13px 16px; }
   .related-posts { padding: 14px 14px 12px; }
   .post-checklist li, .post-qa-a, .post-qa-q { font-size: 15px; }
+}
+
+/* 360px-class phones: keep ~16px body text with a steadier 1.86 line height */
+@media (max-width: 400px) {
+  .page { padding: 0 14px; }
+  .post { padding: 18px 0 8px; }
+  .post-title { margin-bottom: 16px; font-size: 1.42rem; line-height: 1.34; }
+  .post-lead { margin-bottom: 18px; }
+  .post-lead p { font-size: 1.04em; line-height: 1.78; }
+  .post-body { font-size: 16px; line-height: 1.86; }
+  .post-body p { margin-bottom: 16px; }
+  .post-body .post-h2 { margin: 28px 0 12px; font-size: 1.08rem; }
+  .post-body .post-summary-card { margin-bottom: 22px; padding: 14px 14px 12px; border-radius: 14px; }
+  .post-summary-title { font-size: 0.92rem; }
+  .post-checklist { gap: 9px; }
+  .post-checklist li { font-size: 14.5px; line-height: 1.68; }
+  .post-qa-q, .post-qa-a { font-size: 14.5px; }
+  .post-qa-a--cont { padding-left: 26px; }
+  .post-body .post-table, .post-body table { font-size: 13.5px; }
+  .post-body .post-table td, .post-body .post-table th { padding: 8px 8px; }
+  .post-caption { font-size: 12px; }
+  .post-nav { margin: 26px 0 14px; gap: 10px; }
+  .post-nav-item { padding: 12px 13px; }
+  .related-posts { margin-top: 20px; }
 }
 
 @media (max-width: 420px) {
