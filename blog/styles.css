@@ -566,8 +566,12 @@ a { color: var(--accent); }
 
 .post-body .table-scroll {
   margin: 4px 0 20px;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 .post-body table {
@@ -577,7 +581,15 @@ a { color: var(--accent); }
   line-height: 1.6;
 }
 
-.post-body td, .post-body th { overflow-wrap: anywhere; }
+/* Table cells must never split a word, number or price one character per line.
+   `break-word` (not `anywhere`) keeps each column's min-content width at its
+   longest word, so the table widens inside .table-scroll and swipes sideways
+   instead of collapsing into 1-character columns on a 390px phone. */
+.post-body table th, .post-body table td {
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
 
 .post-body hr { margin: 24px 0 12px; border: none; border-top: 1px solid var(--post-border); }
 
@@ -822,6 +834,39 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 .post-body .post-table td, .post-body .post-table th { padding: 10px 11px; vertical-align: top; }
 .post-body .post-table tr + tr td { border-top: 1px solid var(--post-border); }
 
+.post-body .post-table-hint {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-top: 1px dashed var(--post-border);
+  color: var(--post-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-align: center;
+}
+.post-body .post-table-card.is-scrollable .post-table-hint { display: flex; }
+
+/* Phones: wide comparison tables keep ~110px per column and swipe sideways */
+@media (max-width: 768px) {
+  .post-body .table-scroll > table[data-cols="4"] { min-width: 440px; }
+  .post-body .table-scroll > table[data-cols="5"] { min-width: 550px; }
+  .post-body .table-scroll > table[data-cols="6"] { min-width: 640px; }
+  .post-body .table-scroll > table[data-cols="7"] { min-width: 740px; }
+  .post-body .table-scroll > table[data-cols="8"] { min-width: 840px; }
+}
+
+/* Desktop: 5+ column comparison tables get a little extra room past the text column */
+@media (min-width: 1024px) {
+  .post-body .post-table-card[data-cols="5"],
+  .post-body .post-table-card[data-cols="6"],
+  .post-body .post-table-card[data-cols="7"],
+  .post-body .post-table-card[data-cols="8"] { margin-left: -80px; margin-right: -80px; }
+}
+
 .post-body .post-figure { margin: 16px 0 10px; }
 .post-body .post-figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--post-border); }
 .post-caption { margin: 8px 2px 14px; font-size: 13px; line-height: 1.6; color: var(--post-faint); }
@@ -936,6 +981,7 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .post-qa-a--cont { padding-left: 26px; }
   .post-body .post-table, .post-body table { font-size: 13.5px; }
   .post-body .post-table td, .post-body .post-table th { padding: 8px 8px; }
+  .post-body .post-table-hint { font-size: 11.5px; padding: 6px 8px; }
   .post-caption { font-size: 12px; }
   .post-nav { margin: 26px 0 14px; gap: 10px; }
   .post-nav-item { padding: 12px 13px; }

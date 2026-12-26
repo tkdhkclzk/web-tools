@@ -21,6 +21,44 @@
     syncThemeButton();
   }
 
+  /* ---------- Wide tables: horizontal swipe hint (mobile) ---------- */
+  (function () {
+    var wraps = document.querySelectorAll('.post-body .table-scroll');
+    if (!wraps.length) return;
+    var lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    var hintText = {
+      ko: '← 좌우로 밀어서 표 전체 보기 →',
+      en: '← Swipe the table sideways →',
+      ja: '← 左右にスワイプして表全体を見る →'
+    }[lang] || '← Swipe the table sideways →';
+    var updaters = [];
+
+    Array.prototype.forEach.call(wraps, function (wrap) {
+      var card = wrap.parentElement && wrap.parentElement.classList.contains('post-table-card') ? wrap.parentElement : null;
+      if (card && !card.querySelector('.post-table-hint')) {
+        var hint = document.createElement('div');
+        hint.className = 'post-table-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = hintText;
+        card.appendChild(hint);
+      }
+      function update() {
+        var over = wrap.scrollWidth - wrap.clientWidth > 4;
+        var atEnd = over && wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4;
+        wrap.classList.toggle('is-scrollable', over);
+        if (card) card.classList.toggle('is-scrollable', over && !atEnd);
+      }
+      updaters.push(update);
+      update();
+      wrap.addEventListener('scroll', update, { passive: true });
+    });
+
+    function updateAll() { updaters.forEach(function (fn) { fn(); }); }
+    window.addEventListener('resize', updateAll);
+    window.addEventListener('load', updateAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateAll);
+  })();
+
   /* ---------- Blog list: category filter + live search ---------- */
   var grid = document.getElementById('posts-grid');
   if (!grid) return;

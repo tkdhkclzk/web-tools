@@ -1005,6 +1005,20 @@ a.tool-card:hover .card-cta .arrow { transform: translateX(3px); }
 .tk-table .tk-td-cta a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .tk-table .tk-td-cta a:hover { text-decoration: underline; }
 
+.tk-scroll-hint {
+  display: none;
+  margin: 8px 2px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+@media (max-width: 760px) {
+  .tk-table-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .tk-scroll-hint { display: block; }
+}
+
 .tk-why { padding: 22px 24px; }
 .tk-why-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--text-2); font-size: 0.93rem; line-height: 1.66; }
 .tk-why-list strong { color: var(--text); font-weight: 700; }
