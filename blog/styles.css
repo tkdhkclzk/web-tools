@@ -467,6 +467,8 @@ a { color: var(--accent); }
 :root[data-theme="dark"] .badge-cat--auto { color: #cbd5e1; }
 .badge-cat--tech { background: rgba(99, 102, 241, .14); color: #4338ca; }
 :root[data-theme="dark"] .badge-cat--tech { color: #a5b4fc; }
+.badge-cat--game { background: rgba(190, 24, 93, .12); color: #be185d; }
+:root[data-theme="dark"] .badge-cat--game { color: #f9a8d4; }
 .badge-cat--deals { background: rgba(234, 179, 8, .18); color: #a16207; }
 :root[data-theme="dark"] .badge-cat--deals { color: #fde047; }
 .badge-cat--travel { background: rgba(20, 184, 166, .16); color: #0f766e; }
