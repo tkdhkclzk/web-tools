@@ -48,7 +48,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stock Dividend Calculator", "url": "https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "Enter a stock, dividend yield and investment amount to instantly estimate pre-tax and after-tax annual and monthly dividends, per-payment income, the Korean comprehensive financial income tax threshold, and the investment needed for a target monthly dividend.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stock Dividend Calculator", "url": "https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "Enter a stock, dividend yield and investment amount to instantly estimate pre-tax and after-tax annual and monthly dividends, per-payment income, the investment needed for a target monthly dividend.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
 <!-- BREADCRUMB-LD -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Stock Dividend Calculator", "item": "https://tkdhkclzk.github.io/web-tools/stock-dividend-calculator/en/"}]}</script>
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
@@ -129,15 +129,15 @@
               <label class="field" for="investment">
                 <span>Investment amount</span>
                 <span class="input-wrap">
-                  <input id="investment" type="number" min="0" step="10" inputmode="numeric" value="1000">
-                  <span class="unit">× ₩10,000</span>
+                  <input id="investment" type="number" min="0" step="100" inputmode="numeric" value="10000">
+                  <span class="unit">USD</span>
                 </span>
-                <span class="readout" id="investment-readout">= ₩10,000,000</span>
+                <span class="readout" id="investment-readout">= $10,000</span>
               </label>
               <label class="field" for="yield">
                 <span>Annual dividend yield</span>
                 <span class="input-wrap">
-                  <input id="yield" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="10.3">
+                  <input id="yield" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="1.3">
                   <span class="unit">%</span>
                 </span>
               </label>
@@ -152,16 +152,16 @@
               <label class="field" for="tax-mode">
                 <span>Tax treatment</span>
                 <select id="tax-mode">
-                  <option value="domestic" selected>Korean dividend 15.4%</option>
-                  <option value="foreign">Foreign dividend 15.4%</option>
-                  <option value="covered">Korean target covered call (taxable share)</option>
-                  <option value="exempt">Tax-exempt (reference)</option>
+                  <option value="domestic" selected>Qualified dividends 15%</option>
+                  <option value="foreign">Qualified dividends 20%</option>
+                  <option value="covered">Partially taxable (taxable share at 15%)</option>
+                  <option value="exempt">Qualified 0% / tax-exempt (reference)</option>
                 </select>
               </label>
             </div>
 
             <div class="quick-row" id="quick-amounts" role="group" aria-label="Quick investment amounts">
-              <button type="button" class="chip-btn" data-amount="100">₩1M</button><button type="button" class="chip-btn" data-amount="500">₩5M</button><button type="button" class="chip-btn" data-amount="1000">₩10M</button><button type="button" class="chip-btn" data-amount="5000">₩50M</button><button type="button" class="chip-btn" data-amount="10000">₩100M</button>
+              <button type="button" class="chip-btn" data-amount="1000">$1k</button><button type="button" class="chip-btn" data-amount="5000">$5k</button><button type="button" class="chip-btn" data-amount="10000">$10k</button><button type="button" class="chip-btn" data-amount="50000">$50k</button><button type="button" class="chip-btn" data-amount="100000">$100k</button>
             </div>
 
             <div class="covered-box" id="covered-box" hidden>
@@ -170,10 +170,10 @@
                 <output id="covered-readout" for="covered-share">15%</output>
               </div>
               <input id="covered-share" type="range" min="0" max="100" step="1" value="15" aria-label="Taxable share">
-              <p class="field-help">Share of a Korean target covered-call ETF&#x27;s distribution treated as taxable. The default 15% is a reference assumption; actual taxable share may vary by product and period.</p>
+              <p class="field-help">Share of the distribution treated as taxable at 15% (e.g. part return of capital, or a covered-call ETF). The default 15% taxable share is a reference assumption; the actual taxable share may vary by product and period.</p>
             </div>
 
-            <p class="micro-note">Preset yields are rough references based on public data and market estimates as of December 2026. Actual dividends and distribution yields can change.</p>
+            <p class="micro-note">Amounts are in US dollars (USD) with US tax assumptions: qualified dividends are generally taxed at 0%, 15% or 20% depending on income. Preset yields are rough references based on public data and market estimates as of December 2026. Actual dividends and distribution yields can change.</p>
           </section>
         </div>
 
@@ -186,12 +186,12 @@
               </div>
               <span class="tax-pill" id="tax-pill"></span>
             </div>
-            <strong class="result-value" id="net-monthly">₩0</strong>
+            <strong class="result-value" id="net-monthly">$0</strong>
             <p class="result-sub" id="result-sub"></p>
             <div class="result-split">
-              <div><span>Pre-tax annual dividend</span><strong id="gross-annual">₩0</strong></div>
-              <div><span>After-tax annual dividend</span><strong id="net-annual">₩0</strong></div>
-              <div><span>Pre-tax monthly equivalent</span><strong id="gross-monthly">₩0</strong></div>
+              <div><span>Pre-tax annual dividend</span><strong id="gross-annual">$0</strong></div>
+              <div><span>After-tax annual dividend</span><strong id="net-annual">$0</strong></div>
+              <div><span>Pre-tax monthly equivalent</span><strong id="gross-monthly">$0</strong></div>
             </div>
           </section>
 
@@ -201,27 +201,36 @@
               <span class="tag" id="frequency-badge"></span>
             </div>
             <div class="payout-grid">
-              <div><span>After tax per payout</span><strong id="net-per-payment">₩0</strong></div>
-              <div><span>Pre-tax per payout</span><strong id="gross-per-payment">₩0</strong></div>
+              <div><span>After tax per payout</span><strong id="net-per-payment">$0</strong></div>
+              <div><span>Pre-tax per payout</span><strong id="gross-per-payment">$0</strong></div>
             </div>
             <p class="field-help" id="payout-note"></p>
           </section>
 
-          <section class="card tax-card" aria-labelledby="tax-heading">
+          <!-- The comprehensive-income gauge is a Korea-only concept; hidden in EN (IDs kept for the shared app.js). -->
+          <section class="card tax-card" aria-labelledby="tax-heading" hidden>
             <div class="card-head">
-              <h2 id="tax-heading">Comprehensive financial income tax share</h2>
-              <span class="tag">₩20M annual threshold</span>
+              <h2 id="tax-heading">Taxable dividend income</h2>
+              <span class="tag">US qualified 0% / 15% / 20%</span>
             </div>
             <div class="tax-head">
-              <div><span>Taxable annual dividend income</span><strong id="taxable-annual">₩0</strong></div>
+              <div><span>Taxable annual dividend income</span><strong id="taxable-annual">$0</strong></div>
               <div><span>Share of threshold</span><strong id="fin-ratio">0%</strong></div>
             </div>
-            <div class="gauge" id="fin-gauge" role="progressbar" aria-label="Comprehensive financial income tax share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="gauge" id="fin-gauge" role="progressbar" aria-label="Taxable dividend income" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="gauge-fill" id="gauge-fill"></div>
             </div>
-            <div class="gauge-scale"><span>0</span><span>₩10M</span><span>₩20M</span></div>
+            <div class="gauge-scale"><span>0</span><span>$10k</span><span>$20k</span></div>
             <p class="tax-status" id="tax-status"></p>
             <p class="field-help" id="tax-detail"></p>
+          </section>
+
+          <section class="card tax-card" aria-labelledby="us-tax-heading">
+            <div class="card-head">
+              <h2 id="us-tax-heading">How US dividend tax works here</h2>
+              <span class="tag">Qualified 0% / 15% / 20%</span>
+            </div>
+            <p class="field-help">Qualified dividends (most US stock and ETF dividends held long enough) are taxed at capital-gains rates: <strong>0%, 15% or 20%</strong> depending on your taxable income — 15% is the default example in this calculator. Nonqualified (ordinary) dividends are taxed at regular income-tax rates. A 3.8% net investment income tax and state tax may also apply; neither is included here.</p>
           </section>
 
           <section class="card target-card" aria-labelledby="target-heading">
@@ -232,16 +241,16 @@
             <label class="field" for="target-monthly">
               <span>Target monthly dividend</span>
               <span class="input-wrap">
-                <input id="target-monthly" type="number" min="0" step="10" inputmode="numeric" value="100">
-                <span class="unit">× ₩10,000</span>
+                <input id="target-monthly" type="number" min="0" step="50" inputmode="numeric" value="1000">
+                <span class="unit">USD</span>
               </span>
             </label>
             <div class="quick-row target-quick" role="group" aria-label="Quick target monthly dividends">
-              <button type="button" class="chip-btn" data-target="50">₩500K</button><button type="button" class="chip-btn" data-target="100">₩1M</button><button type="button" class="chip-btn" data-target="200">₩2M</button><button type="button" class="chip-btn" data-target="300">₩3M</button>
+              <button type="button" class="chip-btn" data-target="500">$500</button><button type="button" class="chip-btn" data-target="1000">$1,000</button><button type="button" class="chip-btn" data-target="2000">$2,000</button><button type="button" class="chip-btn" data-target="3000">$3,000</button>
             </div>
             <div class="target-result">
               <span>After-tax investment needed</span>
-              <strong id="target-principal">₩0</strong>
+              <strong id="target-principal">$0</strong>
               <p id="target-diff"></p>
               <p class="field-help" id="target-note"></p>
             </div>
@@ -269,10 +278,10 @@
       <details class="card how-card">
         <summary>How it is calculated</summary>
         <ul>
-          <li>Korean and foreign dividends: pre-tax dividend × 15.4% (simplified; foreign withholding credits, local tax, health insurance and fees are not included).</li>
-          <li>Korean target covered call: pre-tax dividend × taxable share × 15.4%. The default 15% taxable share is an editable reference assumption.</li>
-          <li>Tax-exempt (reference): no tax and excluded from financial income.</li>
-          <li>Comprehensive financial income tax: this stock&#x27;s taxable annual dividend income compared with the ₩20 million threshold.</li>
+          <li>Qualified dividends: pre-tax dividend × 15% (default example) or × 20%, matching the common US federal capital-gains rates of 0% / 15% / 20% depending on income. State tax, the 3.8% net investment income tax, foreign withholding credits and fees are not included.</li>
+          <li>Partially taxable: pre-tax dividend × taxable share × 15%. The default 15% taxable share is an editable reference assumption.</li>
+          <li>Qualified 0% / tax-exempt (reference): no tax applied.</li>
+          <li>Example: $10,000 invested at a 1.3% yield pays $130 a year before tax; at 15% qualified tax that is $110.50 a year, about $9 a month. A $1,000-a-month target at a 3% yield and 15% tax needs about $470,588 invested ($12,000 ÷ (3% × 85%)).</li>
           <li>Target monthly dividend: target after-tax monthly dividend × 12 ÷ after-tax annual dividend yield.</li>
         </ul>
       </details>
@@ -310,7 +319,7 @@
       </ul>
       <p class="wt-related-label">Guides worth reading next</p>
       <ul class="wt-related-list">
-        <li><a class="wt-related-card" href="../../blog/posts/tool-stock-dividend-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">How Much Do You Need for 1 Million KRW a Month in Dividends? Check in 3 Seconds</span><span class="wt-related-desc">&quot;How much do I need to invest to get 1,000,000 KRW a month in dividends?&quot; At…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/tool-stock-dividend-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">How Much Do You Need for $1,000 a Month in Dividends? Check in 3 Seconds</span><span class="wt-related-desc">&quot;How much do I need to invest to get $1,000 a month in dividends?&quot; At…</span></a></li>
         <li><a class="wt-related-card" href="../../blog/posts/schd-2027-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">SCHD Dividend Growth Just 0.8% but Total Return 29.3% — Should You Still Hold It in 2027?</span><span class="wt-related-desc">SCHD barely raised its 2026 dividend. The annual payout per share came to…</span></a></li>
         <li><a class="wt-related-card" href="../../blog/posts/tool-dividend-loan-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">Do Dividend ETFs Cover Your Loan Interest? Try This Free 1-Minute Calculator</span><span class="wt-related-desc">Your dividend ETFs pay you every month — but after loan interest, how much is…</span></a></li>
       </ul>

@@ -9,14 +9,37 @@
   if (LANG !== 'en' && LANG !== 'ja') LANG = 'ko';
   var LOCALE = LANG === 'ko' ? 'ko-KR' : (LANG === 'ja' ? 'ja-JP' : 'en-US');
 
-  var STORAGE_KEY = 'compound-growth-calculator:v1';
-  var SCENARIO_KEY = 'compound-growth-calculator:scenarios:v1';
+  /* EN (USD) and JA (JPY) use their own defaults, so keep saved state per language. */
+  var STORAGE_KEY = 'compound-growth-calculator:v1' + (LANG === 'ko' ? '' : ':' + LANG);
+  var SCENARIO_KEY = 'compound-growth-calculator:scenarios:v1' + (LANG === 'ko' ? '' : ':' + LANG);
   var THEME_KEY = 'web-tools:theme';
   var MAX_YEARS = 40;
   var COMPARE_YEARS = [5, 10, 20, 30];
   var MAX_SCENARIOS = 3;
 
-  var DEFAULTS = {
+  var DEFAULTS = LANG === 'ja' ? {
+    initial: 10000000,
+    monthly: 50000,
+    rate: 6,
+    years: 20,
+    comp: 'monthly',
+    reinvest: true,
+    taxOn: false,
+    taxRate: 20.315,
+    inflOn: false,
+    infl: 2.5
+  } : LANG === 'en' ? {
+    initial: 10000,
+    monthly: 500,
+    rate: 6,
+    years: 20,
+    comp: 'monthly',
+    reinvest: true,
+    taxOn: false,
+    taxRate: 15,
+    inflOn: false,
+    infl: 2.5
+  } : {
     initial: 10000000,
     monthly: 500000,
     rate: 6,
@@ -186,8 +209,9 @@
     }
   }
 
-  var fmtMoney = makeFormatter({ style: 'currency', currency: 'KRW', maximumFractionDigits: 0 });
-  var fmtCompact = makeFormatter({ style: 'currency', currency: 'KRW', notation: 'compact', maximumFractionDigits: 1 });
+  var CURRENCY = LANG === 'ja' ? 'JPY' : (LANG === 'en' ? 'USD' : 'KRW');
+  var fmtMoney = makeFormatter({ style: 'currency', currency: CURRENCY, maximumFractionDigits: 0 });
+  var fmtCompact = makeFormatter({ style: 'currency', currency: CURRENCY, notation: 'compact', maximumFractionDigits: 1 });
   var fmtPct = makeFormatter({ maximumFractionDigits: 1 });
 
   function money(v) { return fmtMoney.format(Math.round(v)); }
@@ -195,9 +219,15 @@
     var n = Math.round(v);
     if (LANG === 'en') return fmtCompact.format(n);
     var abs = Math.abs(n);
-    if (abs >= 1e12) return '₩' + (Math.round((n / 1e12) * 10) / 10) + (LANG === 'ja' ? '兆' : '조');
-    if (abs >= 1e8) return '₩' + (Math.round((n / 1e8) * 10) / 10) + (LANG === 'ja' ? '億' : '억');
-    if (abs >= 1e4) return '₩' + Math.round(n / 1e4).toLocaleString(LOCALE) + (LANG === 'ja' ? '万' : '만');
+    if (LANG === 'ja') {
+      if (abs >= 1e12) return (Math.round((n / 1e12) * 10) / 10) + '兆円';
+      if (abs >= 1e8) return (Math.round((n / 1e8) * 10) / 10) + '億円';
+      if (abs >= 1e4) return Math.round(n / 1e4).toLocaleString(LOCALE) + '万円';
+      return n.toLocaleString(LOCALE) + '円';
+    }
+    if (abs >= 1e12) return '₩' + (Math.round((n / 1e12) * 10) / 10) + '조';
+    if (abs >= 1e8) return '₩' + (Math.round((n / 1e8) * 10) / 10) + '억';
+    if (abs >= 1e4) return '₩' + Math.round(n / 1e4).toLocaleString(LOCALE) + '만';
     return '₩' + n.toLocaleString(LOCALE);
   }
   function trim(v) { return String(Math.round(v * 1000) / 1000); }

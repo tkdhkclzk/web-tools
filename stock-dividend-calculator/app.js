@@ -5,13 +5,24 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'stock-dividend-calculator:v1';
-  var THEME_KEY = 'web-tools:theme';
-  var TAX_RATE = 0.154;
-  var FIN_LIMIT = 20000000; // annual comprehensive financial income threshold
-
   var LANG = (document.documentElement.lang || 'ko').toLowerCase().slice(0, 2);
   if (LANG !== 'en' && LANG !== 'ja') LANG = 'ko';
+
+  /* EN (USD) and JA (JPY) use their own defaults/tax, so keep saved state per language. */
+  var STORAGE_KEY = 'stock-dividend-calculator:v1' + (LANG === 'ko' ? '' : ':' + LANG);
+  var THEME_KEY = 'web-tools:theme';
+  var TAX_RATE = LANG === 'ja' ? 0.20315 : 0.154; // JA: 特定口座 20.315% / KO: Korean dividend withholding (incl. local tax)
+  var FIN_LIMIT = 20000000; // annual comprehensive financial income threshold (KO only; JA gauge hidden)
+  /* Input unit: KO/JA enter amounts in 만원 (×10,000 KRW); EN enters plain USD. */
+  var UNIT = LANG === 'en' ? 1 : 10000;
+
+  /* EN tax modes reuse the same keys: domestic = qualified 15%,
+     foreign = qualified 20%, covered = partially taxable share at 15%,
+     exempt = qualified 0% / tax-exempt reference. */
+  function taxRateFor(mode) {
+    if (LANG !== 'en') return TAX_RATE;
+    return mode === 'foreign' ? 0.20 : 0.15;
+  }
 
   var PRESET_BASE = [
     { key: 'samsung', yieldPct: 10.3, taxMode: 'domestic', coveredPct: 15, frequency: 'quarterly' },
@@ -108,16 +119,16 @@
         annual: { label: 'Annual', badge: 'Annual · 1/yr', perYear: 1, note: 'Reference: the annual dividend as a single yearly payment. Actual payment dates and amounts may differ.' }
       },
       taxLabel: {
-        domestic: 'Korean dividend 15.4%',
-        foreign: 'Foreign dividend 15.4%',
-        covered: function (p) { return 'Korean target covered call (taxable ' + p + '%)'; },
-        exempt: 'Tax-exempt (reference)'
+        domestic: 'Qualified dividends 15%',
+        foreign: 'Qualified dividends 20%',
+        covered: function (p) { return 'Partially taxable (taxable share ' + p + '% at 15%)'; },
+        exempt: 'Qualified 0% / tax-exempt (reference)'
       },
       taxBadge: {
-        domestic: 'Korean 15.4%',
-        foreign: 'Foreign 15.4%',
+        domestic: 'Qualified 15%',
+        foreign: 'Qualified 20%',
         covered: function (p) { return 'Taxable ' + p + '%'; },
-        exempt: 'Tax-exempt'
+        exempt: 'Qualified 0%'
       },
       presetApplied: function (n) { return n + ' preset applied (reference figures)'; },
       customApplied: 'Switched to custom input',
@@ -139,7 +150,7 @@
       targetUnavailable: 'Not available',
       targetUnavailableNote: 'Enter an annual dividend yield greater than 0.',
       targetZero: 'Enter a target monthly dividend greater than 0.',
-      targetZeroValue: '₩0',
+      targetZeroValue: '$0',
       targetMore: function (amt) { return amt + ' more than your current investment'; },
       targetLess: function (amt) { return amt + ' less than your current investment'; },
       targetEqual: 'Your current investment meets the target',
@@ -155,8 +166,8 @@
       summaryGrossMonthly: function (v) { return '• Pre-tax monthly equivalent: ' + v; },
       summaryNetMonthly: function (v) { return '• After-tax monthly equivalent: ' + v; },
       summaryPerPayment: function (g, n, f) { return '• Per payout (' + f + '): pre-tax ' + g + ' / after-tax ' + n; },
-      summaryTaxable: function (income, ratio, gapText) {
-        return '• Taxable annual dividend income: ' + income + ' / ₩20M threshold ' + ratio + '% (' + gapText + ')';
+      summaryTaxable: function (income) {
+        return '• Taxable annual dividend income: ' + income + ' (US qualified dividends are generally taxed at 0% / 15% / 20% depending on income)';
       },
       summaryGapOver: function (amt) { return 'over by ' + amt; },
       summaryGapUnder: function (amt) { return amt + ' of headroom'; },
@@ -164,11 +175,11 @@
       summaryTargetNA: function (target) { return '• Target monthly dividend: ' + target + ' → enter a yield above 0% to calculate the investment needed.'; },
       summaryDisclaimer: '※ Reference simulation only. Actual dividends, yields and taxes may change. Not investment advice.',
       presetText: {
-        samsung: { name: 'Samsung Electronics (005930)', ref: '~10.3%', meta: 'Korean stock · 15.4%', desc: 'Reference yield ~10.3% based on a forward 12-month dividend estimate (public data as of Dec 2026; subject to change).' },
-        hyundai: { name: 'Hyundai Motor (005380)', ref: '~3.2%', meta: 'Korean stock · 15.4%', desc: 'Reference yield ~3.2% based on the minimum DPS of ₩10,000 and the current share price.' },
-        skhynix: { name: 'SK hynix (000660)', ref: '~3.5%', meta: 'Korean stock · 15.4%', desc: 'Reference yield ~3.5% based on a simple conversion of the FY2026 dividend plan (estimate).' },
-        kodex: { name: 'KODEX 200 Target Weekly Covered Call (498400)', ref: '~23%', meta: 'Covered call · 15% taxable', desc: 'Reference distribution yield ~23% for a Korean target covered-call ETF. The 15% taxable share is an editable default assumption.' },
-        spy: { name: 'S&P 500 ETF (SPY/VOO ref.)', ref: '~1.3%', meta: 'Foreign ETF · 15.4%', desc: 'Reference dividend yield ~1.2–1.3% for a US S&P 500 ETF.' },
+        samsung: { name: 'Samsung Electronics (005930)', ref: '~10.3%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~10.3% based on a forward 12-month dividend estimate (public data as of Dec 2026; subject to change). Korean withholding and FX are not modelled.' },
+        hyundai: { name: 'Hyundai Motor (005380)', ref: '~3.2%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~3.2% based on the minimum DPS of KRW 10,000 and the current share price. Korean withholding and FX are not modelled.' },
+        skhynix: { name: 'SK hynix (000660)', ref: '~3.5%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~3.5% based on a simple conversion of the FY2026 dividend plan (estimate). Korean withholding and FX are not modelled.' },
+        kodex: { name: 'KODEX 200 Target Weekly Covered Call (498400)', ref: '~23%', meta: 'Covered call · 15% taxable share', desc: 'Reference distribution yield ~23% for a Korean target covered-call ETF. The 15% taxable share is an editable default assumption.' },
+        spy: { name: 'S&P 500 ETF (SPY/VOO ref.)', ref: '~1.3%', meta: 'US ETF · qualified 15%', desc: 'Reference dividend yield ~1.2–1.3% for a US S&P 500 ETF.' },
         qld: { name: 'Nasdaq 100 / QLD ref.', ref: 'Low yield', meta: 'Growth · editable', desc: 'Growth / low-yield ETF reference preset. The actual distribution yield may not be 0%, so edit it as needed.' },
         custom: { name: 'Custom input', ref: 'Free setup', meta: 'Name · yield · frequency · tax', desc: 'Enter any stock name, investment amount, annual dividend yield, payout frequency and tax treatment.' }
       }
@@ -183,16 +194,16 @@
         annual: { label: '年1回', badge: '年1回', perYear: 1, note: '年1回支払い基準で年間配当をそのまま表示しています。実際の支払時期・金額は異なる場合があります。' }
       },
       taxLabel: {
-        domestic: '韓国株配当 15.4%',
-        foreign: '海外配当 15.4%',
-        covered: function (p) { return '韓国ターゲット・カバードコール（課税割合 ' + p + '%）'; },
-        exempt: '非課税（参考）'
+        domestic: '特定口座（日本株・投資信託）20.315%',
+        foreign: '海外配当（特定口座）20.315%',
+        covered: function (p) { return '課税割合を指定（' + p + '% × 20.315%）'; },
+        exempt: 'NISA（非課税）'
       },
       taxBadge: {
-        domestic: '韓国株 15.4%',
-        foreign: '海外 15.4%',
+        domestic: '特定口座 20.315%',
+        foreign: '海外配当 20.315%',
         covered: function (p) { return '課税割合 ' + p + '%'; },
-        exempt: '非課税（参考）'
+        exempt: 'NISA 非課税'
       },
       presetApplied: function (n) { return n + ' プリセットを適用しました（参考値）'; },
       customApplied: '直接入力モードに切り替えました',
@@ -214,7 +225,7 @@
       targetUnavailable: '計算不可',
       targetUnavailableNote: '年間配当利回りを0より大きい値にしてください。',
       targetZero: '目標月額配当を0より大きい値にしてください。',
-      targetZeroValue: '0ウォン',
+      targetZeroValue: '0円',
       targetMore: function (amt) { return '現在の投資額より ' + amt + ' 多く必要'; },
       targetLess: function (amt) { return '現在の投資額より ' + amt + ' 少なくて済む'; },
       targetEqual: '現在の投資額で目標を満たします',
@@ -230,8 +241,8 @@
       summaryGrossMonthly: function (v) { return '• 税引前 月額換算：' + v; },
       summaryNetMonthly: function (v) { return '• 税引後 月額換算：' + v; },
       summaryPerPayment: function (g, n, f) { return '• 配当1回あたり（' + f + '）：税引前 ' + g + ' / 税引後 ' + n; },
-      summaryTaxable: function (income, ratio, gapText) {
-        return '• 課税対象の年間配当所得：' + income + ' / 年間2,000万ウォン基準 ' + ratio + '%（' + gapText + '）';
+      summaryTaxable: function (income) {
+        return '• 課税対象の年間配当所得：' + income + '（特定口座は税率20.315%、NISAは非課税）';
       },
       summaryGapOver: function (amt) { return '基準超過 ' + amt; },
       summaryGapUnder: function (amt) { return '余裕 ' + amt; },
@@ -239,11 +250,11 @@
       summaryTargetNA: function (target) { return '• 目標月額配当：' + target + ' → 利回りを0%より大きく入力すると必要投資額を計算します。'; },
       summaryDisclaimer: '※ 参考用のシミュレーションであり、実際の配当金・利回り・税額は変動することがあります。投資助言ではありません。',
       presetText: {
-        samsung: { name: 'サムスン電子 (005930)', ref: '約10.3%', meta: '韓国株 · 15.4%', desc: '今後12か月の配当予想を基にした参考配当利回り約10.3%（2026年12月時点の公開資料、変動可能）' },
-        hyundai: { name: '現代自動車 (005380)', ref: '約3.2%', meta: '韓国株 · 15.4%', desc: '最小DPS 10,000ウォンと現在株価を基にした参考配当利回り約3.2%' },
-        skhynix: { name: 'SKハイニックス (000660)', ref: '約3.5%', meta: '韓国株 · 15.4%', desc: '2026年度の配当計画を単純換算した参考配当利回り約3.5%（推定）' },
-        kodex: { name: 'KODEX 200ターゲット・ウィークリー・カバードコール (498400)', ref: '約23%', meta: 'カバードコール · 課税15%', desc: '韓国ターゲット・カバードコールETFの参考分配率約23%。課税割合15%は編集可能な初期仮定です。' },
-        spy: { name: 'S&P 500 ETF (SPY/VOO 参考)', ref: '約1.3%', meta: '海外ETF · 15.4%', desc: '米国S&P 500 ETFの参考配当利回り約1.2〜1.3%' },
+        samsung: { name: 'サムスン電子 (005930)', ref: '約10.3%', meta: '韓国株 · 20.315%で試算', desc: '今後12か月の配当予想を基にした参考配当利回り約10.3%（2026年12月時点の公開資料、変動可能）。税金は特定口座の税率20.315%で簡易試算しています。' },
+        hyundai: { name: '現代自動車 (005380)', ref: '約3.2%', meta: '韓国株 · 20.315%で試算', desc: '最小DPS 10,000ウォンと現在株価を基にした参考配当利回り約3.2%。税金は特定口座の税率20.315%で簡易試算しています。' },
+        skhynix: { name: 'SKハイニックス (000660)', ref: '約3.5%', meta: '韓国株 · 20.315%で試算', desc: '2026年度の配当計画を単純換算した参考配当利回り約3.5%（推定）。税金は特定口座の税率20.315%で簡易試算しています。' },
+        kodex: { name: 'KODEX 200ターゲット・ウィークリー・カバードコール (498400)', ref: '約23%', meta: 'カバードコール · 課税割合15%', desc: '韓国ターゲット・カバードコールETFの参考分配率約23%。課税割合15%は編集可能な初期仮定で、税率は20.315%で簡易試算しています。' },
+        spy: { name: 'S&P 500 ETF (SPY/VOO 参考)', ref: '約1.3%', meta: '海外ETF · 20.315%', desc: '米国S&P 500 ETFの参考配当利回り約1.2〜1.3%。米国源泉徴収・外国税額控除は含めず、特定口座の税率20.315%で試算しています。' },
         qld: { name: 'ナスダック100 / QLD 参考', ref: '低配当', meta: '成長型 · 直接編集', desc: '成長型・低配当ETFの参考プリセットです。実際の分配率は0%でない場合があるため、必要に応じて編集してください。' },
         custom: { name: '直接入力', ref: '自由設定', meta: '銘柄名・利回り・頻度・課税', desc: '銘柄名、投資額、年間配当利回り、配当頻度、課税方式を自由に入力します。' }
       }
@@ -255,10 +266,12 @@
 
   function mergePreset(base) {
     var text = D.presetText[base.key] || {};
+    /* EN: 'foreign' means qualified 20%, so US presets default to qualified 15%. */
+    var taxMode = (LANG === 'en' && base.taxMode === 'foreign') ? 'domestic' : base.taxMode;
     return {
       key: base.key,
       yieldPct: base.yieldPct,
-      taxMode: base.taxMode,
+      taxMode: taxMode,
       coveredPct: base.coveredPct,
       frequency: base.frequency,
       name: text.name || base.key,
@@ -300,8 +313,8 @@
   function exactWon(v) {
     var sign = v < 0 ? '−' : '';
     var n = fmtInt(Math.abs(v));
-    if (LANG === 'en') return sign + '₩' + n;
-    if (LANG === 'ja') return sign + n + 'ウォン';
+    if (LANG === 'en') return sign + '$' + n;
+    if (LANG === 'ja') return sign + n + '円';
     return sign + n + '원';
   }
 
@@ -342,6 +355,31 @@
   var toastTimer = null;
 
   function defaultState() {
+    if (LANG === 'en') {
+      return {
+        selected: 'spy',
+        customName: '',
+        investmentMan: 10000,
+        yieldPct: 1.3,
+        taxMode: 'domestic',
+        coveredPct: 15,
+        frequency: 'quarterly',
+        targetMonthlyMan: 1000
+      };
+    }
+    if (LANG === 'ja') {
+      /* Blog example: 1,000万円 invested at 3.0% in a 特定口座, target 月10万円. */
+      return {
+        selected: 'custom',
+        customName: '',
+        investmentMan: 1000,
+        yieldPct: 3.0,
+        taxMode: 'domestic',
+        coveredPct: 15,
+        frequency: 'quarterly',
+        targetMonthlyMan: 10
+      };
+    }
     return {
       selected: 'samsung',
       customName: '',
@@ -355,19 +393,20 @@
   }
 
   function sanitizeState(s) {
-    var selected = s && typeof s.selected === 'string' && (s.selected === 'custom' || PRESET_MAP[s.selected]) ? s.selected : 'samsung';
-    var preset = PRESET_MAP[selected] || PRESET_MAP.samsung;
+    var fallbackKey = LANG === 'en' ? 'spy' : 'samsung';
+    var selected = s && typeof s.selected === 'string' && (s.selected === 'custom' || PRESET_MAP[s.selected]) ? s.selected : fallbackKey;
+    var preset = PRESET_MAP[selected] || PRESET_MAP[fallbackKey];
     var taxMode = s && (s.taxMode === 'domestic' || s.taxMode === 'foreign' || s.taxMode === 'covered' || s.taxMode === 'exempt') ? s.taxMode : preset.taxMode;
     var frequency = s && (s.frequency === 'monthly' || s.frequency === 'quarterly' || s.frequency === 'annual') ? s.frequency : preset.frequency;
     return {
       selected: selected,
       customName: s && typeof s.customName === 'string' ? s.customName.slice(0, 60) : '',
-      investmentMan: s && s.investmentMan !== undefined ? Math.max(0, num(s.investmentMan)) : 1000,
+      investmentMan: s && s.investmentMan !== undefined ? Math.max(0, num(s.investmentMan)) : (LANG === 'en' ? 10000 : 1000),
       yieldPct: s && s.yieldPct !== undefined ? clamp(num(s.yieldPct), 0, 100) : preset.yieldPct,
       taxMode: taxMode,
       coveredPct: s && s.coveredPct !== undefined ? clamp(num(s.coveredPct), 0, 100) : 15,
       frequency: frequency,
-      targetMonthlyMan: s && s.targetMonthlyMan !== undefined ? Math.max(0, num(s.targetMonthlyMan)) : 100
+      targetMonthlyMan: s && s.targetMonthlyMan !== undefined ? Math.max(0, num(s.targetMonthlyMan)) : (LANG === 'en' ? 1000 : 100)
     };
   }
 
@@ -410,14 +449,14 @@
   // ---------------------------------------------------------------- calculation
 
   function compute() {
-    var investment = Math.max(0, num(state.investmentMan) * 10000);
+    var investment = Math.max(0, num(state.investmentMan) * UNIT);
     var yieldPct = clamp(num(state.yieldPct), 0, 100);
     var share = taxShare(state.taxMode, state.coveredPct);
     var frequency = freqInfo(state.frequency);
 
     var grossAnnual = investment * (yieldPct / 100);
     var taxableAnnual = grossAnnual * share;
-    var taxAnnual = taxableAnnual * TAX_RATE;
+    var taxAnnual = taxableAnnual * taxRateFor(state.taxMode);
     var netAnnual = grossAnnual - taxAnnual;
     var grossMonthly = grossAnnual / 12;
     var netMonthly = netAnnual / 12;
@@ -425,8 +464,8 @@
     var grossPerPayment = grossAnnual / frequency.perYear;
     var netPerPayment = netAnnual / frequency.perYear;
 
-    var netYieldPct = yieldPct * (1 - share * TAX_RATE);
-    var targetMonthly = Math.max(0, num(state.targetMonthlyMan) * 10000);
+    var netYieldPct = yieldPct * (1 - share * taxRateFor(state.taxMode));
+    var targetMonthly = Math.max(0, num(state.targetMonthlyMan) * UNIT);
     var targetPrincipal = netYieldPct > 0 && targetMonthly > 0 ? (targetMonthly * 12) / (netYieldPct / 100) : 0;
     var targetDiff = targetPrincipal - investment;
 
@@ -564,7 +603,7 @@
   function syncControls() {
     $('stock-name').value = displayName();
     $('investment').value = state.investmentMan > 0 ? String(state.investmentMan) : '';
-    $('investment-readout').textContent = '= ' + exactWon(state.investmentMan * 10000);
+    $('investment-readout').textContent = '= ' + exactWon(state.investmentMan * UNIT);
     $('yield').value = String(state.yieldPct);
     $('frequency').value = state.frequency;
     $('tax-mode').value = state.taxMode;
@@ -774,7 +813,7 @@
     var investmentInput = $('investment');
     investmentInput.addEventListener('input', function () {
       state.investmentMan = Math.max(0, num(investmentInput.value));
-      $('investment-readout').textContent = '= ' + exactWon(state.investmentMan * 10000);
+      $('investment-readout').textContent = '= ' + exactWon(state.investmentMan * UNIT);
       updateQuickButtons();
       onStateChange();
     });
@@ -824,7 +863,7 @@
       investBtns[i].addEventListener('click', function () {
         state.investmentMan = Number(this.dataset.amount);
         investmentInput.value = String(state.investmentMan);
-        $('investment-readout').textContent = '= ' + exactWon(state.investmentMan * 10000);
+        $('investment-readout').textContent = '= ' + exactWon(state.investmentMan * UNIT);
         updateQuickButtons();
         onStateChange();
       });
