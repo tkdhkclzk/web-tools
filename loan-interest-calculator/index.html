@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>대출이자 계산기 — 원리금균등·원금균등·만기일시 비교 | Web Tools</title>
-  <meta name="description" content="대출 원금·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액·총 이자·총 상환액을 한눈에 비교합니다. 거치기간, 중도상환 시뮬레이션, 월별·연도별 상환 스케줄 표, CSV 다운로드, 결과 링크 공유까지 무료로 제공합니다.">
+  <meta name="description" content="대출 원금·금리·기간을 입력해 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액과 총 이자를 비교합니다. 거치기간, 중도상환, 상환 스케줄표·CSV까지 무료.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="대출이자 계산기 — 3가지 상환 방식 한눈에 비교">
-  <meta property="og:description" content="원금·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 비교. 거치기간·중도상환·CSV·링크 공유 지원.">
+  <meta property="og:description" content="대출 원금·금리·기간을 입력해 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액과 총 이자를 비교합니다. 거치기간, 중도상환, 상환 스케줄표·CSV까지 무료.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="대출이자 계산기 — 3가지 상환 방식 한눈에 비교">
-  <meta name="twitter:description" content="원금·금리·기간만 넣으면 원리금균등·원금균등·만기일시의 월 상환액과 총 이자를 비교. 거치기간·중도상환·CSV·링크 공유 지원.">
+  <meta name="twitter:description" content="대출 원금·금리·기간을 입력해 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액과 총 이자를 비교합니다. 거치기간, 중도상환, 상환 스케줄표·CSV까지 무료.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-loan-interest-ko.png">
   <meta name="twitter:image:alt" content="대출이자 계산기 — 3가지 상환 방식 한눈에 비교">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,61 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "대출이자 계산기",
-  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/",
-  "description": "대출 원금·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액·총 이자·총 상환액을 한눈에 비교합니다. 거치기간, 중도상환 시뮬레이션, 월별·연도별 상환 스케줄 표, CSV 다운로드, 결과 링크 공유까지 무료로 제공합니다.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ko",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ko",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "원리금균등과 원금균등은 어떻게 다른가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "원리금균등은 매달 갚는 원금과 이자의 합계(월 상환액)가 같도록 나눈 방식으로 첫 달 부담이 적지만 원금이 천천히 줄어 총 이자가 더 많습니다. 원금균등은 매달 원금을 똑같이 나눠 갚아 첫 달 상환액이 크지만 잔여 원금이 빨리 줄어 총 이자가 가장 적습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "중도상환 수수료는 어떻게 계산되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "이 계산기는 수수료 = 중도상환 금액 × 수수료율로 단순 계산합니다(예: 1,000만 원 × 0.7% = 7만 원). 실제 중도상환수수료는 상품·상환 시점·면제 한도에 따라 달라질 수 있으니 대출 약관을 확인하세요."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "만기일시 방식은 어떤 경우에 쓰나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "만기까지 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고, 만기에 원금 상환 계획이 필요합니다."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "대출이자 계산기", "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/", "description": "대출 원금·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 3가지 상환 방식의 월 상환액·총 이자·총 상환액을 한눈에 비교합니다. 거치기간, 중도상환 시뮬레이션, 월별·연도별 상환 스케줄 표, CSV 다운로드, 결과 링크 공유까지 무료로 제공합니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/#webapp", "publisher": {"@type": "Organization", "name": "히나 인사이트", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "무료 웹 도구 허브", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "원리금균등과 원금균등은 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "원리금균등은 매달 갚는 원금과 이자의 합계(월 상환액)가 같도록 나눈 방식으로 첫 달 부담이 적지만 원금이 천천히 줄어 총 이자가 더 많습니다. 원금균등은 매달 원금을 똑같이 나눠 갚아 첫 달 상환액이 크지만 잔여 원금이 빨리 줄어 총 이자가 가장 적습니다."}}, {"@type": "Question", "name": "중도상환 수수료는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 수수료 = 중도상환 금액 × 수수료율로 단순 계산합니다(예: 1,000만 원 × 0.7% = 7만 원). 실제 중도상환수수료는 상품·상환 시점·면제 한도에 따라 달라질 수 있으니 대출 약관을 확인하세요."}}, {"@type": "Question", "name": "만기일시 방식은 어떤 경우에 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "만기까지 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고, 만기에 원금 상환 계획이 필요합니다."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "대출이자 계산기", "item": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "대출이자 계산기", "item": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

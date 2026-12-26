@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・為替レート対応 | Web Tools</title>
-  <meta name="description" content="米国株・ETFの売却損益を銘柄ごとに入力すると、損益通算と必要経費（手数料）、為替レート（例：150円/USD）を反映した譲渡所得税20.315%（所得税15%＋復興特別所得税0.315%＋住民税5%）の目安、税引後の手取り、実効税率をすぐに計算します。NISA非課税との比較、追加損失確定の節税シミュレーション、譲渡益別の比較表、確定申告の注意点まで。">
+  <meta name="description" content="米国株・ETFの売却損益を入力すると、損益通算と為替を反映した譲渡所得税20.315%の目安、税引後の手取りを計算。NISA比較と損失確定の節税シミュレーション付き。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・NISA比較">
-  <meta property="og:description" content="米国株の売却益と損失を入力すると、損益通算・手数料・為替レートを反映した譲渡所得税20.315%、NISAとの差額、追加損失の節税額を計算します。">
+  <meta property="og:description" content="米国株・ETFの売却損益を入力すると、損益通算と為替を反映した譲渡所得税20.315%の目安、税引後の手取りを計算。NISA比較と損失確定の節税シミュレーション付き。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・NISA比較">
-  <meta name="twitter:description" content="米国株の売却益と損失を入力すると、損益通算・手数料・為替レートを反映した譲渡所得税20.315%、NISAとの差額、追加損失の節税額を計算します。">
+  <meta name="twitter:description" content="米国株・ETFの売却損益を入力すると、損益通算と為替を反映した譲渡所得税20.315%の目安、税引後の手取りを計算。NISA比較と損失確定の節税シミュレーション付き。">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-us-stock-tax-ja.png">
   <meta name="twitter:image:alt" content="米国株 譲渡所得税・損益通算 計算ツール — 税率20.315%・NISA比較">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,109 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "米国株 譲渡所得税・損益通算 計算ツール",
-  "url": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/",
-  "description": "米国株・ETFの売却損益を銘柄ごとに入力すると、損益通算と必要経費（手数料）、為替レート（例：150円/USD）を反映した譲渡所得税20.315%（所得税15%＋復興特別所得税0.315%＋住民税5%）の目安、税引後の手取り、実効税率をすぐに計算します。NISA非課税との比較、追加損失確定の節税シミュレーション、譲渡益別の比較表、確定申告の注意点まで。",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ja",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "JPY"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ja",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "米国株の譲渡所得税はいくらですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "上場株式等の譲渡所得は申告分離課税で、税率は20.315%（所得税15% + 復興特別所得税0.315% + 住民税5%）です。譲渡益（売却価額 − 取得価額 − 手数料）にこの税率を掛けます。NISA口座の譲渡益は非課税です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "損益通算とは何ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "同じ年（1月1日〜12月31日）の上場株式等の譲渡益と譲渡損失を相殺することです。利益70万円・損失15万円なら、通算後の譲渡益は55万円、税金は約111,732円になります。損失が残る場合は、確定申告をすると最長3年間繰り越して翌年以降の譲渡益と相殺できます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "為替レートはどう適用しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "円換算には約定日のTTM（仲値）を使うのが一般的です。取得価額は取得日のレート、売却価額は売却日のレートで換算します。このツールでは基準為替レート（例：150円/USD）を一括適用するか、銘柄ごとに買付為替・売却為替を入力して計算できます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "特定口座と一般口座の違いは？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "特定口座（源泉徴収あり）は売却時に証券会社が20.315%を源泉徴収するため、確定申告は原則不要です。一般口座や特定口座（源泉徴収なし）は自分で確定申告をして納税します。他の口座との損益通算や損失の繰越控除には申告が必要です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "NISAで買った米国株は課税されますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "新NISAの成長投資枠・つみたて投資枠で買った上場株式等の譲渡益・配当は非課税です。ただしNISAの損失は損益通算できず、特定口座の利益とも相殺できません。配当には米国で10%の源泉徴収がかかる場合があります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "損失は翌年に繰り越せますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "確定申告をすると、上場株式等の譲渡損失を最長3年間繰り越して、翌年以降の譲渡益と相殺できます。申告しなかった年があると繰越控除は適用されないため、毎年申告して手続きを続ける必要があります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "確定申告はいつ、どんなとき必要ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "給与所得者で特定口座（源泉徴収あり）のみの場合は、原則として確定申告は不要です。一般口座、特定口座（源泉徴収なし）、損失の繰越控除を受ける場合、複数口座の損益通算を行う場合などは、翌年2月16日〜3月15日に確定申告します（還付申告は1月から）。住民税は翌年6月頃に課税されます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "手数料は差し引けますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。売買手数料や諸費用は必要経費として譲渡益から差し引けます。このツールでは銘柄ごとの手数料（USD）を売却時の為替レートで円換算して差し引きます。米国株の取引は円換算した金額で計算される点に注意してください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "米国側でも税金がかかりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "日本の居住者が米国株式を売却する場合、譲渡益は原則として米国では課税されません。一方、配当は日米租税条約により米国で10%が源泉徴収され、日本で外国税額控除などの調整を行います。口座や銘柄によって扱いが異なる場合があるため、証券会社の案内をご確認ください。"
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "米国株 譲渡所得税・損益通算 計算ツール", "url": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/", "description": "米国株・ETFの売却損益を銘柄ごとに入力すると、損益通算と必要経費（手数料）、為替レート（例：150円/USD）を反映した譲渡所得税20.315%（所得税15%＋復興特別所得税0.315%＋住民税5%）の目安、税引後の手取り、実効税率をすぐに計算します。NISA非課税との比較、追加損失確定の節税シミュレーション、譲渡益別の比較表、確定申告の注意点まで。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "@id": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "米国株の譲渡所得税はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "上場株式等の譲渡所得は申告分離課税で、税率は20.315%（所得税15% + 復興特別所得税0.315% + 住民税5%）です。譲渡益（売却価額 − 取得価額 − 手数料）にこの税率を掛けます。NISA口座の譲渡益は非課税です。"}}, {"@type": "Question", "name": "損益通算とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ年（1月1日〜12月31日）の上場株式等の譲渡益と譲渡損失を相殺することです。利益70万円・損失15万円なら、通算後の譲渡益は55万円、税金は約111,732円になります。損失が残る場合は、確定申告をすると最長3年間繰り越して翌年以降の譲渡益と相殺できます。"}}, {"@type": "Question", "name": "為替レートはどう適用しますか？", "acceptedAnswer": {"@type": "Answer", "text": "円換算には約定日のTTM（仲値）を使うのが一般的です。取得価額は取得日のレート、売却価額は売却日のレートで換算します。このツールでは基準為替レート（例：150円/USD）を一括適用するか、銘柄ごとに買付為替・売却為替を入力して計算できます。"}}, {"@type": "Question", "name": "特定口座と一般口座の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "特定口座（源泉徴収あり）は売却時に証券会社が20.315%を源泉徴収するため、確定申告は原則不要です。一般口座や特定口座（源泉徴収なし）は自分で確定申告をして納税します。他の口座との損益通算や損失の繰越控除には申告が必要です。"}}, {"@type": "Question", "name": "NISAで買った米国株は課税されますか？", "acceptedAnswer": {"@type": "Answer", "text": "新NISAの成長投資枠・つみたて投資枠で買った上場株式等の譲渡益・配当は非課税です。ただしNISAの損失は損益通算できず、特定口座の利益とも相殺できません。配当には米国で10%の源泉徴収がかかる場合があります。"}}, {"@type": "Question", "name": "損失は翌年に繰り越せますか？", "acceptedAnswer": {"@type": "Answer", "text": "確定申告をすると、上場株式等の譲渡損失を最長3年間繰り越して、翌年以降の譲渡益と相殺できます。申告しなかった年があると繰越控除は適用されないため、毎年申告して手続きを続ける必要があります。"}}, {"@type": "Question", "name": "確定申告はいつ、どんなとき必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "給与所得者で特定口座（源泉徴収あり）のみの場合は、原則として確定申告は不要です。一般口座、特定口座（源泉徴収なし）、損失の繰越控除を受ける場合、複数口座の損益通算を行う場合などは、翌年2月16日〜3月15日に確定申告します（還付申告は1月から）。住民税は翌年6月頃に課税されます。"}}, {"@type": "Question", "name": "手数料は差し引けますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。売買手数料や諸費用は必要経費として譲渡益から差し引けます。このツールでは銘柄ごとの手数料（USD）を売却時の為替レートで円換算して差し引きます。米国株の取引は円換算した金額で計算される点に注意してください。"}}, {"@type": "Question", "name": "米国側でも税金がかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "日本の居住者が米国株式を売却する場合、譲渡益は原則として米国では課税されません。一方、配当は日米租税条約により米国で10%が源泉徴収され、日本で外国税額控除などの調整を行います。口座や銘柄によって扱いが異なる場合があるため、証券会社の案内をご確認ください。"}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "米国株 譲渡所得税・損益通算 計算ツール", "item": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "米国株 譲渡所得税・損益通算 計算ツール", "item": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

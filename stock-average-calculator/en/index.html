@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Stock Average Down & Break-Even Calculator — Average Price, BEP | Web Tools</title>
-  <meta name="description" content="Enter each purchase price and quantity to get your new average cost, a break-even price (BEP) including buy fees and sell fees/taxes, and unrealized P/L and return at the current price. Also solves the shares and amount needed to reach a target average price. Supports fractional shares, up to 20 buys, KRW/USD/JPY/CNY, copy result and share link — free, no sign-up.">
+  <meta name="description" content="Enter each buy price and quantity for your new average cost, a break-even price including fees, and the shares needed to reach a target average price.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Stock Average Down & Break-Even Calculator — Average Price, BEP">
-  <meta property="og:description" content="Enter each purchase to get your new average cost, a fee-and-tax-aware break-even price and unrealized P/L, and solve the shares needed to hit a target average price.">
+  <meta property="og:description" content="Enter each buy price and quantity for your new average cost, a break-even price including fees, and the shares needed to reach a target average price.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="Stock Average Down & Break-Even Calculator — Average Price, BEP">
-  <meta name="twitter:description" content="Enter each purchase to get your new average cost, a fee-and-tax-aware break-even price and unrealized P/L, and solve the shares needed to hit a target average price.">
+  <meta name="twitter:description" content="Enter each buy price and quantity for your new average cost, a break-even price including fees, and the shares needed to reach a target average price.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-stock-average-en.png">
   <meta name="twitter:image:alt" content="Stock Average Down & Break-Even Calculator — Average Price, BEP">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,69 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Stock Average Down & Break-Even Calculator",
-  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/",
-  "description": "Enter each purchase price and quantity to get your new average cost, a break-even price (BEP) including buy fees and sell fees/taxes, and unrealized P/L and return at the current price. Also solves the shares and amount needed to reach a target average price. Supports fractional shares, up to 20 buys, KRW/USD/JPY/CNY, copy result and share link — free, no sign-up.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "en",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How is the average price after averaging down calculated?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Average price = total purchase amount ÷ total shares. For example, buying 10 shares at 70,000 and 20 shares at 60,000 gives 1,900,000 ÷ 30 = 63,333.33 per share."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is the break-even price (BEP) including fees and taxes calculated?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "BEP = total invested (purchase + buy fee) ÷ (total shares × (1 − sell fee & tax %)). Enter your buy fee and sell fee/tax rates to see the price where you actually break even."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many shares do I need to reach a target average price?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Shares to buy = current shares × (target price − current average) ÷ (add price − target price). The target must be lower than your current average and higher than the add price."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use fractional shares?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Enter decimals such as 0.5 or 1.25 in the quantity field; they are included in the average price and BEP."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stock Average Down & Break-Even Calculator", "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/", "description": "Enter each purchase price and quantity to get your new average cost, a break-even price (BEP) including buy fees and sell fees/taxes, and unrealized P/L and return at the current price. Also solves the shares and amount needed to reach a target average price. Supports fractional shares, up to 20 buys, KRW/USD/JPY/CNY, copy result and share link — free, no sign-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How is the average price after averaging down calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Average price = total purchase amount ÷ total shares. For example, buying 10 shares at 70,000 and 20 shares at 60,000 gives 1,900,000 ÷ 30 = 63,333.33 per share."}}, {"@type": "Question", "name": "How is the break-even price (BEP) including fees and taxes calculated?", "acceptedAnswer": {"@type": "Answer", "text": "BEP = total invested (purchase + buy fee) ÷ (total shares × (1 − sell fee & tax %)). Enter your buy fee and sell fee/tax rates to see the price where you actually break even."}}, {"@type": "Question", "name": "How many shares do I need to reach a target average price?", "acceptedAnswer": {"@type": "Answer", "text": "Shares to buy = current shares × (target price − current average) ÷ (add price − target price). The target must be lower than your current average and higher than the add price."}}, {"@type": "Question", "name": "Can I use fractional shares?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter decimals such as 0.5 or 1.25 in the quantity field; they are included in the average price and BEP."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Stock Average Down & Break-Even Calculator", "item": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Stock Average Down & Break-Even Calculator", "item": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/en/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

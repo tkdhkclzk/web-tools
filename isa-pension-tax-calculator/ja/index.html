@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>新NISA・iDeCo 節税シミュレーター — 掛金所得控除・運用益非課税 vs 特定口座20.315% | Web Tools</title>
-  <meta name="description" content="iDeCoの月額掛金と所得税率、新NISAの年間投資額・年率リターン・運用年数を入力すると、iDeCoの掛金所得控除（累計）と運用益非課税のメリット、新NISAの非課税メリット、特定口座（20.315%）で運用した場合との差を計算します。2026年12月改正のiDeCo上限（会社員 月62,000円・自営業 月75,000円）と新NISA（年360万円・生涯1,800万円）に対応。計算例とFAQ付き。">
+  <title>新NISA・iDeCo 節税シミュレーター — 掛金所得控除・運用益非課税 vs 特定口座20.315%</title>
+  <meta name="description" content="iDeCoの掛金と所得税率、新NISAの投資額・リターンを入力して、所得控除と運用益非課税のメリット、特定口座20.315%との差を計算。2026年12月改正のiDeCo上限に対応。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="新NISA・iDeCo 節税シミュレーター — 掛金所得控除・運用益非課税 vs 特定口座20.315%">
-  <meta property="og:description" content="iDeCoの掛金所得控除と運用益非課税、新NISAの非課税メリットを、同じ金額を特定口座（20.315%）で運用した場合と比べて計算します。">
+  <meta property="og:description" content="iDeCoの掛金と所得税率、新NISAの投資額・リターンを入力して、所得控除と運用益非課税のメリット、特定口座20.315%との差を計算。2026年12月改正のiDeCo上限に対応。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1520">
   <meta property="og:image:height" content="832">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="新NISA・iDeCo 節税シミュレーター — 掛金所得控除・運用益非課税 vs 特定口座20.315%">
-  <meta name="twitter:description" content="iDeCoと新NISAの節税効果、特定口座との差を2026年の制度で計算します。">
+  <meta name="twitter:description" content="iDeCoの掛金と所得税率、新NISAの投資額・リターンを入力して、所得控除と運用益非課税のメリット、特定口座20.315%との差を計算。2026年12月改正のiDeCo上限に対応。">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/isa-pension-tax-2026-12-25-ja.png">
   <meta name="twitter:image:alt" content="新NISA・iDeCo 節税シミュレーター — 掛金所得控除・運用益非課税 vs 特定口座20.315%">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,108 +48,11 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "新NISA・iDeCo 節税シミュレーター",
-  "url": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/",
-  "description": "iDeCoの月額掛金と所得税率、新NISAの年間投資額・年率リターン・運用年数を入力すると、iDeCoの掛金所得控除（累計）と運用益非課税のメリット、新NISAの非課税メリット、特定口座（20.315%）で運用した場合との差を計算します。2026年12月改正のiDeCo上限（会社員 月62,000円・自営業 月75,000円）と新NISA（年360万円・生涯1,800万円）に対応。計算例とFAQ付き。",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ja",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "JPY"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ja",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "iDeCoの掛金はいくらまで所得控除になりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "iDeCoの掛金は全額が所得控除（小規模企業共済等掛金控除）の対象で、上限は加入区分で異なります。2026年12月の制度改正から、会社員・公務員は企業年金の有無にかかわらず企業年金等との合計で月62,000円、自営業など第1号加入者は月75,000円、専業主婦（夫）は月23,000円です。年間では27.6万円〜90万円が所得控除の対象になります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "新NISAの年間投資枠と非課税保有限度額はいくらですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "新NISAはつみたて投資枠が年120万円、成長投資枠が年240万円、合計で年360万円まで投資できます。非課税保有限度額は生涯1,800万円で、そのうち成長投資枠は1,200万円までです。非課税保有期間は無期限で、売却すると取得額に相当する限度額は翌年以降に再利用できます（年間投資枠は増えません）。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "iDeCoと新NISAはどちらを優先すべきですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "両立が基本です。iDeCoは掛金が全額所得控除になり税効果が最も大きい一方、原則60歳まで引き出せません。新NISAは所得控除はありませんが、いつでも売却・引き出しができ、運用益が非課税です。老後資金はiDeCo、近い将来使う可能性のあるお金は新NISA、という分け方が実用的です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "iDeCoの節税額はどう計算しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "年間掛金 ×（所得税率 × 1.021 ＋ 住民税率10%）で計算します。例えば月23,000円（年276,000円）を所得税率20%の人が拠出すると、年276,000円 × 30.42% ＝ 約83,959円の税金が軽くなります。この計算ツールでは、掛金所得控除の累計に、運用益が非課税になるメリット（運用益 × 20.315%）を加えて表示しています。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "iDeCoを受け取るときに税金はかかりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "受け取り時に課税されますが、一時金なら退職所得控除、年金なら公的年金等控除が適用されるため、多くの場合は無税か低い税率になります。このシミュレーターは受け取り時の税金を計算に含めていないため、実際のお得額は受取方法によって変わります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "特定口座の税率20.315%とは何ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "上場株式・投資信託などの譲渡益や配当にかかる税率で、所得税15%＋復興特別所得税0.315%＋住民税5%の合計です。新NISAとiDeCoでは運用益が非課税になるため、同じ運用を特定口座で行った場合との差が節税効果になります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "2026年12月のiDeCo制度改正で何が変わりましたか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "拠出限度額と加入可能年齢の上限が引き上げられました。企業年金に加入していない会社員は月23,000円から月62,000円に、自営業などは月68,000円から月75,000円に増えました。専業主婦（夫）は月23,000円のままです。また、一定の要件を満たす人は70歳未満まで加入できるようになりました。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "iDeCoは途中で引き出せますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "原則として60歳まで引き出せません。ただし加入者等期間に応じて受給開始年齢が繰り上がるほか、障害給付金・遺族給付金などの例外があります。流動性が必要な資金はiDeCoに入れず、新NISAや預金に置くのが基本です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "新NISAの枠は再利用できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "できます。簿価残高方式で管理され、売却するとその取得額に相当する非課税保有限度額が翌年以降に復活します。ただし年間投資枠（年360万円）は売却しても増えません。このシミュレーターでは非課税保有限度額1,800万円を上限として元本を計算しています。"
-      }
-    }
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "新NISA・iDeCo 節税シミュレーター", "item": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "新NISA・iDeCo 節税シミュレーター", "url": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/", "description": "iDeCoの月額掛金と所得税率、新NISAの年間投資額・年率リターン・運用年数を入力すると、iDeCoの掛金所得控除（累計）と運用益非課税のメリット、新NISAの非課税メリット、特定口座（20.315%）で運用した場合との差を計算します。2026年12月改正のiDeCo上限（会社員 月62,000円・自営業 月75,000円）と新NISA（年360万円・生涯1,800万円）に対応。計算例とFAQ付き。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "@id": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "iDeCoの掛金はいくらまで所得控除になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "iDeCoの掛金は全額が所得控除（小規模企業共済等掛金控除）の対象で、上限は加入区分で異なります。2026年12月の制度改正から、会社員・公務員は企業年金の有無にかかわらず企業年金等との合計で月62,000円、自営業など第1号加入者は月75,000円、専業主婦（夫）は月23,000円です。年間では27.6万円〜90万円が所得控除の対象になります。"}}, {"@type": "Question", "name": "新NISAの年間投資枠と非課税保有限度額はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "新NISAはつみたて投資枠が年120万円、成長投資枠が年240万円、合計で年360万円まで投資できます。非課税保有限度額は生涯1,800万円で、そのうち成長投資枠は1,200万円までです。非課税保有期間は無期限で、売却すると取得額に相当する限度額は翌年以降に再利用できます（年間投資枠は増えません）。"}}, {"@type": "Question", "name": "iDeCoと新NISAはどちらを優先すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "両立が基本です。iDeCoは掛金が全額所得控除になり税効果が最も大きい一方、原則60歳まで引き出せません。新NISAは所得控除はありませんが、いつでも売却・引き出しができ、運用益が非課税です。老後資金はiDeCo、近い将来使う可能性のあるお金は新NISA、という分け方が実用的です。"}}, {"@type": "Question", "name": "iDeCoの節税額はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "年間掛金 ×（所得税率 × 1.021 ＋ 住民税率10%）で計算します。例えば月23,000円（年276,000円）を所得税率20%の人が拠出すると、年276,000円 × 30.42% ＝ 約83,959円の税金が軽くなります。この計算ツールでは、掛金所得控除の累計に、運用益が非課税になるメリット（運用益 × 20.315%）を加えて表示しています。"}}, {"@type": "Question", "name": "iDeCoを受け取るときに税金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "受け取り時に課税されますが、一時金なら退職所得控除、年金なら公的年金等控除が適用されるため、多くの場合は無税か低い税率になります。このシミュレーターは受け取り時の税金を計算に含めていないため、実際のお得額は受取方法によって変わります。"}}, {"@type": "Question", "name": "特定口座の税率20.315%とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "上場株式・投資信託などの譲渡益や配当にかかる税率で、所得税15%＋復興特別所得税0.315%＋住民税5%の合計です。新NISAとiDeCoでは運用益が非課税になるため、同じ運用を特定口座で行った場合との差が節税効果になります。"}}, {"@type": "Question", "name": "2026年12月のiDeCo制度改正で何が変わりましたか？", "acceptedAnswer": {"@type": "Answer", "text": "拠出限度額と加入可能年齢の上限が引き上げられました。企業年金に加入していない会社員は月23,000円から月62,000円に、自営業などは月68,000円から月75,000円に増えました。専業主婦（夫）は月23,000円のままです。また、一定の要件を満たす人は70歳未満まで加入できるようになりました。"}}, {"@type": "Question", "name": "iDeCoは途中で引き出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "原則として60歳まで引き出せません。ただし加入者等期間に応じて受給開始年齢が繰り上がるほか、障害給付金・遺族給付金などの例外があります。流動性が必要な資金はiDeCoに入れず、新NISAや預金に置くのが基本です。"}}, {"@type": "Question", "name": "新NISAの枠は再利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。簿価残高方式で管理され、売却するとその取得額に相当する非課税保有限度額が翌年以降に復活します。ただし年間投資枠（年360万円）は売却しても増えません。このシミュレーターでは非課税保有限度額1,800万円を上限として元本を計算しています。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "新NISA・iDeCo 節税シミュレーター", "item": "https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

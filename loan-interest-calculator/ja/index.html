@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ローン利息計算機 — 元利均等・元金均等・満期一括の3方式を比較 | Web Tools</title>
-  <meta name="description" content="借入額・年利・期間を入力すると、元利均等・元金均等・満期一括（利息のみ）の3つの返済方式の月々返済額・総利息・総返済額をひと目で比較。据置期間、繰上返済シミュレーション、月別・年別返済予定表、CSVダウンロード、リンク共有に対応した無料ツールです。">
+  <meta name="description" content="借入額・年利・期間を入力すると、元利均等・元金均等・満期一括の月々返済額・総利息を比較。据置期間、繰上返済、返済予定表、CSVダウンロード、リンク共有に対応。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="ローン利息計算機 — 3つの返済方式をひと目で比較">
-  <meta property="og:description" content="借入額・年利・期間を入力して元利均等・元金均等・満期一括の月々返済額と総利息を比較。据置期間・繰上返済・CSV・リンク共有に対応。">
+  <meta property="og:description" content="借入額・年利・期間を入力すると、元利均等・元金均等・満期一括の月々返済額・総利息を比較。据置期間、繰上返済、返済予定表、CSVダウンロード、リンク共有に対応。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="ローン利息計算機 — 3つの返済方式をひと目で比較">
-  <meta name="twitter:description" content="借入額・年利・期間を入力して元利均等・元金均等・満期一括の月々返済額と総利息を比較。据置期間・繰上返済・CSV・リンク共有に対応。">
+  <meta name="twitter:description" content="借入額・年利・期間を入力すると、元利均等・元金均等・満期一括の月々返済額・総利息を比較。据置期間、繰上返済、返済予定表、CSVダウンロード、リンク共有に対応。">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-loan-interest-ja.png">
   <meta name="twitter:image:alt" content="ローン利息計算機 — 3つの返済方式をひと目で比較">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,61 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "ローン利息計算機",
-  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/",
-  "description": "借入額・年利・期間を入力すると、元利均等・元金均等・満期一括（利息のみ）の3つの返済方式の月々返済額・総利息・総返済額をひと目で比較。据置期間、繰上返済シミュレーション、月別・年別返済予定表、CSVダウンロード、リンク共有に対応した無料ツールです。",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ja",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "JPY"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ja",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "元利均等と元金均等はどう違いますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "元利均等は毎月の返済額（元金＋利息）が一定になる方式で、初回の負担が軽い一方、元金の減りが遅く総利息は多くなります。元金均等は毎月同じ元金を返す方式で、初回の返済額は大きくなりますが残高が早く減り、総利息は最も少なくなります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "繰上返済手数料はどう計算されますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "この計算機では「手数料 = 繰上返済金額 × 手数料率」で単純計算します（例：100万円 × 0.7% = 7,000円）。実際の手数料は商品・返済時期・免除枠によって異なるため、契約内容をご確認ください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "満期一括方式はどんなときに使いますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "満期まで利息のみを支払い、満期に元金を一括で返済する方式です。毎月の負担は最も軽いですが総利息は最も多く、満期時の元金返済の計画が必要です。"
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ローン利息計算機", "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/", "description": "借入額・年利・期間を入力すると、元利均等・元金均等・満期一括（利息のみ）の3つの返済方式の月々返済額・総利息・総返済額をひと目で比較。据置期間、繰上返済シミュレーション、月別・年別返済予定表、CSVダウンロード、リンク共有に対応した無料ツールです。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "@id": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "元利均等と元金均等はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "元利均等は毎月の返済額（元金＋利息）が一定になる方式で、初回の負担が軽い一方、元金の減りが遅く総利息は多くなります。元金均等は毎月同じ元金を返す方式で、初回の返済額は大きくなりますが残高が早く減り、総利息は最も少なくなります。"}}, {"@type": "Question", "name": "繰上返済手数料はどう計算されますか？", "acceptedAnswer": {"@type": "Answer", "text": "この計算機では「手数料 = 繰上返済金額 × 手数料率」で単純計算します（例：100万円 × 0.7% = 7,000円）。実際の手数料は商品・返済時期・免除枠によって異なるため、契約内容をご確認ください。"}}, {"@type": "Question", "name": "満期一括方式はどんなときに使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "満期まで利息のみを支払い、満期に元金を一括で返済する方式です。毎月の負担は最も軽いですが総利息は最も多く、満期時の元金返済の計画が必要です。"}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "ローン利息計算機", "item": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "ローン利息計算機", "item": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

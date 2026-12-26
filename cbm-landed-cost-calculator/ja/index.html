@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価 | Web Tools</title>
-  <meta name="description" content="カートンの縦×横×高さ・数量・重量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量（÷6,000）、LCLのW/Mを計算し、為替・運賃・保険・関税率・消費税・ターミナル・通関・国内輸送費を足して輸入着地原価（CIF・DDP）、1個当たり原価、粗利率と目標粗利率の販売価格まで計算します。インコタームズ2020の比較表とFAQ付き。">
+  <meta name="description" content="カートンの寸法・数量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量を計算。為替・運賃・関税を足して輸入着地原価（CIF・DDP）と単価を算出。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
-  <meta property="og:description" content="カートンのサイズと数量を入れるだけ。合計CBM・コンテナ積載率・航空請求重量・CIF・関税・消費税・DDP着地原価・1個当たり原価・粗利を一度に計算します。">
+  <meta property="og:description" content="カートンの寸法・数量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量を計算。為替・運賃・関税を足して輸入着地原価（CIF・DDP）と単価を算出。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1520">
   <meta property="og:image:height" content="832">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
-  <meta name="twitter:description" content="合計CBM・コンテナ積載率・航空容積重量（÷6,000）・LCL W/M・輸入着地原価（CIF→DDP）・1個当たり原価・粗利率を1ページで計算。">
+  <meta name="twitter:description" content="カートンの寸法・数量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量を計算。為替・運賃・関税を足して輸入着地原価（CIF・DDP）と単価を算出。">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-ja.png">
   <meta name="twitter:image:alt" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,108 +48,11 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "CBM・コンテナ積載＆輸入着地原価計算機",
-  "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/",
-  "description": "カートンの縦×横×高さ・数量・重量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量（÷6,000）、LCLのW/Mを計算し、為替・運賃・保険・関税率・消費税・ターミナル・通関・国内輸送費を足して輸入着地原価（CIF・DDP）、1個当たり原価、粗利率と目標粗利率の販売価格まで計算します。インコタームズ2020の比較表とFAQ付き。",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ja",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ja",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "CBMはどう計算しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "縦 × 横 × 高さ（cm）÷ 1,000,000 × カートン数が、1品目のCBM（立方メートル、m³）です。たとえば52×38×30cmの箱は59,280 cm³ = 0.05928 m³で、120個なら7.11 m³になります。品目が複数あるときは品目ごとのCBMを合計します。計算機は最大15行まで自動で合計します。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "20ft・40ft・40ft HCコンテナにはどのくらい入りますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "公称積載容積は20ftが33.2 m³、40ftが67.7 m³、40ft HC（ハイキューブ）が76.4 m³です。ただし実際はパレットや積み方の都合で80〜90%程度で止まることが多いです。積載率が85%を超える場合は、コンテナをもう1本用意するか積み方を調整するのが安全です。計算機は必要本数（切り上げ）と余裕容積も表示します。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "航空の容積重量 ÷6,000 とは何ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "航空会社やフォワーダーがかさばる貨物の運賃を出すときに使う基準で、6,000 cm³（縦×横×高さ）を1 kgとみなします。容積重量（kg）= 合計CBM × 1,000,000 ÷ 6,000 です。実重量と容積重量の大きい方が請求重量になります。例：12.49 m³なら容積重量2,081 kg、実重量2,560 kgなら2,560 kgで計算します。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "LCLのW/M（運賃トン）はどう計算しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "W/MはWeight or Measurementの略で、1 m³（容積）または1トン（重量）の大きい方を1 W/Mとみなします。たとえば容積12.49 m³、重量2.56トンならW/Mは12.49で、LCL単価が$95/W/Mなら運賃は 12.49 × $95 = $1,186.39 です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "着地原価（Landed Cost）とは何ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "貨物が仕向地の倉庫に届くまでに実際にかかった費用のすべてです。商品代（EXW/FOB）＋国際運賃＋保険料＋輸入関税＋消費税＋ターミナル・通関・国内輸送・銀行手数料を足します。DDP価格や国内販売価格を決めるときの基準原価で、消費税は事業者であれば仕入税額控除で戻るため、原価からは外して別に表示します。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "CIFとDDPは何が違いますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "CIF（Cost, Insurance and Freight）は売主が仕向港までの運賃と保険料を負担する条件で、輸入通関・関税・消費税は買主の負担です。DDP（Delivered Duty Paid）は売主が仕向地の通関・関税・消費税まで負担し、買主は貨物を受け取るだけになります。計算機の段階表では、商品代（FOB）→ CIF → 関税 → 仕向地費用 → 着地原価の順に、どこまで含まれているかを確認できます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "輸入消費税は原価に入れるべきですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "課税事業者であれば輸入消費税は仕入税額控除で戻るので、着地原価から外し、現金支出にだけ含めます。計算機の「消費税を仕入税額控除できる」にチェックすると、そのように計算します。免税事業者や個人は戻らないため、チェックを外して消費税を原価に含めてください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "関税は何に対して課されますか？CIF基準ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "日本と韓国は運賃と保険を足したCIF価格を課税価格として関税を課し、米国は原則として商品の取引価格（商品代）に課します。計算機の「関税の課税価格基準」でCIFと商品代を切り替えて比べてみてください。関税率は品目のHSコードごとに異なり、EPA・FTAの原産地証明があれば税率が下がることがあります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "為替レートはどれを使えばよいですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "輸入申告では税関の換算レートが使われ、代金を支払う日には銀行の実際のレートが使われます。原価計算には税関の換算レート（申告日基準）か実際の支払レートを使えばよく、2つの差は為替差損益になります。"
-      }
-    }
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "CBM・コンテナ積載＆輸入着地原価計算機", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CBM・コンテナ積載＆輸入着地原価計算機", "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/", "description": "カートンの縦×横×高さ・数量・重量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量（÷6,000）、LCLのW/Mを計算し、為替・運賃・保険・関税率・消費税・ターミナル・通関・国内輸送費を足して輸入着地原価（CIF・DDP）、1個当たり原価、粗利率と目標粗利率の販売価格まで計算します。インコタームズ2020の比較表とFAQ付き。", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "CBMはどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "縦 × 横 × 高さ（cm）÷ 1,000,000 × カートン数が、1品目のCBM（立方メートル、m³）です。たとえば52×38×30cmの箱は59,280 cm³ = 0.05928 m³で、120個なら7.11 m³になります。品目が複数あるときは品目ごとのCBMを合計します。計算機は最大15行まで自動で合計します。"}}, {"@type": "Question", "name": "20ft・40ft・40ft HCコンテナにはどのくらい入りますか？", "acceptedAnswer": {"@type": "Answer", "text": "公称積載容積は20ftが33.2 m³、40ftが67.7 m³、40ft HC（ハイキューブ）が76.4 m³です。ただし実際はパレットや積み方の都合で80〜90%程度で止まることが多いです。積載率が85%を超える場合は、コンテナをもう1本用意するか積み方を調整するのが安全です。計算機は必要本数（切り上げ）と余裕容積も表示します。"}}, {"@type": "Question", "name": "航空の容積重量 ÷6,000 とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "航空会社やフォワーダーがかさばる貨物の運賃を出すときに使う基準で、6,000 cm³（縦×横×高さ）を1 kgとみなします。容積重量（kg）= 合計CBM × 1,000,000 ÷ 6,000 です。実重量と容積重量の大きい方が請求重量になります。例：12.49 m³なら容積重量2,081 kg、実重量2,560 kgなら2,560 kgで計算します。"}}, {"@type": "Question", "name": "LCLのW/M（運賃トン）はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "W/MはWeight or Measurementの略で、1 m³（容積）または1トン（重量）の大きい方を1 W/Mとみなします。たとえば容積12.49 m³、重量2.56トンならW/Mは12.49で、LCL単価が$95/W/Mなら運賃は 12.49 × $95 = $1,186.39 です。"}}, {"@type": "Question", "name": "着地原価（Landed Cost）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "貨物が仕向地の倉庫に届くまでに実際にかかった費用のすべてです。商品代（EXW/FOB）＋国際運賃＋保険料＋輸入関税＋消費税＋ターミナル・通関・国内輸送・銀行手数料を足します。DDP価格や国内販売価格を決めるときの基準原価で、消費税は事業者であれば仕入税額控除で戻るため、原価からは外して別に表示します。"}}, {"@type": "Question", "name": "CIFとDDPは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "CIF（Cost, Insurance and Freight）は売主が仕向港までの運賃と保険料を負担する条件で、輸入通関・関税・消費税は買主の負担です。DDP（Delivered Duty Paid）は売主が仕向地の通関・関税・消費税まで負担し、買主は貨物を受け取るだけになります。計算機の段階表では、商品代（FOB）→ CIF → 関税 → 仕向地費用 → 着地原価の順に、どこまで含まれているかを確認できます。"}}, {"@type": "Question", "name": "輸入消費税は原価に入れるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "課税事業者であれば輸入消費税は仕入税額控除で戻るので、着地原価から外し、現金支出にだけ含めます。計算機の「消費税を仕入税額控除できる」にチェックすると、そのように計算します。免税事業者や個人は戻らないため、チェックを外して消費税を原価に含めてください。"}}, {"@type": "Question", "name": "関税は何に対して課されますか？CIF基準ですか？", "acceptedAnswer": {"@type": "Answer", "text": "日本と韓国は運賃と保険を足したCIF価格を課税価格として関税を課し、米国は原則として商品の取引価格（商品代）に課します。計算機の「関税の課税価格基準」でCIFと商品代を切り替えて比べてみてください。関税率は品目のHSコードごとに異なり、EPA・FTAの原産地証明があれば税率が下がることがあります。"}}, {"@type": "Question", "name": "為替レートはどれを使えばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "輸入申告では税関の換算レートが使われ、代金を支払う日には銀行の実際のレートが使われます。原価計算には税関の換算レート（申告日基準）か実際の支払レートを使えばよく、2つの差は為替差損益になります。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "CBM・コンテナ積載＆輸入着地原価計算機", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

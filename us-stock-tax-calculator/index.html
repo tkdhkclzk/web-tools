@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>미국주식 양도소득세 계산기 — 250만 원 공제·22% 세율·손익통산 | Web Tools</title>
-  <meta name="description" content="미국주식(해외주식) 매도 차익을 종목별로 입력하면 손익통산과 필요경비(수수료), 연 250만 원 기본공제를 반영한 예상 양도소득세(22% = 국세 20% + 지방소득세 2%), 세후 순수익, 실효세율을 바로 계산합니다. 매수·매도 환율(기본 1,400원) 반영, 손실 확정(Tax-Loss Harvesting) 절세 시뮬레이션, 양도차익별 세금 비교표, 5월 확정신고 안내까지.">
+  <meta name="description" content="미국주식 매도 차익을 입력해 손익통산과 연 250만 원 공제, 22% 세율을 반영한 양도소득세, 세후 순수익, 실효세율을 계산. 손실 확정 절세와 5월 신고 안내.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산">
-  <meta property="og:description" content="미국주식 매도 차익을 종목별로 넣으면 손익통산·수수료·250만 원 기본공제를 반영해 양도소득세 22%, 세후 수익, 실효세율, 손실 확정 절세액을 계산합니다.">
+  <meta property="og:description" content="미국주식 매도 차익을 입력해 손익통산과 연 250만 원 공제, 22% 세율을 반영한 양도소득세, 세후 순수익, 실효세율을 계산. 손실 확정 절세와 5월 신고 안내.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산">
-  <meta name="twitter:description" content="미국주식 매도 차익을 종목별로 넣으면 손익통산·수수료·250만 원 기본공제를 반영해 양도소득세 22%, 세후 수익, 실효세율, 손실 확정 절세액을 계산합니다.">
+  <meta name="twitter:description" content="미국주식 매도 차익을 입력해 손익통산과 연 250만 원 공제, 22% 세율을 반영한 양도소득세, 세후 순수익, 실효세율을 계산. 손실 확정 절세와 5월 신고 안내.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-us-stock-tax-ko.png">
   <meta name="twitter:image:alt" content="미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,109 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "미국주식 양도소득세 계산기",
-  "url": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/",
-  "description": "미국주식(해외주식) 매도 차익을 종목별로 입력하면 손익통산과 필요경비(수수료), 연 250만 원 기본공제를 반영한 예상 양도소득세(22% = 국세 20% + 지방소득세 2%), 세후 순수익, 실효세율을 바로 계산합니다. 매수·매도 환율(기본 1,400원) 반영, 손실 확정(Tax-Loss Harvesting) 절세 시뮬레이션, 양도차익별 세금 비교표, 5월 확정신고 안내까지.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ko",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ko",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "미국주식 양도소득세는 얼마인가요? 세율과 공제는?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "한국 거주자가 미국주식을 팔아 낸 양도차익은 '해외주식 양도소득'으로 과세됩니다. 1년(1월 1일~12월 31일) 동안의 양도차익을 손익통산한 뒤 연 250만 원 기본공제를 빼고, 남은 과세표준에 22%(국세 20% + 지방소득세 2%)를 적용합니다. 예를 들어 손익통산 후 양도차익이 1,000만 원이면 (1,000만 − 250만) × 22% = 165만 원입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "손익통산은 어떻게 되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "같은 해에 발생한 해외주식 양도차익과 양도손실을 합산합니다. 예를 들어 이익 500만 원, 손실 200만 원이면 통산 후 양도차익은 300만 원이 됩니다. 여기서 250만 원을 공제하면 과세표준 50만 원, 세금은 11만 원으로 줄어듭니다. 해외주식 양도손실은 다음 해로 이월되지 않으므로, 연말 전에 손실을 확정해 이익과 통산하는 것이 유리합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "환율은 어느 날짜 기준으로 적용하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "국내 세법상 해외주식 양도차익은 원화로 환산해 계산합니다. 취득가액은 취득일의 기준환율(매매기준율), 양도가액은 양도일의 기준환율로 각각 환산하는 것이 원칙입니다. 이 계산기는 기본 환율 하나(예: 1,400원)를 일괄 적용하거나, 종목별로 매수환율·매도환율을 직접 넣어 실제 거래에 가깝게 계산할 수 있습니다. 환율이 오르면 매도금액의 원화 환산액이 커지는 동시에 취득가액도 커지므로, 환차손익과 양도차익이 함께 달라집니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "수수료도 공제되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 매매 수수료와 제비용은 필요경비로 차감됩니다. 이 계산기는 종목별 수수료(USD)를 매도 환율로 원화 환산해 양도차익에서 뺍니다. 실제 신고에서는 거래내역서로 확인되는 수수료를 증빙으로 남겨 두세요."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "5월 확정신고는 언제, 어떻게 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "해외주식 양도소득세는 양도일이 속한 해의 다음 해 5월 1일~5월 31일에 확정신고합니다(예정신고 없음). 국세청 홈택스에서 '양도소득세 → 해외주식' 메뉴로 종목별 양도가액·취득가액·필요경비를 입력해 신고·납부합니다. 양도차익이 기본공제 250만 원을 넘지 않으면 과세표준이 0이 되어 낼 세금이 없습니다. 신고 의무와 가산세 여부는 홈택스 안내와 세무 상담으로 확인하세요."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "국내주식과 세금이 어떻게 다른가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "국내 상장주식은 대주주가 아닌 소액주주가 매도할 때 양도소득세가 과세되지 않고, 매도 시 증권거래세만 부담합니다(대주주 기준은 시행 시점의 법령 확인). 반면 미국주식을 포함한 해외주식은 소액주주라도 양도차익에 대해 250만 원 기본공제 후 22% 양도소득세가 과세되고, 5월에 확정신고해야 합니다. 배당금에는 별도로 배당소득세가 적용됩니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "세금이 0원이 되는 경우도 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 손익통산 후 양도차익이 250만 원 이하이거나, 손실이 이익보다 커서 순손실이거나, 손실 확정으로 과세표준을 0으로 만든 경우에는 낼 세금이 0원입니다. 이 계산기는 과세표준이 0이 되면 세금을 0원으로 표시합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ISA·연금저축 계좌에서 산 미국주식도 양도소득세를 내나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "계좌 종류에 따라 다릅니다. 일반 위탁계좌에서 산 해외주식은 이 계산기처럼 22% 양도소득세 대상입니다. ISA는 계좌 안에서 발생한 양도차익을 비과세·분리과세로 정산하고, 연금저축·IRP는 인출할 때까지 과세가 이연됩니다. 계좌별 세제는 바뀔 수 있으니 금융사 안내를 확인하세요."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "배당 재투자나 자동매수로 산 주식도 계산할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 매수·매도 금액(또는 단가와 수량)만 있으면 됩니다. 다만 배당 재투자로 취득한 주식은 재투자 시점의 취득가액과 환율로 별도 취득 단가를 계산해 입력해야 정확합니다. 계산기는 참고용 추정이며 실제 세액은 국세청 신고 결과와 다를 수 있습니다."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "미국주식 양도소득세 계산기", "url": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/", "description": "미국주식(해외주식) 매도 차익을 종목별로 입력하면 손익통산과 필요경비(수수료), 연 250만 원 기본공제를 반영한 예상 양도소득세(22% = 국세 20% + 지방소득세 2%), 세후 순수익, 실효세율을 바로 계산합니다. 매수·매도 환율(기본 1,400원) 반영, 손실 확정(Tax-Loss Harvesting) 절세 시뮬레이션, 양도차익별 세금 비교표, 5월 확정신고 안내까지.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/#webapp", "publisher": {"@type": "Organization", "name": "히나 인사이트", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "무료 웹 도구 허브", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "미국주식 양도소득세는 얼마인가요? 세율과 공제는?", "acceptedAnswer": {"@type": "Answer", "text": "한국 거주자가 미국주식을 팔아 낸 양도차익은 '해외주식 양도소득'으로 과세됩니다. 1년(1월 1일~12월 31일) 동안의 양도차익을 손익통산한 뒤 연 250만 원 기본공제를 빼고, 남은 과세표준에 22%(국세 20% + 지방소득세 2%)를 적용합니다. 예를 들어 손익통산 후 양도차익이 1,000만 원이면 (1,000만 − 250만) × 22% = 165만 원입니다."}}, {"@type": "Question", "name": "손익통산은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 해에 발생한 해외주식 양도차익과 양도손실을 합산합니다. 예를 들어 이익 500만 원, 손실 200만 원이면 통산 후 양도차익은 300만 원이 됩니다. 여기서 250만 원을 공제하면 과세표준 50만 원, 세금은 11만 원으로 줄어듭니다. 해외주식 양도손실은 다음 해로 이월되지 않으므로, 연말 전에 손실을 확정해 이익과 통산하는 것이 유리합니다."}}, {"@type": "Question", "name": "환율은 어느 날짜 기준으로 적용하나요?", "acceptedAnswer": {"@type": "Answer", "text": "국내 세법상 해외주식 양도차익은 원화로 환산해 계산합니다. 취득가액은 취득일의 기준환율(매매기준율), 양도가액은 양도일의 기준환율로 각각 환산하는 것이 원칙입니다. 이 계산기는 기본 환율 하나(예: 1,400원)를 일괄 적용하거나, 종목별로 매수환율·매도환율을 직접 넣어 실제 거래에 가깝게 계산할 수 있습니다. 환율이 오르면 매도금액의 원화 환산액이 커지는 동시에 취득가액도 커지므로, 환차손익과 양도차익이 함께 달라집니다."}}, {"@type": "Question", "name": "수수료도 공제되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 매매 수수료와 제비용은 필요경비로 차감됩니다. 이 계산기는 종목별 수수료(USD)를 매도 환율로 원화 환산해 양도차익에서 뺍니다. 실제 신고에서는 거래내역서로 확인되는 수수료를 증빙으로 남겨 두세요."}}, {"@type": "Question", "name": "5월 확정신고는 언제, 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "해외주식 양도소득세는 양도일이 속한 해의 다음 해 5월 1일~5월 31일에 확정신고합니다(예정신고 없음). 국세청 홈택스에서 '양도소득세 → 해외주식' 메뉴로 종목별 양도가액·취득가액·필요경비를 입력해 신고·납부합니다. 양도차익이 기본공제 250만 원을 넘지 않으면 과세표준이 0이 되어 낼 세금이 없습니다. 신고 의무와 가산세 여부는 홈택스 안내와 세무 상담으로 확인하세요."}}, {"@type": "Question", "name": "국내주식과 세금이 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "국내 상장주식은 대주주가 아닌 소액주주가 매도할 때 양도소득세가 과세되지 않고, 매도 시 증권거래세만 부담합니다(대주주 기준은 시행 시점의 법령 확인). 반면 미국주식을 포함한 해외주식은 소액주주라도 양도차익에 대해 250만 원 기본공제 후 22% 양도소득세가 과세되고, 5월에 확정신고해야 합니다. 배당금에는 별도로 배당소득세가 적용됩니다."}}, {"@type": "Question", "name": "세금이 0원이 되는 경우도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 손익통산 후 양도차익이 250만 원 이하이거나, 손실이 이익보다 커서 순손실이거나, 손실 확정으로 과세표준을 0으로 만든 경우에는 낼 세금이 0원입니다. 이 계산기는 과세표준이 0이 되면 세금을 0원으로 표시합니다."}}, {"@type": "Question", "name": "ISA·연금저축 계좌에서 산 미국주식도 양도소득세를 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "계좌 종류에 따라 다릅니다. 일반 위탁계좌에서 산 해외주식은 이 계산기처럼 22% 양도소득세 대상입니다. ISA는 계좌 안에서 발생한 양도차익을 비과세·분리과세로 정산하고, 연금저축·IRP는 인출할 때까지 과세가 이연됩니다. 계좌별 세제는 바뀔 수 있으니 금융사 안내를 확인하세요."}}, {"@type": "Question", "name": "배당 재투자나 자동매수로 산 주식도 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 매수·매도 금액(또는 단가와 수량)만 있으면 됩니다. 다만 배당 재투자로 취득한 주식은 재투자 시점의 취득가액과 환율로 별도 취득 단가를 계산해 입력해야 정확합니다. 계산기는 참고용 추정이며 실제 세액은 국세청 신고 결과와 다를 수 있습니다."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "미국주식 양도소득세 계산기", "item": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "미국주식 양도소득세 계산기", "item": "https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

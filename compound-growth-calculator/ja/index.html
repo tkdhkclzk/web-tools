@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産 | Web Tools</title>
-  <meta name="description" content="初期投資額・毎月の積立額・予想年利回りを入力すると、5年・10年・20年・30年後の予想資産と累計元本、純利益、利益率をすぐに計算できる無料の複利シミュレーター。物価上昇率・税率の反映、シナリオ保存、結果リンクの共有に対応しています。">
+  <meta name="description" content="初期投資額・毎月の積立額・予想年利回りから、5年・10年・20年・30年後の予想資産と累計元本、純利益を計算。物価上昇率・税率の反映、シナリオ保存、共有に対応。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産">
-  <meta property="og:description" content="初期投資額・毎月の積立額・予想年利回りだけ入力して5年・10年・20年・30年後の予想資産をすぐに。物価・税金の反映、シナリオ保存、結果リンク共有。">
+  <meta property="og:description" content="初期投資額・毎月の積立額・予想年利回りから、5年・10年・20年・30年後の予想資産と累計元本、純利益を計算。物価上昇率・税率の反映、シナリオ保存、共有に対応。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産">
-  <meta name="twitter:description" content="5年・10年・20年・30年後の予想資産を無料で計算。登録不要。">
+  <meta name="twitter:description" content="初期投資額・毎月の積立額・予想年利回りから、5年・10年・20年・30年後の予想資産と累計元本、純利益を計算。物価上昇率・税率の反映、シナリオ保存、共有に対応。">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-compound-growth-ja.png">
   <meta name="twitter:image:alt" content="複利・積立投資シミュレーター — 5年・10年・20年・30年の予想資産">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,65 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "複利・積立投資シミュレーター",
-      "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/",
-      "description": "初期投資額・毎月の積立額・予想年利回りを入力すると、5年・10年・20年・30年後の予想資産と累計元本、純利益、利益率を計算する無料の複利シミュレーター。",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any",
-      "inLanguage": "ja",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "inLanguage": "ja",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "毎月50万ウォンを10年複利で積み立てると？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "初期投資なしで毎月50万ウォンを10年（120か月）積み立てると、元本は6,000万ウォンです。この計算機の前提（月複利）では、年6%なら約8,194万ウォン（利益約2,194万ウォン、+36.6%）、年9%なら約9,676万ウォン（利益約3,676万ウォン、+61.3%）になります。初期投資0ウォン・毎月50万ウォン・期間10年に設定して、利回りを変えて確認してみてください。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "単利と複利の違いは何ですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "複利は利息・配当などの収益が元本に加算され、次の期間にも収益を生む仕組みです。単利は収益を毎年受け取るため、元本にだけ収益が付きます。毎月50万ウォンを20年（元本1億2,000万ウォン）、年6%で運用すると、複利（月複利）は約2億3,102万ウォン、単利は約1億9,170万ウォンで、約3,932万ウォンの差になります。「配当・収益の再投資（複利）」をオフにすると単利で比較できます。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "物価上昇率を反映すると実質価値はどうなりますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "名目利回りが年6%でも、物価が毎年2.5%上がると、現在の貨幣価値での実質利回りは約3.4%に下がります。たとえば毎月50万ウォンを20年、年6%で運用した名目資産 約2億3,102万ウォンは、物価上昇率2.5%を反映すると約1億4,099万ウォンの価値になります。「物価上昇率を反映」をオンにすると、結果カードと年別の表に実質価値が表示されます。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "期待利回りは何%に設定すればいいですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "プリセット（預貯金・保守型 3.5%、配当・混合型 6%、S&P 500 長期参考 9%、ナスダック100・成長型 12%）は長期平均利回りを参考にした仮定であり、将来の利益を保証するものではありません。税金（配当所得税 15.4%、海外株式の譲渡所得税 22% など）と物価上昇率も反映して保守的に設定し、複数の利回りをシナリオとして保存して比較してみてください。"
-          }
-        }
-      ]
-    }
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "複利・積立投資シミュレーター", "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/", "description": "初期投資額・毎月の積立額・予想年利回りを入力すると、5年・10年・20年・30年後の予想資産と累計元本、純利益、利益率を計算する無料の複利シミュレーター。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "@id": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "毎月50万ウォンを10年複利で積み立てると？", "acceptedAnswer": {"@type": "Answer", "text": "初期投資なしで毎月50万ウォンを10年（120か月）積み立てると、元本は6,000万ウォンです。この計算機の前提（月複利）では、年6%なら約8,194万ウォン（利益約2,194万ウォン、+36.6%）、年9%なら約9,676万ウォン（利益約3,676万ウォン、+61.3%）になります。初期投資0ウォン・毎月50万ウォン・期間10年に設定して、利回りを変えて確認してみてください。"}}, {"@type": "Question", "name": "単利と複利の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "複利は利息・配当などの収益が元本に加算され、次の期間にも収益を生む仕組みです。単利は収益を毎年受け取るため、元本にだけ収益が付きます。毎月50万ウォンを20年（元本1億2,000万ウォン）、年6%で運用すると、複利（月複利）は約2億3,102万ウォン、単利は約1億9,170万ウォンで、約3,932万ウォンの差になります。「配当・収益の再投資（複利）」をオフにすると単利で比較できます。"}}, {"@type": "Question", "name": "物価上昇率を反映すると実質価値はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "名目利回りが年6%でも、物価が毎年2.5%上がると、現在の貨幣価値での実質利回りは約3.4%に下がります。たとえば毎月50万ウォンを20年、年6%で運用した名目資産 約2億3,102万ウォンは、物価上昇率2.5%を反映すると約1億4,099万ウォンの価値になります。「物価上昇率を反映」をオンにすると、結果カードと年別の表に実質価値が表示されます。"}}, {"@type": "Question", "name": "期待利回りは何%に設定すればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "プリセット（預貯金・保守型 3.5%、配当・混合型 6%、S&P 500 長期参考 9%、ナスダック100・成長型 12%）は長期平均利回りを参考にした仮定であり、将来の利益を保証するものではありません。税金（配当所得税 15.4%、海外株式の譲渡所得税 22% など）と物価上昇率も反映して保守的に設定し、複数の利回りをシナリオとして保存して比較してみてください。"}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "複利・積立投資シミュレーター", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "複利・積立投資シミュレーター", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

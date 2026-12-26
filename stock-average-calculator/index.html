@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP) | Web Tools</title>
-  <meta name="description" content="매수가와 수량을 회차별로 입력하면 물타기 후 평단가와 수수료·거래세를 반영한 손익분기점(BEP), 현재가 대비 평가손익·수익률을 바로 계산합니다. 목표 평단가까지 필요한 추가 매수 수량·금액 역산, 소수점 주식, 최대 20회 분할 매수, KRW/USD/JPY/CNY 통화 전환, 결과 복사·공유 링크까지 무료.">
+  <meta name="description" content="매수가와 수량을 입력해 물타기 후 평단가와 수수료·거래세 반영 손익분기점을 계산. 목표 평단가까지 필요한 추가 매수 수량 역산, 최대 20회 분할, KRW·USD·JPY 지원.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP)">
-  <meta property="og:description" content="여러 번 분할 매수한 평단가와 수수료·세금 반영 BEP, 현재가 평가손익을 즉시 계산. 목표 평단가까지 필요한 추가 매수량도 역산합니다.">
+  <meta property="og:description" content="매수가와 수량을 입력해 물타기 후 평단가와 수수료·거래세 반영 손익분기점을 계산. 목표 평단가까지 필요한 추가 매수 수량 역산, 최대 20회 분할, KRW·USD·JPY 지원.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP)">
-  <meta name="twitter:description" content="여러 번 분할 매수한 평단가와 수수료·세금 반영 BEP, 현재가 평가손익을 즉시 계산. 목표 평단가까지 필요한 추가 매수량도 역산합니다.">
+  <meta name="twitter:description" content="매수가와 수량을 입력해 물타기 후 평단가와 수수료·거래세 반영 손익분기점을 계산. 목표 평단가까지 필요한 추가 매수 수량 역산, 최대 20회 분할, KRW·USD·JPY 지원.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-stock-average-ko.png">
   <meta name="twitter:image:alt" content="주식 물타기·평단가 계산기 — 분할 매수 평단가·손익분기점(BEP)">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,69 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "주식 물타기·평단가 계산기",
-  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/",
-  "description": "매수가와 수량을 회차별로 입력하면 물타기 후 평단가와 수수료·거래세를 반영한 손익분기점(BEP), 현재가 대비 평가손익·수익률을 바로 계산합니다. 목표 평단가까지 필요한 추가 매수 수량·금액 역산, 소수점 주식, 최대 20회 분할 매수, KRW/USD/JPY/CNY 통화 전환, 결과 복사·공유 링크까지 무료.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ko",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ko",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "물타기 평단가는 어떻게 계산하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "평단가 = 총 매입금액 ÷ 총 보유 수량입니다. 예를 들어 70,000원에 10주, 60,000원에 20주를 샀다면 총 매입금액 1,900,000원 ÷ 30주 = 63,333.33원이 새 평단가입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "수수료와 거래세를 반영한 손익분기점(BEP)은 어떻게 계산하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "BEP = 총 투자금(매입금액 + 매수 수수료) ÷ (보유 수량 × (1 − 매도 수수료·세금률))입니다. 매수 수수료율과 매도 수수료·세금률을 입력하면 실제로 본전이 되는 가격을 보여 줍니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "목표 평단가까지 필요한 추가 매수 수량은 어떻게 구하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "추가 수량 = 현재 보유 수량 × (목표 평단가 − 현재 평단가) ÷ (추가 매수가 − 목표 평단가)입니다. 목표 평단가는 현재 평단가보다 낮고 추가 매수가보다 높아야 계산할 수 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "소수점 주식도 계산할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네. 수량 입력란에 0.5주, 1.25주처럼 소수점을 입력하면 그대로 반영해 평단가와 BEP를 계산합니다."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "주식 물타기·평단가 계산기", "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/", "description": "매수가와 수량을 회차별로 입력하면 물타기 후 평단가와 수수료·거래세를 반영한 손익분기점(BEP), 현재가 대비 평가손익·수익률을 바로 계산합니다. 목표 평단가까지 필요한 추가 매수 수량·금액 역산, 소수점 주식, 최대 20회 분할 매수, KRW/USD/JPY/CNY 통화 전환, 결과 복사·공유 링크까지 무료.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/#webapp", "publisher": {"@type": "Organization", "name": "히나 인사이트", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "무료 웹 도구 허브", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "물타기 평단가는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "평단가 = 총 매입금액 ÷ 총 보유 수량입니다. 예를 들어 70,000원에 10주, 60,000원에 20주를 샀다면 총 매입금액 1,900,000원 ÷ 30주 = 63,333.33원이 새 평단가입니다."}}, {"@type": "Question", "name": "수수료와 거래세를 반영한 손익분기점(BEP)은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "BEP = 총 투자금(매입금액 + 매수 수수료) ÷ (보유 수량 × (1 − 매도 수수료·세금률))입니다. 매수 수수료율과 매도 수수료·세금률을 입력하면 실제로 본전이 되는 가격을 보여 줍니다."}}, {"@type": "Question", "name": "목표 평단가까지 필요한 추가 매수 수량은 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "추가 수량 = 현재 보유 수량 × (목표 평단가 − 현재 평단가) ÷ (추가 매수가 − 목표 평단가)입니다. 목표 평단가는 현재 평단가보다 낮고 추가 매수가보다 높아야 계산할 수 있습니다."}}, {"@type": "Question", "name": "소수점 주식도 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 수량 입력란에 0.5주, 1.25주처럼 소수점을 입력하면 그대로 반영해 평단가와 BEP를 계산합니다."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "주식 물타기·평단가 계산기", "item": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "주식 물타기·평단가 계산기", "item": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산 | Web Tools</title>
-  <meta name="description" content="초기 투자금·월 적립금·연 예상 수익률을 입력하면 5년·10년·20년·30년 후 예상 자산과 누적 원금, 순수익, 수익률을 바로 계산하는 무료 복리 시뮬레이터. 물가상승률·세율 반영, 시나리오 저장, 결과 링크 공유를 지원합니다.">
+  <meta name="description" content="초기 투자금·월 적립금·수익률을 넣으면 5·10·20·30년 후 예상 자산과 누적 원금, 순수익을 계산하는 무료 복리 시뮬레이터. 물가상승률·세율 반영, 결과 공유 지원.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산">
-  <meta property="og:description" content="초기 투자금·월 적립금·연 예상 수익률만 입력하면 5년·10년·20년·30년 후 예상 자산을 바로. 물가·세금 반영, 시나리오 저장, 결과 링크 공유.">
+  <meta property="og:description" content="초기 투자금·월 적립금·수익률을 넣으면 5·10·20·30년 후 예상 자산과 누적 원금, 순수익을 계산하는 무료 복리 시뮬레이터. 물가상승률·세율 반영, 결과 공유 지원.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산">
-  <meta name="twitter:description" content="초기 투자금·월 적립금·연 예상 수익률만 입력하면 5년·10년·20년·30년 후 예상 자산을 바로 계산합니다.">
+  <meta name="twitter:description" content="초기 투자금·월 적립금·수익률을 넣으면 5·10·20·30년 후 예상 자산과 누적 원금, 순수익을 계산하는 무료 복리 시뮬레이터. 물가상승률·세율 반영, 결과 공유 지원.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-compound-growth-ko.png">
   <meta name="twitter:image:alt" content="복리 · 적립식 투자 시뮬레이터 — 5년·10년·20년·30년 예상 자산">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,65 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "복리 · 적립식 투자 시뮬레이터",
-      "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/",
-      "description": "초기 투자금·월 적립금·연 예상 수익률을 입력하면 5년·10년·20년·30년 후 예상 자산과 누적 원금, 순수익, 수익률을 계산하는 무료 복리 시뮬레이터.",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any",
-      "inLanguage": "ko",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "inLanguage": "ko",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "매월 50만 원씩 10년 복리 투자하면 얼마가 될까요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "초기 투자금 없이 매월 50만 원씩 10년(120개월) 적립한다고 가정하면 납입 원금은 6,000만 원입니다. 이 계산기 기준으로 연 6% 수익률(월 복리)이면 약 8,194만 원(수익 약 2,194만 원, +36.6%), 연 9%면 약 9,676만 원(수익 약 3,676만 원, +61.3%)이 됩니다. 초기 투자금 0원, 월 적립금 50만 원, 기간 10년으로 설정하고 수익률을 바꿔 직접 확인해 보세요."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "단리와 복리는 어떻게 다른가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "복리는 이자·배당 등 수익이 원금에 더해져 다음 기간에 다시 수익을 내는 구조이고, 단리는 수익을 매년 인출해 원금에만 수익이 붙는 구조입니다. 매월 50만 원씩 20년(원금 1억 2,000만 원), 연 6%를 가정하면 복리(월 복리)는 약 2억 3,102만 원, 단리는 약 1억 9,170만 원으로 약 3,932만 원 차이가 납니다. ‘배당·수익 재투자(복리)’ 옵션을 끄면 단리로 바로 비교할 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "물가상승률을 반영하면 실질 가치는 어떻게 달라지나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "명목 수익률이 연 6%여도 물가가 매년 2.5% 오르면 오늘 화폐 기준 실질 수익률은 약 3.4%로 줄어듭니다. 예를 들어 매월 50만 원씩 20년, 연 6%의 명목 자산 약 2억 3,102만 원은 물가 2.5%를 반영하면 약 1억 4,099만 원의 가치가 됩니다. ‘물가상승률 반영’ 옵션을 켜면 결과 카드와 연도별 표에 실질 가치가 함께 표시됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "예상 수익률은 몇 %로 잡는 게 좋을까요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "프리셋(예적금 보수형 3.5%, 배당/혼합형 6%, S&P 500 장기 참고 9%, 나스닥100/성장형 12%)은 장기 평균 수익률을 참고한 임의의 가정이며 미래 수익을 보장하지 않습니다. 세금(배당소득세 15.4%, 해외주식 양도소득세 22% 등)과 물가상승률을 함께 반영해 보수적으로 잡고, 여러 수익률을 시나리오로 저장해 비교해 보세요."
-          }
-        }
-      ]
-    }
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "복리 · 적립식 투자 시뮬레이터", "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/", "description": "초기 투자금·월 적립금·연 예상 수익률을 입력하면 5년·10년·20년·30년 후 예상 자산과 누적 원금, 순수익, 수익률을 계산하는 무료 복리 시뮬레이터.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/#webapp", "publisher": {"@type": "Organization", "name": "히나 인사이트", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "무료 웹 도구 허브", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "매월 50만 원씩 10년 복리 투자하면 얼마가 될까요?", "acceptedAnswer": {"@type": "Answer", "text": "초기 투자금 없이 매월 50만 원씩 10년(120개월) 적립한다고 가정하면 납입 원금은 6,000만 원입니다. 이 계산기 기준으로 연 6% 수익률(월 복리)이면 약 8,194만 원(수익 약 2,194만 원, +36.6%), 연 9%면 약 9,676만 원(수익 약 3,676만 원, +61.3%)이 됩니다. 초기 투자금 0원, 월 적립금 50만 원, 기간 10년으로 설정하고 수익률을 바꿔 직접 확인해 보세요."}}, {"@type": "Question", "name": "단리와 복리는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "복리는 이자·배당 등 수익이 원금에 더해져 다음 기간에 다시 수익을 내는 구조이고, 단리는 수익을 매년 인출해 원금에만 수익이 붙는 구조입니다. 매월 50만 원씩 20년(원금 1억 2,000만 원), 연 6%를 가정하면 복리(월 복리)는 약 2억 3,102만 원, 단리는 약 1억 9,170만 원으로 약 3,932만 원 차이가 납니다. ‘배당·수익 재투자(복리)’ 옵션을 끄면 단리로 바로 비교할 수 있습니다."}}, {"@type": "Question", "name": "물가상승률을 반영하면 실질 가치는 어떻게 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "명목 수익률이 연 6%여도 물가가 매년 2.5% 오르면 오늘 화폐 기준 실질 수익률은 약 3.4%로 줄어듭니다. 예를 들어 매월 50만 원씩 20년, 연 6%의 명목 자산 약 2억 3,102만 원은 물가 2.5%를 반영하면 약 1억 4,099만 원의 가치가 됩니다. ‘물가상승률 반영’ 옵션을 켜면 결과 카드와 연도별 표에 실질 가치가 함께 표시됩니다."}}, {"@type": "Question", "name": "예상 수익률은 몇 %로 잡는 게 좋을까요?", "acceptedAnswer": {"@type": "Answer", "text": "프리셋(예적금 보수형 3.5%, 배당/혼합형 6%, S&P 500 장기 참고 9%, 나스닥100/성장형 12%)은 장기 평균 수익률을 참고한 임의의 가정이며 미래 수익을 보장하지 않습니다. 세금(배당소득세 15.4%, 해외주식 양도소득세 22% 등)과 물가상승률을 함께 반영해 보수적으로 잡고, 여러 수익률을 시나리오로 저장해 비교해 보세요."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "복리 · 적립식 투자 시뮬레이터", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "복리 · 적립식 투자 시뮬레이터", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

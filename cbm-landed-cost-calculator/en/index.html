@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit | Web Tools</title>
-  <meta name="description" content="Enter carton length × width × height, quantity and weight to get total CBM, 20ft/40ft/40HC container fill, air volumetric weight (÷6,000) and LCL W/M — then add FX rate, freight, insurance, duty, VAT/GST, terminal, brokerage and trucking to see CIF, DDP landed cost, cost per unit, margin and the price for your target margin. Incoterms 2020 comparison and FAQ included.">
+  <meta name="description" content="Enter carton size, quantity and weight for total CBM, 20ft/40ft/40HC fill and air volumetric weight — then add freight, duty and VAT for DDP landed cost.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
-  <meta property="og:description" content="Carton sizes and quantities in → total CBM, container fill, air chargeable weight, CIF, duty, VAT/GST, DDP landed cost per unit and margin out.">
+  <meta property="og:description" content="Enter carton size, quantity and weight for total CBM, 20ft/40ft/40HC fill and air volumetric weight — then add freight, duty and VAT for DDP landed cost.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1520">
   <meta property="og:image:height" content="832">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
-  <meta name="twitter:description" content="Total CBM, container fill, air volumetric weight (÷6,000), LCL W/M, import landed cost (CIF → DDP), cost per unit and margin in one page.">
+  <meta name="twitter:description" content="Enter carton size, quantity and weight for total CBM, 20ft/40ft/40HC fill and air volumetric weight — then add freight, duty and VAT for DDP landed cost.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-en.png">
   <meta name="twitter:image:alt" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,108 +48,11 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "CBM, Container Load & Landed Cost Calculator",
-  "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/",
-  "description": "Enter carton length × width × height, quantity and weight to get total CBM, 20ft/40ft/40HC container fill, air volumetric weight (÷6,000) and LCL W/M — then add FX rate, freight, insurance, duty, VAT/GST, terminal, brokerage and trucking to see CIF, DDP landed cost, cost per unit, margin and the price for your target margin. Incoterms 2020 comparison and FAQ included.",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "en",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I calculate CBM?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "CBM (cubic metres) = length × width × height in centimetres ÷ 1,000,000 × cartons. A 52×38×30 cm carton is 59,280 cm³ = 0.05928 m³, so 120 of them take 7.11 m³. Add the CBM of every product line. The calculator sums up to 15 rows for you."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much fits in a 20ft, 40ft or 40ft HC container?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nominal capacities are 33.2 m³ for 20ft, 67.7 m³ for 40ft and 76.4 m³ for 40ft HC (high cube). In practice, pallets and stacking usually stop you at 80–90% of that. Above roughly 85% fill it is safer to plan another container or rearrange the load. The calculator shows the containers needed (rounded up) and the space left over."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is volumetric weight and the ÷6,000 divisor?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Air carriers price bulky cargo on volume: 6,000 cm³ (length × width × height) counts as 1 kg. Volumetric weight (kg) = total CBM × 1,000,000 ÷ 6,000. The chargeable weight is the larger of actual weight and volumetric weight. Example: 12.49 m³ gives 2,081 kg volumetric; with 2,560 kg actual, you are charged for 2,560 kg."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is LCL W/M (revenue ton)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "W/M stands for Weight or Measurement: 1 m³ or 1 tonne, whichever is larger, is one W/M. With 12.49 m³ and 2.56 tonnes, W/M is 12.49. At $95/W/M the LCL freight is 12.49 × $95 = $1,186.39."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is landed cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Every cost to get the goods to your door: goods (EXW/FOB) + international freight + insurance + import duty + VAT/GST + terminal, brokerage, inland trucking and bank fees. It is the cost base for a DDP price or a domestic selling price. For a VAT-registered business, import VAT/GST is reclaimed as input tax and tracked separately from cost."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between CIF and DDP?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Under CIF (Cost, Insurance and Freight) the seller pays freight and insurance to the destination port; the buyer handles import clearance, duty and VAT/GST. Under DDP (Delivered Duty Paid) the seller covers import clearance, duty and VAT/GST too, so the buyer simply receives the goods. The step table shows where your quote sits: goods (FOB) → CIF → duty → destination charges → landed cost."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is import VAT/GST part of landed cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For a registered business, import VAT/GST is usually recovered as an input tax credit, so it is left out of the landed cost and shown in cash out only. Tick 'VAT/GST recoverable' to do that. Exempt businesses and private buyers cannot reclaim it, so untick the box to add it to cost. US importers have no federal VAT — only sales tax when the goods are sold."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is duty calculated on CIF or on the goods value?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Korea and Japan assess duty on CIF (goods + freight + insurance); the US generally assesses it on the transaction value of the goods only. Switch 'Duty basis' to compare. Rates depend on the HS code, and a free trade agreement (FTA) certificate of origin can bring the rate down — sometimes to 0%."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which exchange rate should I use?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Customs applies its own published rate on the declaration date, while your bank applies the rate on the payment date. For a cost sheet, use the customs rate (declaration date) or the actual payment rate; the gap between them ends up as an FX gain or loss."
-      }
-    }
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "CBM, Container Load & Landed Cost Calculator", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CBM, Container Load & Landed Cost Calculator", "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/", "description": "Enter carton length × width × height, quantity and weight to get total CBM, 20ft/40ft/40HC container fill, air volumetric weight (÷6,000) and LCL W/M — then add FX rate, freight, insurance, duty, VAT/GST, terminal, brokerage and trucking to see CIF, DDP landed cost, cost per unit, margin and the price for your target margin. Incoterms 2020 comparison and FAQ included.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I calculate CBM?", "acceptedAnswer": {"@type": "Answer", "text": "CBM (cubic metres) = length × width × height in centimetres ÷ 1,000,000 × cartons. A 52×38×30 cm carton is 59,280 cm³ = 0.05928 m³, so 120 of them take 7.11 m³. Add the CBM of every product line. The calculator sums up to 15 rows for you."}}, {"@type": "Question", "name": "How much fits in a 20ft, 40ft or 40ft HC container?", "acceptedAnswer": {"@type": "Answer", "text": "Nominal capacities are 33.2 m³ for 20ft, 67.7 m³ for 40ft and 76.4 m³ for 40ft HC (high cube). In practice, pallets and stacking usually stop you at 80–90% of that. Above roughly 85% fill it is safer to plan another container or rearrange the load. The calculator shows the containers needed (rounded up) and the space left over."}}, {"@type": "Question", "name": "What is volumetric weight and the ÷6,000 divisor?", "acceptedAnswer": {"@type": "Answer", "text": "Air carriers price bulky cargo on volume: 6,000 cm³ (length × width × height) counts as 1 kg. Volumetric weight (kg) = total CBM × 1,000,000 ÷ 6,000. The chargeable weight is the larger of actual weight and volumetric weight. Example: 12.49 m³ gives 2,081 kg volumetric; with 2,560 kg actual, you are charged for 2,560 kg."}}, {"@type": "Question", "name": "What is LCL W/M (revenue ton)?", "acceptedAnswer": {"@type": "Answer", "text": "W/M stands for Weight or Measurement: 1 m³ or 1 tonne, whichever is larger, is one W/M. With 12.49 m³ and 2.56 tonnes, W/M is 12.49. At $95/W/M the LCL freight is 12.49 × $95 = $1,186.39."}}, {"@type": "Question", "name": "What is landed cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every cost to get the goods to your door: goods (EXW/FOB) + international freight + insurance + import duty + VAT/GST + terminal, brokerage, inland trucking and bank fees. It is the cost base for a DDP price or a domestic selling price. For a VAT-registered business, import VAT/GST is reclaimed as input tax and tracked separately from cost."}}, {"@type": "Question", "name": "What is the difference between CIF and DDP?", "acceptedAnswer": {"@type": "Answer", "text": "Under CIF (Cost, Insurance and Freight) the seller pays freight and insurance to the destination port; the buyer handles import clearance, duty and VAT/GST. Under DDP (Delivered Duty Paid) the seller covers import clearance, duty and VAT/GST too, so the buyer simply receives the goods. The step table shows where your quote sits: goods (FOB) → CIF → duty → destination charges → landed cost."}}, {"@type": "Question", "name": "Is import VAT/GST part of landed cost?", "acceptedAnswer": {"@type": "Answer", "text": "For a registered business, import VAT/GST is usually recovered as an input tax credit, so it is left out of the landed cost and shown in cash out only. Tick 'VAT/GST recoverable' to do that. Exempt businesses and private buyers cannot reclaim it, so untick the box to add it to cost. US importers have no federal VAT — only sales tax when the goods are sold."}}, {"@type": "Question", "name": "Is duty calculated on CIF or on the goods value?", "acceptedAnswer": {"@type": "Answer", "text": "Korea and Japan assess duty on CIF (goods + freight + insurance); the US generally assesses it on the transaction value of the goods only. Switch 'Duty basis' to compare. Rates depend on the HS code, and a free trade agreement (FTA) certificate of origin can bring the rate down — sometimes to 0%."}}, {"@type": "Question", "name": "Which exchange rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Customs applies its own published rate on the declaration date, while your bank applies the rate on the payment date. For a cost sheet, use the customs rate (declaration date) or the actual payment rate; the gap between them ends up as an FX gain or loss."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "CBM, Container Load & Landed Cost Calculator", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

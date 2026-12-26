@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가 | Web Tools</title>
-  <meta name="description" content="카톤 가로×세로×높이·수량·중량으로 총 CBM, 20ft·40ft·40HC 컨테이너 적재율, 항공 부피중량(÷6,000)과 LCL W/M을 계산하고, 환율·운임·보험·관세율·부가세·터미널·통관·내륙운송비를 더해 수입 착지도 원가(CIF·DDP), 단위당 원가, 마진과 목표 판매가까지 바로 계산합니다. 인코텀즈 2020 비교표와 FAQ 포함.">
+  <meta name="description" content="카톤 치수·수량으로 총 CBM과 20ft·40ft·40HC 적재율, 항공 부피중량을 계산하고 관세·부가세·운임을 더해 착지도 원가(CIF·DDP)와 단위당 원가, 목표 판매가를 산출.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
-  <meta property="og:description" content="박스 크기와 수량만 넣으면 총 CBM, 컨테이너 적재율, 항공 청구중량, CIF·관세·부가세·DDP 착지도 원가와 단위당 원가·마진까지 한 번에 계산합니다.">
+  <meta property="og:description" content="카톤 치수·수량으로 총 CBM과 20ft·40ft·40HC 적재율, 항공 부피중량을 계산하고 관세·부가세·운임을 더해 착지도 원가(CIF·DDP)와 단위당 원가, 목표 판매가를 산출.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1520">
   <meta property="og:image:height" content="832">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
-  <meta name="twitter:description" content="총 CBM·컨테이너 적재율·항공 부피중량(÷6,000)·LCL W/M·수입 착지도 원가(CIF→DDP)·단위당 원가·마진을 한 페이지에서 계산합니다.">
+  <meta name="twitter:description" content="카톤 치수·수량으로 총 CBM과 20ft·40ft·40HC 적재율, 항공 부피중량을 계산하고 관세·부가세·운임을 더해 착지도 원가(CIF·DDP)와 단위당 원가, 목표 판매가를 산출.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-ko.png">
   <meta name="twitter:image:alt" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,108 +48,11 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "CBM·컨테이너 적재 & 수입 착지도 원가 계산기",
-  "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/",
-  "description": "카톤 가로×세로×높이·수량·중량으로 총 CBM, 20ft·40ft·40HC 컨테이너 적재율, 항공 부피중량(÷6,000)과 LCL W/M을 계산하고, 환율·운임·보험·관세율·부가세·터미널·통관·내륙운송비를 더해 수입 착지도 원가(CIF·DDP), 단위당 원가, 마진과 목표 판매가까지 바로 계산합니다. 인코텀즈 2020 비교표와 FAQ 포함.",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ko",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ko",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "CBM은 어떻게 계산하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "가로 × 세로 × 높이(cm) ÷ 1,000,000 × 카톤 수가 카톤 한 종류의 CBM(입방미터, m³)입니다. 예를 들어 52×38×30cm 박스는 59,280 cm³ = 0.05928 m³이고, 120개면 7.11 m³입니다. 제품이 여러 가지면 제품별 CBM을 모두 더합니다. 계산기는 최대 15행까지 자동으로 합산합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "20ft·40ft·40ft HC 컨테이너에는 얼마나 들어가나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "공칭 적재 용적은 20ft 33.2 m³, 40ft 67.7 m³, 40ft HC(하이큐브) 76.4 m³입니다. 다만 실제로는 파렛트와 적재 방식 때문에 80~90% 선에서 멈추는 경우가 많습니다. 적재율이 85%를 넘으면 컨테이너 한 대를 더 잡거나 배치를 조정하는 것이 안전합니다. 계산기는 필요 대수(올림)와 남는 용적을 함께 보여줍니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "항공 부피중량 ÷6,000은 무엇인가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "항공사와 포워더가 부피가 큰 화물의 운임을 매길 때 쓰는 기준으로, 6,000 cm³(가로×세로×높이)를 1 kg으로 봅니다. 부피중량(kg) = 총 CBM × 1,000,000 ÷ 6,000입니다. 실제 중량과 부피중량 중 큰 값이 청구중량(과금중량)이 됩니다. 예: 12.49 m³면 부피중량 2,081 kg이고, 실중량 2,560 kg이면 2,560 kg으로 계산합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "LCL W/M(운임 톤)은 어떻게 계산하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "W/M은 Weight or Measurement의 약자로, 1 m³(부피) 또는 1톤(중량) 중 큰 값을 1 W/M으로 봅니다. 예를 들어 부피 12.49 m³, 중량 2.56톤이면 W/M은 12.49이고, LCL 단가가 $95/W/M이면 운임은 12.49 × $95 = $1,186.39입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "착지도 원가(Landed Cost)란 무엇인가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "물건이 목적지 창고에 도착할 때까지 실제로 들어간 모든 비용입니다. 물품가(EXW/FOB) + 국제 운임 + 보험료 + 수입 관세 + 부가세 + 터미널·통관·내륙 운송·은행 수수료를 모두 더합니다. DDP 가격이나 국내 판매가를 정할 때의 기준 원가이며, 부가세는 사업자라면 매입세액으로 돌려받으므로 원가에서 빼고 따로 봅니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "CIF와 DDP는 무엇이 다른가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "CIF(Cost, Insurance and Freight)는 매도자가 목적항까지 운임과 보험료를 부담하는 조건이고, 수입 통관·관세·부가세는 매수자 몫입니다. DDP(Delivered Duty Paid)는 매도자가 목적지 통관·관세·부가세까지 모두 부담해 물건을 받기만 하면 되는 조건입니다. 계산기의 단계별 표에서 물품가(FOB) → CIF → 관세 → 목적지 비용 → 착지도 원가(사실상 DDP 원가) 순서로 어디까지 포함됐는지 확인할 수 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "수입 부가세는 원가에 넣어야 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "사업자(과세사업자)라면 수입 부가세는 매입세액으로 공제되어 돌아오므로 착지도 원가에서 빼고 현금 지출에만 넣습니다. 계산기의 '부가세 환급 가능'을 체크하면 그렇게 계산합니다. 면세사업자나 개인이라면 다시 돌려받지 못하므로 체크를 해제해 부가세를 원가에 포함하세요."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "관세는 무엇에 매기나요? CIF 기준인가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "한국과 일본은 운임과 보험료를 더한 CIF 가격을 과세가격으로 삼아 관세를 매기고, 미국은 원칙적으로 물품 거래가격(물품가)에만 매깁니다. 계산기의 '관세 과세가격 기준'에서 CIF와 물품가를 바꿔 결과를 비교해 보세요. 관세율은 품목의 HS 코드별로 다르며, 자유무역협정(FTA) 원산지증명을 갖추면 세율이 낮아질 수 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "환율은 어느 것을 넣어야 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "수입 신고를 할 때는 관세청 고시 환율이 적용되고, 대금을 보내는 날에는 은행의 실제 결제 환율이 적용됩니다. 원가 계산에는 관세청 고시 환율(신고일 기준)이나 실제 송금 환율을 넣으면 되고, 두 환율의 차이는 외화환산손익으로 남습니다."
-      }
-    }
-  ]
-}
-  </script>
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "CBM·컨테이너 적재 & 수입 착지도 원가 계산기", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CBM·컨테이너 적재 & 수입 착지도 원가 계산기", "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/", "description": "카톤 가로×세로×높이·수량·중량으로 총 CBM, 20ft·40ft·40HC 컨테이너 적재율, 항공 부피중량(÷6,000)과 LCL W/M을 계산하고, 환율·운임·보험·관세율·부가세·터미널·통관·내륙운송비를 더해 수입 착지도 원가(CIF·DDP), 단위당 원가, 마진과 목표 판매가까지 바로 계산합니다. 인코텀즈 2020 비교표와 FAQ 포함.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/#webapp", "publisher": {"@type": "Organization", "name": "히나 인사이트", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "무료 웹 도구 허브", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "CBM은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "가로 × 세로 × 높이(cm) ÷ 1,000,000 × 카톤 수가 카톤 한 종류의 CBM(입방미터, m³)입니다. 예를 들어 52×38×30cm 박스는 59,280 cm³ = 0.05928 m³이고, 120개면 7.11 m³입니다. 제품이 여러 가지면 제품별 CBM을 모두 더합니다. 계산기는 최대 15행까지 자동으로 합산합니다."}}, {"@type": "Question", "name": "20ft·40ft·40ft HC 컨테이너에는 얼마나 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "공칭 적재 용적은 20ft 33.2 m³, 40ft 67.7 m³, 40ft HC(하이큐브) 76.4 m³입니다. 다만 실제로는 파렛트와 적재 방식 때문에 80~90% 선에서 멈추는 경우가 많습니다. 적재율이 85%를 넘으면 컨테이너 한 대를 더 잡거나 배치를 조정하는 것이 안전합니다. 계산기는 필요 대수(올림)와 남는 용적을 함께 보여줍니다."}}, {"@type": "Question", "name": "항공 부피중량 ÷6,000은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "항공사와 포워더가 부피가 큰 화물의 운임을 매길 때 쓰는 기준으로, 6,000 cm³(가로×세로×높이)를 1 kg으로 봅니다. 부피중량(kg) = 총 CBM × 1,000,000 ÷ 6,000입니다. 실제 중량과 부피중량 중 큰 값이 청구중량(과금중량)이 됩니다. 예: 12.49 m³면 부피중량 2,081 kg이고, 실중량 2,560 kg이면 2,560 kg으로 계산합니다."}}, {"@type": "Question", "name": "LCL W/M(운임 톤)은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "W/M은 Weight or Measurement의 약자로, 1 m³(부피) 또는 1톤(중량) 중 큰 값을 1 W/M으로 봅니다. 예를 들어 부피 12.49 m³, 중량 2.56톤이면 W/M은 12.49이고, LCL 단가가 $95/W/M이면 운임은 12.49 × $95 = $1,186.39입니다."}}, {"@type": "Question", "name": "착지도 원가(Landed Cost)란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "물건이 목적지 창고에 도착할 때까지 실제로 들어간 모든 비용입니다. 물품가(EXW/FOB) + 국제 운임 + 보험료 + 수입 관세 + 부가세 + 터미널·통관·내륙 운송·은행 수수료를 모두 더합니다. DDP 가격이나 국내 판매가를 정할 때의 기준 원가이며, 부가세는 사업자라면 매입세액으로 돌려받으므로 원가에서 빼고 따로 봅니다."}}, {"@type": "Question", "name": "CIF와 DDP는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "CIF(Cost, Insurance and Freight)는 매도자가 목적항까지 운임과 보험료를 부담하는 조건이고, 수입 통관·관세·부가세는 매수자 몫입니다. DDP(Delivered Duty Paid)는 매도자가 목적지 통관·관세·부가세까지 모두 부담해 물건을 받기만 하면 되는 조건입니다. 계산기의 단계별 표에서 물품가(FOB) → CIF → 관세 → 목적지 비용 → 착지도 원가(사실상 DDP 원가) 순서로 어디까지 포함됐는지 확인할 수 있습니다."}}, {"@type": "Question", "name": "수입 부가세는 원가에 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "사업자(과세사업자)라면 수입 부가세는 매입세액으로 공제되어 돌아오므로 착지도 원가에서 빼고 현금 지출에만 넣습니다. 계산기의 '부가세 환급 가능'을 체크하면 그렇게 계산합니다. 면세사업자나 개인이라면 다시 돌려받지 못하므로 체크를 해제해 부가세를 원가에 포함하세요."}}, {"@type": "Question", "name": "관세는 무엇에 매기나요? CIF 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "한국과 일본은 운임과 보험료를 더한 CIF 가격을 과세가격으로 삼아 관세를 매기고, 미국은 원칙적으로 물품 거래가격(물품가)에만 매깁니다. 계산기의 '관세 과세가격 기준'에서 CIF와 물품가를 바꿔 결과를 비교해 보세요. 관세율은 품목의 HS 코드별로 다르며, 자유무역협정(FTA) 원산지증명을 갖추면 세율이 낮아질 수 있습니다."}}, {"@type": "Question", "name": "환율은 어느 것을 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "수입 신고를 할 때는 관세청 고시 환율이 적용되고, 대금을 보내는 날에는 은행의 실제 결제 환율이 적용됩니다. 원가 계산에는 관세청 고시 환율(신고일 기준)이나 실제 송금 환율을 넣으면 되고, 두 환율의 차이는 외화환산손익으로 남습니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "CBM·컨테이너 적재 & 수입 착지도 원가 계산기", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

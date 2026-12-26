@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算 | Web Tools</title>
-  <meta name="description" content="買付価格と数量を回数ごとに入力すると、ナンピン後の平均取得単価、買付手数料と売却手数料・税金を反映した損益分岐点(BEP)、現在値に対する評価損益・損益率をすぐに計算。目標平均単価までに必要な追加購入株数・金額の逆算、小数株、最大20回の分割買付、KRW/USD/JPY/CNY 通貨切替、結果コピー・共有リンクに対応した無料ツールです。">
+  <meta name="description" content="買付価格と数量から、ナンピン後の平均取得単価、手数料・税金を反映した損益分岐点(BEP)を計算。目標単価までの必要株数を逆算、最大20回の分割買付に対応。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算">
-  <meta property="og:description" content="分割買付の平均取得単価と手数料・税金込みの損益分岐点(BEP)、現在値の評価損益を即計算。目標単価までに必要な追加購入株数も逆算します。">
+  <meta property="og:description" content="買付価格と数量から、ナンピン後の平均取得単価、手数料・税金を反映した損益分岐点(BEP)を計算。目標単価までの必要株数を逆算、最大20回の分割買付に対応。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算">
-  <meta name="twitter:description" content="分割買付の平均取得単価と手数料・税金込みの損益分岐点(BEP)、現在値の評価損益を即計算。目標単価までに必要な追加購入株数も逆算します。">
+  <meta name="twitter:description" content="買付価格と数量から、ナンピン後の平均取得単価、手数料・税金を反映した損益分岐点(BEP)を計算。目標単価までの必要株数を逆算、最大20回の分割買付に対応。">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-stock-average-ja.png">
   <meta name="twitter:image:alt" content="株式ナンピン買い・平均取得単価計算機 — 損益分岐点(BEP)・目標単価の逆算">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/stock-average-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 50h40M12 50V14'/%3E%3Cpath d='M20 40l9-9 8 5 12-15'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,69 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "株式ナンピン買い・平均取得単価計算機",
-  "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/",
-  "description": "買付価格と数量を回数ごとに入力すると、ナンピン後の平均取得単価、買付手数料と売却手数料・税金を反映した損益分岐点(BEP)、現在値に対する評価損益・損益率をすぐに計算。目標平均単価までに必要な追加購入株数・金額の逆算、小数株、最大20回の分割買付、KRW/USD/JPY/CNY 通貨切替、結果コピー・共有リンクに対応した無料ツールです。",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "ja",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "JPY"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ja",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "ナンピン後の平均取得単価はどう計算しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "平均取得単価 = 合計買付額 ÷ 合計保有株数です。例として 3,200円で100株、2,800円で200株買った場合は 880,000円 ÷ 300株 = 2,933.33円になります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "手数料と税金を反映した損益分岐点(BEP)はどう計算しますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "BEP = 合計投資額(買付額 + 買付手数料) ÷ (合計保有株数 × (1 − 売却手数料・税金率))です。買付手数料率と売却手数料・税金率を入力すると、実際に損益ゼロになる価格がわかります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "目標平均単価までに必要な追加購入株数はどう求めますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "追加株数 = 現在の株数 × (目標単価 − 現在平均単価) ÷ (追加買付価格 − 目標単価)です。目標単価は現在の平均単価より低く、追加買付価格より高い必要があります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "小数株でも計算できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。数量欄に 0.5 や 1.25 などの小数を入力でき、平均単価とBEPにそのまま反映されます。"
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "株式ナンピン買い・平均取得単価計算機", "url": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/", "description": "買付価格と数量を回数ごとに入力すると、ナンピン後の平均取得単価、買付手数料と売却手数料・税金を反映した損益分岐点(BEP)、現在値に対する評価損益・損益率をすぐに計算。目標平均単価までに必要な追加購入株数・金額の逆算、小数株、最大20回の分割買付、KRW/USD/JPY/CNY 通貨切替、結果コピー・共有リンクに対応した無料ツールです。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "@id": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "ナンピン後の平均取得単価はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "平均取得単価 = 合計買付額 ÷ 合計保有株数です。例として 3,200円で100株、2,800円で200株買った場合は 880,000円 ÷ 300株 = 2,933.33円になります。"}}, {"@type": "Question", "name": "手数料と税金を反映した損益分岐点(BEP)はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "BEP = 合計投資額(買付額 + 買付手数料) ÷ (合計保有株数 × (1 − 売却手数料・税金率))です。買付手数料率と売却手数料・税金率を入力すると、実際に損益ゼロになる価格がわかります。"}}, {"@type": "Question", "name": "目標平均単価までに必要な追加購入株数はどう求めますか？", "acceptedAnswer": {"@type": "Answer", "text": "追加株数 = 現在の株数 × (目標単価 − 現在平均単価) ÷ (追加買付価格 − 目標単価)です。目標単価は現在の平均単価より低く、追加買付価格より高い必要があります。"}}, {"@type": "Question", "name": "小数株でも計算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。数量欄に 0.5 や 1.25 などの小数を入力でき、平均単価とBEPにそのまま反映されます。"}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "株式ナンピン買い・平均取得単価計算機", "item": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "株式ナンピン買い・平均取得単価計算機", "item": "https://tkdhkclzk.github.io/web-tools/stock-average-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

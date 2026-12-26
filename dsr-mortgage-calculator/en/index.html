@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer | Web Tools</title>
-  <meta name="description" content="Enter your gross annual income, target DTI limit (36% conventional or 43% QM), existing monthly debts, interest rate, stress buffer and term to see the maximum mortgage you can afford — plus monthly P&amp;I, total interest, DTI usage and an income-by-rate comparison table. Free, no sign-up.">
+  <meta name="description" content="Enter income, DTI limit, debts, rate and stress buffer to see the maximum mortgage you can afford, total interest and an income-by-rate comparison table.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer">
-  <meta property="og:description" content="See the maximum mortgage your income supports under a 36% or 43% DTI limit, with a +0.5% / +1.0% stress buffer, monthly P&amp;I and total interest.">
+  <meta property="og:description" content="Enter income, DTI limit, debts, rate and stress buffer to see the maximum mortgage you can afford, total interest and an income-by-rate comparison table.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer">
-  <meta name="twitter:description" content="See the maximum mortgage your income supports under a 36% or 43% DTI limit, with a +0.5% / +1.0% stress buffer, monthly P&amp;I and total interest.">
+  <meta name="twitter:description" content="Enter income, DTI limit, debts, rate and stress buffer to see the maximum mortgage you can afford, total interest and an income-by-rate comparison table.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-dsr-mortgage-en.png">
   <meta name="twitter:image:alt" content="Mortgage Affordability &amp; DTI Limit Calculator — DTI 36% / 43% + Stress Buffer">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 30L32 12l22 18'/%3E%3Cpath d='M15 27v24h34V27'/%3E%3Cpath d='M26 51V37h12v14'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,85 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Mortgage Affordability & DTI Limit Calculator",
-  "url": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/",
-  "description": "Enter your gross annual income, target DTI limit (36% conventional or 43% QM), existing monthly debts, interest rate, stress buffer and term to see the maximum mortgage you can afford — plus monthly P&I, total interest, DTI usage and an income-by-rate comparison table. Free, no sign-up.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "en",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is a mortgage affordability / DTI calculator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It estimates the largest mortgage you can qualify for from your gross income and a debt-to-income (DTI) limit. Lenders compare your total monthly debt payments — including the new mortgage's principal and interest — with your gross monthly income. Your available annual debt service is income × DTI limit − existing debts, and the loan is solved backwards from that budget."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Should I use the 36% or 43% DTI limit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "36% is a common conventional benchmark; 43% is the Qualified Mortgage (QM) cap for many loans. Some programs allow higher limits. A higher limit increases the maximum mortgage but leaves less room in your budget — use the figure your lender quotes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a stress buffer?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A stress buffer adds a percentage-point margin to your interest rate when you are qualified, to check that you could still pay if rates rise. This calculator shows the maximum mortgage both with and without the buffer, so you can see how much it reduces your limit."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How are monthly P&I and total interest calculated?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For a fixed-rate mortgage, monthly P&I = principal × i ÷ (1 − (1 + i)^−n), where i = annual rate ÷ 12 and n = number of months. Total interest = monthly P&I × n − principal. Equal principal and interest-only options are shown for comparison."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is the stress-tested loan smaller than the plain DTI loan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The stress buffer raises the qualifying rate, so the same annual debt-service budget supports less principal. For example, a $90,000 income with a 36% DTI limit and no other debt supports about $406K at a 7.0% qualifying rate (6.5% + 0.5%) versus about $427K at 6.5%."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this include property tax, insurance and HOA dues?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No — this calculator covers principal and interest only. Lenders often include property taxes, homeowners insurance, HOA dues and mortgage insurance in a fuller housing-payment test; add those to your existing debts or lower the DTI limit to leave room for them."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Affordability & DTI Limit Calculator", "url": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/", "description": "Enter your gross annual income, target DTI limit (36% conventional or 43% QM), existing monthly debts, interest rate, stress buffer and term to see the maximum mortgage you can afford — plus monthly P&I, total interest, DTI usage and an income-by-rate comparison table. Free, no sign-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is a mortgage affordability / DTI calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It estimates the largest mortgage you can qualify for from your gross income and a debt-to-income (DTI) limit. Lenders compare your total monthly debt payments — including the new mortgage's principal and interest — with your gross monthly income. Your available annual debt service is income × DTI limit − existing debts, and the loan is solved backwards from that budget."}}, {"@type": "Question", "name": "Should I use the 36% or 43% DTI limit?", "acceptedAnswer": {"@type": "Answer", "text": "36% is a common conventional benchmark; 43% is the Qualified Mortgage (QM) cap for many loans. Some programs allow higher limits. A higher limit increases the maximum mortgage but leaves less room in your budget — use the figure your lender quotes."}}, {"@type": "Question", "name": "What is a stress buffer?", "acceptedAnswer": {"@type": "Answer", "text": "A stress buffer adds a percentage-point margin to your interest rate when you are qualified, to check that you could still pay if rates rise. This calculator shows the maximum mortgage both with and without the buffer, so you can see how much it reduces your limit."}}, {"@type": "Question", "name": "How are monthly P&I and total interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a fixed-rate mortgage, monthly P&I = principal × i ÷ (1 − (1 + i)^−n), where i = annual rate ÷ 12 and n = number of months. Total interest = monthly P&I × n − principal. Equal principal and interest-only options are shown for comparison."}}, {"@type": "Question", "name": "Why is the stress-tested loan smaller than the plain DTI loan?", "acceptedAnswer": {"@type": "Answer", "text": "The stress buffer raises the qualifying rate, so the same annual debt-service budget supports less principal. For example, a $90,000 income with a 36% DTI limit and no other debt supports about $406K at a 7.0% qualifying rate (6.5% + 0.5%) versus about $427K at 6.5%."}}, {"@type": "Question", "name": "Does this include property tax, insurance and HOA dues?", "acceptedAnswer": {"@type": "Answer", "text": "No — this calculator covers principal and interest only. Lenders often include property taxes, homeowners insurance, HOA dues and mortgage insurance in a fuller housing-payment test; add those to your existing debts or lower the DTI limit to leave room for them."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Mortgage Affordability & DTI Limit Calculator", "item": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Mortgage Affordability & DTI Limit Calculator", "item": "https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

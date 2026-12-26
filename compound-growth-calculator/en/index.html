@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection | Web Tools</title>
-  <meta name="description" content="Enter an initial investment, monthly contribution and expected annual return to see the projected balance after 5, 10, 20 and 30 years — total invested, net profit and total return. Free compound interest simulator with inflation, tax, saved scenarios and shareable result links.">
+  <meta name="description" content="Enter an initial amount, monthly contribution and return to project your balance after 5, 10, 20 and 30 years — with inflation, tax and shareable links.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection">
-  <meta property="og:description" content="See your projected balance after 5, 10, 20 and 30 years. Inflation, tax, saved scenarios and shareable result links included.">
+  <meta property="og:description" content="Enter an initial amount, monthly contribution and return to project your balance after 5, 10, 20 and 30 years — with inflation, tax and shareable links.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection">
-  <meta name="twitter:description" content="See your projected balance after 5, 10, 20 and 30 years — free, no sign-up.">
+  <meta name="twitter:description" content="Enter an initial amount, monthly contribution and return to project your balance after 5, 10, 20 and 30 years — with inflation, tax and shareable links.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-compound-growth-en.png">
   <meta name="twitter:image:alt" content="Compound Growth Calculator — 5 / 10 / 20 / 30-Year Investment Projection">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M14 44 L26 31 L36 38 L50 18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 18 H50 V29' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,65 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Compound Growth Calculator",
-      "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/",
-      "description": "Free compound interest and monthly investment simulator: projected balance after 5, 10, 20 and 30 years with total invested, net profit and total return.",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any",
-      "inLanguage": "en",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "inLanguage": "en",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How much will ₩500,000 a month become in 10 years with compound growth?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "If you invest ₩500,000 at the end of every month for 10 years (120 months) with no initial lump sum, you will have contributed ₩60,000,000. With this calculator's assumptions (monthly compounding), a 6% annual return grows it to about ₩81.94 million (profit ≈ ₩21.94 million, +36.6%), and a 9% annual return to about ₩96.76 million (profit ≈ ₩36.76 million, +61.3%). Set the initial investment to 0, monthly to ₩500,000 and the period to 10 years, then try different return rates."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between simple interest and compound interest?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "With compound interest, returns are added back to the balance so they earn returns in later periods; with simple interest, returns are withdrawn each year and only the principal earns. Investing ₩500,000 a month for 20 years (₩120 million contributed) at 6% gives about ₩231.0 million with monthly compounding versus ₩191.7 million with simple interest — a difference of roughly ₩39.3 million. Turn off the ‘Reinvest dividends & returns (compound)’ option to compare."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens to my real value when inflation is included?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Even with a 6% nominal annual return, 2.5% annual inflation leaves a real return of about 3.4% in today's money. For example, the nominal balance of about ₩231.0 million from investing ₩500,000 a month for 20 years at 6% is worth about ₩141.0 million after 2.5% inflation. Turn on the ‘Inflation-adjusted’ option to show the real value in the result card and the yearly table."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What annual return should I assume?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The presets (savings 3.5%, dividend/balanced 6%, S&P 500 long-run reference 9%, Nasdaq 100/growth 12%) are illustrative assumptions based on long-term averages and do not guarantee future returns. Adjust for taxes (e.g. 15.4% Korean dividend income tax, 22% overseas stock capital gains tax) and inflation, and save several return rates as scenarios to compare."
-          }
-        }
-      ]
-    }
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compound Growth Calculator", "url": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/", "description": "Free compound interest and monthly investment simulator: projected balance after 5, 10, 20 and 30 years with total invested, net profit and total return.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How much will ₩500,000 a month become in 10 years with compound growth?", "acceptedAnswer": {"@type": "Answer", "text": "If you invest ₩500,000 at the end of every month for 10 years (120 months) with no initial lump sum, you will have contributed ₩60,000,000. With this calculator's assumptions (monthly compounding), a 6% annual return grows it to about ₩81.94 million (profit ≈ ₩21.94 million, +36.6%), and a 9% annual return to about ₩96.76 million (profit ≈ ₩36.76 million, +61.3%). Set the initial investment to 0, monthly to ₩500,000 and the period to 10 years, then try different return rates."}}, {"@type": "Question", "name": "What is the difference between simple interest and compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "With compound interest, returns are added back to the balance so they earn returns in later periods; with simple interest, returns are withdrawn each year and only the principal earns. Investing ₩500,000 a month for 20 years (₩120 million contributed) at 6% gives about ₩231.0 million with monthly compounding versus ₩191.7 million with simple interest — a difference of roughly ₩39.3 million. Turn off the ‘Reinvest dividends & returns (compound)’ option to compare."}}, {"@type": "Question", "name": "What happens to my real value when inflation is included?", "acceptedAnswer": {"@type": "Answer", "text": "Even with a 6% nominal annual return, 2.5% annual inflation leaves a real return of about 3.4% in today's money. For example, the nominal balance of about ₩231.0 million from investing ₩500,000 a month for 20 years at 6% is worth about ₩141.0 million after 2.5% inflation. Turn on the ‘Inflation-adjusted’ option to show the real value in the result card and the yearly table."}}, {"@type": "Question", "name": "What annual return should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "The presets (savings 3.5%, dividend/balanced 6%, S&P 500 long-run reference 9%, Nasdaq 100/growth 12%) are illustrative assumptions based on long-term averages and do not guarantee future returns. Adjust for taxes (e.g. 15.4% Korean dividend income tax, 22% overseas stock capital gains tax) and inflation, and save several return rates as scenarios to compare."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Compound Growth & Monthly Investment Calculator", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Compound Growth & Monthly Investment Calculator", "item": "https://tkdhkclzk.github.io/web-tools/compound-growth-calculator/en/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Loan Interest Calculator — Compare Annuity, Equal Principal &amp; Bullet Repayment | Web Tools</title>
-  <meta name="description" content="Enter your loan amount, annual interest rate and term to compare monthly payments, total interest and total repayment across three repayment methods: annuity, equal principal and interest-only bullet. Includes a grace period, prepayment simulation, yearly and monthly amortization schedules, CSV download and shareable links — free, no sign-up.">
+  <meta name="description" content="Compare monthly payments and total interest for annuity, equal principal and bullet loans — with grace period, prepayment and amortization tables.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Loan Interest Calculator — Compare 3 Repayment Methods">
-  <meta property="og:description" content="Enter amount, rate and term to compare annuity, equal principal and bullet repayment — with grace period, prepayment simulation, CSV and share links.">
+  <meta property="og:description" content="Compare monthly payments and total interest for annuity, equal principal and bullet loans — with grace period, prepayment and amortization tables.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
   <meta property="og:site_name" content="Web Tools">
@@ -22,8 +22,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
   <meta name="twitter:title" content="Loan Interest Calculator — Compare 3 Repayment Methods">
-  <meta name="twitter:description" content="Enter amount, rate and term to compare annuity, equal principal and bullet repayment — with grace period, prepayment simulation, CSV and share links.">
+  <meta name="twitter:description" content="Compare monthly payments and total interest for annuity, equal principal and bullet loans — with grace period, prepayment and amortization tables.">
   <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-loan-interest-en.png">
   <meta name="twitter:image:alt" content="Loan Interest Calculator — Compare 3 Repayment Methods">
   <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/">
@@ -32,6 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/ja/">
   <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='11' width='34' height='42' rx='6'/%3E%3Cpath d='M23 22h18M23 31h8M23 40h8M38 31l8 9M46 31l-8 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
   <script>
     (function () {
       try {
@@ -46,61 +48,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Loan Interest Calculator",
-  "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/",
-  "description": "Enter your loan amount, annual interest rate and term to compare monthly payments, total interest and total repayment across three repayment methods: annuity, equal principal and interest-only bullet. Includes a grace period, prepayment simulation, yearly and monthly amortization schedules, CSV download and shareable links — free, no sign-up.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "en",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the difference between annuity and equal principal repayment?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "With annuity (equal installment), the total monthly payment (principal + interest) stays the same: payments start lower, the principal falls slowly and total interest is higher. With equal principal, you repay the same amount of principal each month: the first payment is higher, the balance falls faster and total interest is the lowest."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is the prepayment fee calculated?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "This tool uses a simple fee = prepayment amount × fee rate (e.g. $10,000 × 0.7% = $70). Actual fees depend on the lender, the product and how much of the prepayment is exempt, so check your loan agreement."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "When is bullet repayment used?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You pay only interest until maturity and repay the entire principal at the end. Monthly payments are the lowest, but total interest is the highest, so you need a plan to repay the principal at maturity."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Loan Interest Calculator", "url": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/", "description": "Enter your loan amount, annual interest rate and term to compare monthly payments, total interest and total repayment across three repayment methods: annuity, equal principal and interest-only bullet. Includes a grace period, prepayment simulation, yearly and monthly amortization schedules, CSV download and shareable links — free, no sign-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@id": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/#webapp", "publisher": {"@type": "Organization", "name": "Hina Insight", "url": "https://tkdhkclzk.github.io/web-tools/en/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/en/#website", "name": "Free Web Tools Hub", "url": "https://tkdhkclzk.github.io/web-tools/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is the difference between annuity and equal principal repayment?", "acceptedAnswer": {"@type": "Answer", "text": "With annuity (equal installment), the total monthly payment (principal + interest) stays the same: payments start lower, the principal falls slowly and total interest is higher. With equal principal, you repay the same amount of principal each month: the first payment is higher, the balance falls faster and total interest is the lowest."}}, {"@type": "Question", "name": "How is the prepayment fee calculated?", "acceptedAnswer": {"@type": "Answer", "text": "This tool uses a simple fee = prepayment amount × fee rate (e.g. $10,000 × 0.7% = $70). Actual fees depend on the lender, the product and how much of the prepayment is exempt, so check your loan agreement."}}, {"@type": "Question", "name": "When is bullet repayment used?", "acceptedAnswer": {"@type": "Answer", "text": "You pay only interest until maturity and repay the entire principal at the end. Monthly payments are the lowest, but total interest is the highest, so you need a plan to repay the principal at maturity."}}]}</script>
 <!-- BREADCRUMB-LD -->
-  <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Loan Interest Calculator", "item": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/"}]}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "Loan Interest Calculator", "item": "https://tkdhkclzk.github.io/web-tools/loan-interest-calculator/en/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
