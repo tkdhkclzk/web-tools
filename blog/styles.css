@@ -860,8 +860,8 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .post-body .table-scroll > table[data-cols="6"] { min-width: 640px; }
   .post-body .table-scroll > table[data-cols="7"] { min-width: 740px; }
   .post-body .table-scroll > table[data-cols="8"] { min-width: 840px; }
-  /* keep the label (first) column wide enough that short labels do not stack per syllable */
-  .post-body table th:first-child, .post-body table td:first-child { min-width: 96px; }
+  /* no column narrower than 96px: short labels and numbers stay on one line instead of stacking per character */
+  .post-body table th, .post-body table td { min-width: 96px; }
 }
 
 /* Desktop: 5+ column comparison tables get a little extra room past the text column */
