@@ -520,6 +520,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/"/>
   </url>
   <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/toolkits/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/toolkits/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/toolkits/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/toolkits/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/toolkits/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/toolkits/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/toolkits/ja/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/toolkits/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/toolkits/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
+  </url>
+  <url>
     <loc>https://tkdhkclzk.github.io/web-tools/blog/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
@@ -1878,6 +1908,44 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/japan-mortgage-rates-2027-ja.html"/>
   </url>
   <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-en.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ja.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/cbm-landed-cost-ko.html"/>
+  </url>
+  <url>
+    <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/robot-vacuum-roborock-s10-vs-samsung-2026-ko.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/robot-vacuum-roborock-s10-vs-samsung-2026-ko.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/robot-vacuum-roborock-s10-vs-samsung-2026-ko.html"/>
+  </url>
+  <url>
     <loc>https://tkdhkclzk.github.io/web-tools/blog/posts/real-estate-2027-outlook-ko.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -1892,35 +1960,5 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/blog/posts/car-ev5-2027-ko.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/blog/posts/car-ev5-2027-ko.html"/>
-  </url>
-  <url>
-    <loc>https://tkdhkclzk.github.io/web-tools/toolkits/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/toolkits/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/toolkits/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
-  </url>
-  <url>
-    <loc>https://tkdhkclzk.github.io/web-tools/toolkits/en/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/toolkits/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/toolkits/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
-  </url>
-  <url>
-    <loc>https://tkdhkclzk.github.io/web-tools/toolkits/ja/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/toolkits/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/toolkits/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/toolkits/"/>
   </url>
 </urlset>
