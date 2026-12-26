@@ -1,4 +1,4 @@
-/* Stock Average Down & Break-Even Calculator — shared logic (KO / ZH-Hans / EN / JA)
+/* Stock Average Down & Break-Even Calculator — shared logic (KO / EN / JA)
    Pure vanilla JS, no build step. All calculations run in the browser. */
 (function () {
   'use strict';

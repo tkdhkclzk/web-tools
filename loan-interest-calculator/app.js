@@ -1,4 +1,4 @@
-/* Loan Interest Calculator — shared logic (KO / ZH-Hans / EN / JA)
+/* Loan Interest Calculator — shared logic (KO / EN / JA)
    Pure vanilla JS, no build step. All calculations run in the browser. */
 (function () {
   'use strict';
