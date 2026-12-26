@@ -591,6 +591,9 @@ a { color: var(--accent); }
   font-variant-numeric: tabular-nums;
 }
 
+/* Korean column headers keep whole words together (e.g. 정가(포인트) stays on one line) */
+html[lang="ko"] .post-body table th { word-break: keep-all; }
+
 .post-body hr { margin: 24px 0 12px; border: none; border-top: 1px solid var(--post-border); }
 
 /* ---------- Prev / next nav ---------- */
