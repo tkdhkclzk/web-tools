@@ -1000,6 +1000,16 @@ a.post-nav-item:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .header-actions { gap: 4px; }
 }
 
+/* Mobile readability pass: airier paragraphs, tighter Korean tracking */
+@media (max-width: 640px) {
+  .post-body { font-size: 16.5px; line-height: 1.85; }
+  .post-body p { margin-bottom: 18px; }
+  .post-body li { margin-bottom: 8px; line-height: 1.75; }
+  .post-body h2, .post-body h3 { margin: 30px 0 12px; }
+  html[lang="ko"] .post-body { letter-spacing: -0.01em; }
+  .post-body .post-table, .post-body table { font-size: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
