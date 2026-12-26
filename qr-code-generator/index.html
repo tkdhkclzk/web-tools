@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>무료 QR 코드 생성기 — URL·텍스트·Wi-Fi·연락처를 PNG·SVG로 (유효기간 없음) | Web Tools</title>
+  <meta name="description" content="URL·텍스트·Wi-Fi·연락처를 넣어 무료 QR 코드를 만들고 PNG·SVG로 바로 저장합니다. 가입·워터마크·유효기간 없는 영구 QR.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="무료 QR 코드 생성기 — URL·Wi-Fi·연락처를 PNG·SVG로">
+  <meta property="og:description" content="URL·텍스트·Wi-Fi·연락처를 넣어 무료 QR 코드를 만들고 PNG·SVG로 바로 저장합니다. 가입·워터마크·유효기간 없는 영구 QR.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/qr-code-generator/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/qr-code-2026-12-26-ko.png">
+  <meta property="og:image:alt" content="무료 QR 코드 생성기 — URL·Wi-Fi·연락처를 PNG·SVG로">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
+  <meta name="twitter:title" content="무료 QR 코드 생성기 — URL·Wi-Fi·연락처를 PNG·SVG로">
+  <meta name="twitter:description" content="URL·텍스트·Wi-Fi·연락처를 넣어 무료 QR 코드를 만들고 PNG·SVG로 바로 저장합니다. 가입·워터마크·유효기간 없는 영구 QR.">
+  <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/qr-code-2026-12-26-ko.png">
+  <meta name="twitter:image:alt" content="무료 QR 코드 생성기 — URL·Wi-Fi·연락처를 PNG·SVG로">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'%3E%3Crect x='12' y='12' width='16' height='16'/%3E%3Crect x='36' y='12' width='16' height='16'/%3E%3Crect x='12' y='36' width='16' height='16'/%3E%3Cpath d='M37 37h6v6h-6zM46 46h6v6h-6zM37 47h6M47 37h5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../charts/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "무료 QR 코드 생성기 — URL·텍스트·Wi-Fi·연락처", "url": "https://tkdhkclzk.github.io/web-tools/qr-code-generator/", "description": "URL, 텍스트, Wi-Fi(SSID·비밀번호·보안), 연락처(vCard 3.0)를 입력해 무료 QR 코드를 만들고 PNG(256~2048px)와 SVG(벡터)로 즉시 다운로드합니다. 오류 정정 수준 L·M·Q·H, 여백, 코드·배경 색, 투명 배경을 조절할 수 있고 대비가 낮으면 경고를 표시합니다. 브라우저에서만 생성하는 정적 QR이라 유효기간·리다이렉트·추적이 없으며 가입·워터마크가 없습니다.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari.", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/qr-code-generator/#webapp", "publisher": {"@type": "Organization", "name": "히나 인사이트", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "무료 웹 도구 허브", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "QR 코드에 유효기간이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 입력한 내용을 그대로 담은 정적 QR이라 서버·계정·구독과 무관하게 영구적으로 동작합니다. 다만 QR에 담은 웹 주소가 나중에 바뀌면 내용도 바뀌므로, 오래 유지될 주소를 넣으세요."}}, {"@type": "Question", "name": "무료인가요? 워터마크나 가입이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료이며 가입·이메일·설치·워터마크가 없습니다. QR 코드에 로고나 추적용 리다이렉트를 넣지 않습니다."}}, {"@type": "Question", "name": "오류 정정 수준 L·M·Q·H는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "QR이 일부 가려지거나 손상돼도 복원할 수 있는 비율입니다. L 약 7%, M 약 15%, Q 약 25%, H 약 30%이며 기본값 M은 화면·깨끗한 인쇄에 충분합니다. 수준이 높을수록 QR이 촘촘해지고 커집니다."}}, {"@type": "Question", "name": "Wi-Fi QR은 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "iOS와 안드로이드 기본 카메라로 스캔하면 Wi-Fi 연결 제안이 뜹니다. 보안은 보통 WPA/WPA2/WPA3를 고르고, 개방 네트워크는 ‘없음’을 선택합니다. SSID나 비밀번호에 ; , : \" \\ 같은 문자가 있으면 자동으로 이스케이프합니다."}}, {"@type": "Question", "name": "연락처 QR을 스캔하면 어떻게 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "vCard 3.0 형식이라 iPhone·안드로이드 연락처 앱에 이름·회사·직책·전화·이메일·웹사이트가 한 번에 저장됩니다."}}, {"@type": "Question", "name": "PNG와 SVG 중 무엇을 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면·메신저·문서 삽입은 PNG(512~1024px), 명함·전단·간판 등 인쇄는 SVG를 권장합니다. SVG는 벡터라 크게 확대해도 깨지지 않습니다."}}, {"@type": "Question", "name": "색을 바꿔도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 다만 밝은 코드와 어두운 배경(반전)처럼 대비가 낮으면 일부 스캐너가 읽지 못합니다. 코드는 어둡게, 배경은 밝게 유지하고, 대비가 3:1 아래로 떨어지면 도구가 경고를 띄웁니다."}}, {"@type": "Question", "name": "내용이 너무 길다고 나오는데요?", "acceptedAnswer": {"@type": "Answer", "text": "QR 코드는 버전 40·바이트 모드에서 약 2,950바이트가 한계입니다(오류 정정 L). 글자 수를 줄이거나 오류 정정 수준을 L로 낮춰 보세요. URL은 짧은 주소를 쓰면 훨씬 작아집니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "무료 QR 코드 생성기 — URL·텍스트·Wi-Fi·연락처", "item": "https://tkdhkclzk.github.io/web-tools/qr-code-generator/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V76NEQD7BP');
+  </script>
+</head>
+<body data-vendor="../vendor/">
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+            <path d="M9 8h6M9 12h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">무료 QR 코드 생성기</span>
+          <span class="brand-tagline">Web Tools · 무료 웹 도구</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="언어 선택">
+          <a href="./" lang="ko" hreflang="ko" class="is-active" aria-current="page">KO</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+          <a href="ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../">← 허브</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="라이트/다크 테마 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">무료 · 가입 없음 · 워터마크 없음 · 100% 브라우저 처리</p>
+        <h1>무료 QR 코드 생성기 — URL·Wi-Fi·연락처를 PNG·SVG로</h1>
+        <p class="hero-sub"><strong>URL·텍스트·Wi-Fi·연락처(명함)</strong>를 넣으면 <strong>유효기간 없는 영구 QR 코드</strong>가 바로 만들어집니다. <strong>PNG(256~2048px)</strong>와 <strong>SVG(벡터)</strong>로 즉시 다운로드하고, 색·여백·오류 정정 수준까지 조절하세요. <strong>가입·워터마크·추적 리다이렉트가 없습니다.</strong></p>
+      </section>
+
+<section class="tool-shell" aria-label="무료 QR 코드 생성기">
+  <div class="qr-layout">
+    <section class="card" aria-labelledby="qr-form-heading">
+      <h2 class="card-heading" id="qr-form-heading">내용 입력</h2>
+      <div class="type-tabs" role="tablist" aria-label="QR 코드 종류">
+        <button type="button" class="type-tab is-active" role="tab" aria-selected="true" data-type="url" id="tab-url">URL</button>
+        <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="text" id="tab-text">텍스트</button>
+        <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="wifi" id="tab-wifi">Wi-Fi</button>
+        <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="contact" id="tab-contact">연락처</button>
+      </div>
+
+      <form id="qr-form" novalidate autocomplete="off">
+        <div class="form-panel" data-panel="url">
+          <div class="field">
+            <label class="field-label" for="qr-url">웹 주소 (URL)</label>
+            <input class="text-input" id="qr-url" type="url" inputmode="url" placeholder="https://example.com" spellcheck="false">
+            <p class="field-help">http:// 또는 https://가 없으면 자동으로 https://를 붙입니다.</p>
+          </div>
+        </div>
+        <div class="form-panel" data-panel="text" hidden>
+          <div class="field">
+            <label class="field-label" for="qr-text">텍스트</label>
+            <textarea class="text-input" id="qr-text" placeholder="스캔하면 보여 줄 글자·메시지·쿠폰 코드"></textarea>
+            <p class="field-help">한국어·일본어·이모지도 UTF-8로 인코딩됩니다.</p>
+          </div>
+        </div>
+        <div class="form-panel" data-panel="wifi" hidden>
+          <div class="field">
+            <label class="field-label" for="qr-ssid">Wi-Fi 이름 (SSID)</label>
+            <input class="text-input" id="qr-ssid" type="text" placeholder="MyWiFi" spellcheck="false" autocapitalize="off">
+          </div>
+          <div class="field">
+            <label class="field-label" for="qr-pass">비밀번호</label>
+            <input class="text-input" id="qr-pass" type="text" placeholder="••••••••" spellcheck="false" autocapitalize="off">
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="qr-sec">보안</label>
+              <select id="qr-sec" class="select-input">
+                <option value="WPA" selected>WPA/WPA2/WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">없음(개방)</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">네트워크 옵션</span>
+              <label class="opt-toggle" for="qr-hidden">
+                <input type="checkbox" id="qr-hidden">
+                <span class="opt-title">숨김 네트워크</span>
+              </label>
+            </div>
+          </div>
+          <p class="field-help">스마트폰 카메라로 스캔하면 Wi-Fi에 바로 연결됩니다. 비밀번호는 QR 안에만 담기고 어디에도 전송되지 않습니다.</p>
+        </div>
+        <div class="form-panel" data-panel="contact" hidden>
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="qr-name">이름</label>
+              <input class="text-input" id="qr-name" type="text" placeholder="홍길동">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-org">회사·조직</label>
+              <input class="text-input" id="qr-org" type="text">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-title">직책</label>
+              <input class="text-input" id="qr-title" type="text">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-phone">전화</label>
+              <input class="text-input" id="qr-phone" type="tel" inputmode="tel" placeholder="전화번호">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-email">이메일</label>
+              <input class="text-input" id="qr-email" type="email" inputmode="email" placeholder="이메일 주소">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-website">웹사이트</label>
+              <input class="text-input" id="qr-website" type="text" inputmode="url" placeholder="example.com" spellcheck="false">
+            </div>
+          </div>
+          <p class="field-help">스캔하면 연락처 앱에 이름·회사·전화·이메일·웹사이트가 저장됩니다(vCard 3.0).</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">2</span>QR 디자인</h3>
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label" for="qr-ecc">오류 정정 수준</label>
+            <select id="qr-ecc" class="select-input">
+              <option value="L">L — 약 7% 복원</option>
+              <option value="M" selected>M — 약 15% 복원 (기본)</option>
+              <option value="Q">Q — 약 25% 복원</option>
+              <option value="H">H — 약 30% 복원</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="qr-size">PNG 크기</label>
+            <select id="qr-size" class="select-input">
+              <option value="256">256 × 256 px</option>
+              <option value="512" selected>512 × 512 px</option>
+              <option value="1024">1024 × 1024 px</option>
+              <option value="2048">2048 × 2048 px</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="qr-margin">여백(조용한 영역) <span class="range-val" id="qr-margin-out">4</span></label>
+          <div class="range-row"><input type="range" id="qr-margin" min="0" max="8" step="1" value="4"></div>
+          <p class="field-help">QR 둘레의 빈 칸(모듈 수)입니다. 표준 권장값은 4입니다.</p>
+        </div>
+        <div class="field">
+          <span class="field-label">색상</span>
+          <div class="color-row">
+            <label class="color-item"><input type="color" id="qr-fg" value="#000000">코드 색</label>
+            <label class="color-item"><input type="color" id="qr-bg" value="#ffffff">배경 색</label>
+            <label class="opt-toggle" for="qr-transparent"><input type="checkbox" id="qr-transparent"><span class="opt-title">배경 투명</span></label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">기본값으로</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card qr-preview-card" aria-labelledby="qr-preview-heading">
+      <h2 class="card-heading" id="qr-preview-heading">QR 미리보기</h2>
+      <div class="qr-preview-wrap">
+        <div class="qr-canvas-box">
+          <canvas id="qr-canvas" width="512" height="512" aria-label="생성된 QR 코드 미리보기"></canvas>
+        </div>
+        <p class="qr-meta" id="qr-meta" role="status"></p>
+        <div class="qr-dl-row">
+          <button type="button" class="btn btn-primary" id="btn-png">PNG 다운로드</button>
+          <button type="button" class="btn" id="btn-svg">SVG 다운로드</button>
+        </div>
+        <p class="notice notice-warn" id="qr-warn" hidden></p>
+        <code class="payload-box" id="qr-payload"></code>
+      </div>
+      <p class="field-help">QR은 이 브라우저에서만 만들어지며 만료·리다이렉트·추적이 없는 영구 코드입니다. 인쇄 전에 꼭 한 번 스캔해 확인하세요.</p>
+    </aside>
+  </div>
+</section>
+
+      <section class="section" aria-labelledby="h-how">
+        <div class="card guide-card">
+          <h2 id="h-how">사용 방법 — 네 단계면 끝</h2>
+          <ol class="guide-steps">
+            <li><strong>종류 선택</strong> — URL·텍스트·Wi-Fi·연락처 중 만들 QR 코드의 종류를 고릅니다.</li>
+            <li><strong>내용 입력</strong> — 주소, 또는 SSID·비밀번호, 이름·전화·이메일을 입력하면 오른쪽 미리보기가 실시간으로 바뀝니다.</li>
+            <li><strong>디자인 조절</strong> — 오류 정정 수준(L·M·Q·H), 크기(256~2048px), 여백, 코드·배경 색을 조절합니다.</li>
+            <li><strong>다운로드</strong> — PNG(화면·문서용) 또는 SVG(인쇄·간판용 벡터)로 저장합니다. 저장한 QR은 영구적입니다.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-feat">
+        <div class="section-head">
+          <h2 class="section-title" id="h-feat">이 도구의 특징</h2>
+        </div>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <h3>즉시 생성</h3>
+            <p>입력하는 즉시 브라우저에서 QR 매트릭스를 만들고 Canvas와 SVG로 그립니다.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16a4 4 0 0 1 0-8c2.5 0 4 2.5 5.5 4s3 4 5.5 4a4 4 0 0 0 0-8c-2.5 0-4 2.5-5.5 4S9 16 6.5 16z"/></svg></span>
+            <h3>유효기간 없음</h3>
+            <p>리다이렉트나 단축 URL을 거치지 않는 정적 QR이라 만료·추적·계정 정지의 위험이 없습니다.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.3a10 10 0 0 1 14 0M8.5 15.8a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></span>
+            <h3>Wi-Fi 공유</h3>
+            <p>SSID와 비밀번호를 넣어 손님용 Wi-Fi QR을 만드세요. 스마트폰 카메라로 스캔하면 바로 연결됩니다.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 14h4"/></svg></span>
+            <h3>연락처(명함)</h3>
+            <p>이름·회사·직책·전화·이메일·웹사이트를 vCard 3.0 QR로 만들어 스캔 한 번에 연락처에 저장됩니다.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M13 4h7M17 4v7M4 17h6M4 20h4"/></svg></span>
+            <h3>SVG 벡터</h3>
+            <p>SVG는 확대해도 깨지지 않아 명함·전단·간판 인쇄에 적합합니다.</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2.1-.6-1.2.2-2.4 1.6-2.4H17a4 4 0 0 0 4-4c0-5.2-4-9.5-9-9.5z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/></svg></span>
+            <h3>색·여백 조절</h3>
+            <p>코드 색·배경 색·투명 배경·여백을 조절하고, 대비가 낮으면 미리 경고합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+<h2 id="h-guide">QR 코드, 이렇게 만들고 이렇게 확인하세요</h2>
+<p class="guide-lead">이 도구는 입력한 내용을 그대로 담은 <strong>정적 QR 코드</strong>를 브라우저에서 바로 만듭니다. 단축 URL이나 리다이렉트 서버를 거치지 않으므로 만료·추적·계정 정지의 걱정이 없습니다.</p>
+<h3>1. 종류별로 담기는 내용</h3>
+<div class="table-wrap">
+<table class="data-table">
+  <thead><tr><th>종류</th><th>담기는 형식</th><th>스캔하면</th></tr></thead>
+  <tbody>
+    <tr><th>URL</th><td>https://…</td><td>브라우저에서 웹페이지를 엽니다.</td></tr>
+    <tr><th>텍스트</th><td>UTF-8 텍스트</td><td>글자·메시지를 표시합니다(최대 약 2,950바이트).</td></tr>
+    <tr><th>Wi-Fi</th><td>WIFI:T:WPA;S:SSID;P:비밀번호;;</td><td>iOS·안드로이드 카메라가 Wi-Fi 연결을 제안합니다.</td></tr>
+    <tr><th>연락처</th><td>vCard 3.0</td><td>연락처 앱에 이름·회사·전화·이메일·웹사이트를 저장합니다.</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>2. 오류 정정 수준 고르기</h3>
+<p>QR 코드는 일부가 가려지거나 긁혀도 정해진 비율까지 복원할 수 있습니다. <strong>L 약 7% · M 약 15% · Q 약 25% · H 약 30%</strong>이며, 화면 표시나 깨끗한 인쇄물에는 기본값 M으로 충분합니다. 수준을 높이면 같은 내용이라도 모듈 수가 늘어 QR이 더 촘촘하고 커집니다.</p>
+<h3>3. 잘 읽히게 하는 방법</h3>
+<ul>
+  <li><strong>어두운 코드 + 밝은 배경</strong> — 대비가 높을수록 잘 읽힙니다. 반전된 QR(밝은 코드·어두운 배경)은 일부 스캐너가 읽지 못합니다.</li>
+  <li><strong>여백 4모듈 유지</strong> — 기본값 그대로 두면 주변의 빈 칸이 코드를 구분해 줍니다.</li>
+  <li><strong>인쇄 크기</strong> — 내용이 짧아도 변 길이 2cm 이상을 권장합니다. 멀리서 스캔할 거면 더 크게.</li>
+  <li><strong>인쇄 전 실제 스캔</strong> — 스마트폰 카메라로 꼭 한 번 확인하세요.</li>
+</ul>
+<h3>4. 주의할 점</h3>
+<p>QR 안에 담긴 내용은 누구나 스캔해 볼 수 있습니다. 비밀번호·개인정보는 QR이 노출될 위치를 생각한 뒤 넣으세요. 동적 QR(나중에 목적지를 바꾸는 기능)과 로고 삽입은 제공하지 않습니다.</p>
+<div class="guide-example"><strong>예시</strong> — 손님용 Wi-Fi: SSID <code>Guest-5G</code> · 보안 WPA · 비밀번호 <code>welcome2026</code> → <code>WIFI:T:WPA;S:Guest-5G;P:welcome2026;;</code> → 오류 정정 M · 여백 4 · 512px PNG. 출력해서 벽에 붙이면 손님은 카메라만 열면 연결됩니다.</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">함께 쓰면 좋은 무료 도구</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../">
+            <span class="related-tag">Web Tools 허브</span>
+            <strong>무료 웹 도구 허브</strong>
+            <span class="related-desc">계산기·변환 도구를 한곳에서. 가입·설치 없이 바로 쓰고 새 도구가 매일 추가됩니다.</span>
+            <span class="related-cta">도구 모아 보기 →</span>
+          </a>
+          <a class="related-card" href="../pdf-merge-compress/">
+            <span class="related-tag">PDF · 압축</span>
+            <strong>PDF 합치기·회전·삭제·용량 줄이기</strong>
+            <span class="related-desc">PDF를 합치고 페이지를 회전·삭제하며 이미지 재압축으로 용량을 줄입니다.</span>
+            <span class="related-cta">도구 열기 →</span>
+          </a>
+          <a class="related-card" href="../image-compressor/">
+            <span class="related-tag">이미지 · 압축</span>
+            <strong>이미지 압축·리사이즈·WebP 변환</strong>
+            <span class="related-desc">사진을 브라우저에서 압축하고 JPG·WebP·PNG로 바꿉니다. 전/후 용량을 실시간 표시.</span>
+            <span class="related-cta">도구 열기 →</span>
+          </a>
+          <a class="related-card" href="../cbm-landed-cost-calculator/">
+            <span class="related-tag">무역 · 원가</span>
+            <strong>CBM·컨테이너 적재 & 착지도 원가 계산기</strong>
+            <span class="related-desc">수출입 서류를 다루는 분을 위한 컨테이너 적재·관세·DDP 원가 계산기.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>QR 코드에 유효기간이 있나요?</summary>
+            <div class="faq-a"><p>없습니다. 입력한 내용을 그대로 담은 정적 QR이라 서버·계정·구독과 무관하게 영구적으로 동작합니다. 다만 QR에 담은 웹 주소가 나중에 바뀌면 내용도 바뀌므로, 오래 유지될 주소를 넣으세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>무료인가요? 워터마크나 가입이 있나요?</summary>
+            <div class="faq-a"><p>무료이며 가입·이메일·설치·워터마크가 없습니다. QR 코드에 로고나 추적용 리다이렉트를 넣지 않습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>오류 정정 수준 L·M·Q·H는 무엇인가요?</summary>
+            <div class="faq-a"><p>QR이 일부 가려지거나 손상돼도 복원할 수 있는 비율입니다. L 약 7%, M 약 15%, Q 약 25%, H 약 30%이며 기본값 M은 화면·깨끗한 인쇄에 충분합니다. 수준이 높을수록 QR이 촘촘해지고 커집니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Wi-Fi QR은 어떻게 쓰나요?</summary>
+            <div class="faq-a"><p>iOS와 안드로이드 기본 카메라로 스캔하면 Wi-Fi 연결 제안이 뜹니다. 보안은 보통 WPA/WPA2/WPA3를 고르고, 개방 네트워크는 ‘없음’을 선택합니다. SSID나 비밀번호에 ; , : &quot; \ 같은 문자가 있으면 자동으로 이스케이프합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>연락처 QR을 스캔하면 어떻게 저장되나요?</summary>
+            <div class="faq-a"><p>vCard 3.0 형식이라 iPhone·안드로이드 연락처 앱에 이름·회사·직책·전화·이메일·웹사이트가 한 번에 저장됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>PNG와 SVG 중 무엇을 받아야 하나요?</summary>
+            <div class="faq-a"><p>화면·메신저·문서 삽입은 PNG(512~1024px), 명함·전단·간판 등 인쇄는 SVG를 권장합니다. SVG는 벡터라 크게 확대해도 깨지지 않습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>색을 바꿔도 되나요?</summary>
+            <div class="faq-a"><p>됩니다. 다만 밝은 코드와 어두운 배경(반전)처럼 대비가 낮으면 일부 스캐너가 읽지 못합니다. 코드는 어둡게, 배경은 밝게 유지하고, 대비가 3:1 아래로 떨어지면 도구가 경고를 띄웁니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>내용이 너무 길다고 나오는데요?</summary>
+            <div class="faq-a"><p>QR 코드는 버전 40·바이트 모드에서 약 2,950바이트가 한계입니다(오류 정정 L). 글자 수를 줄이거나 오류 정정 수준을 L로 낮춰 보세요. URL은 짧은 주소를 쓰면 훨씬 작아집니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">동작 방식과 주의 사항</h2>
+        <ul>
+          <li>QR 코드 생성은 브라우저에서만 이루어지며 입력한 내용(SSID·비밀번호·연락처 포함)은 서버로 전송되지 않습니다.</li>
+          <li>정적 QR이라 유효기간·리다이렉트·추적이 없습니다. 담긴 내용은 누구나 스캔해 볼 수 있으므로 민감한 정보는 신중하게 넣으세요.</li>
+          <li>QR 매트릭스는 qrcode-generator(MIT, 로컬 vendor)로 만들고 Canvas·SVG로 직접 그립니다. 외부 CDN을 쓰지 않습니다.</li>
+          <li>오류 정정 수준 L·M·Q·H는 각각 약 7%·15%·25%·30%의 복원 능력을 가집니다.</li>
+          <li>인쇄 전에는 실제 스마트폰 카메라로 스캔해 목적지와 내용을 꼭 확인하세요.</li>
+          <li>동적 QR, 로고 삽입, 일괄 생성은 이 도구에서 제공하지 않습니다.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">이 도구는 입력한 내용으로 정적 QR 코드를 생성합니다. 스캔 결과와 인쇄 품질은 사용 전에 직접 확인하세요. QR 코드는 DENSO WAVE INCORPORATED의 등록상표입니다.</p>
+      <p class="footer-meta">© 2026 Web Tools · 쿠키·추적 없음 · 모든 처리는 브라우저에서 실행됩니다.</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../about/">소개</a>
+        <a href="../privacy/">개인정보처리방침</a>
+        <a href="../contact/">문의</a>
+        <a href="../disclaimer/">면책조항</a>
+      </nav>
+      <!-- sns-follow -->
+      <nav class="footer-social" aria-label="히나 인사이트 인스타그램·스레드·유튜브 팔로우">
+        <span class="footer-social-label">팔로우</span>
+        <a href="https://www.instagram.com/hina.insight.kr/" target="_blank" rel="noopener noreferrer">Instagram @hina.insight.kr</a>
+        <a href="https://www.threads.com/@hina.insight.kr" target="_blank" rel="noopener noreferrer">Threads @hina.insight.kr</a>
+        <a href="https://www.youtube.com/channel/UCqks2Mokh5zv0R060r8q3TA" target="_blank" rel="noopener noreferrer">YouTube @히나의하루</a>
+        <a href="https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw" target="_blank" rel="noopener noreferrer">YouTube @히나인사이트</a>
+      </nav>
+      <!-- /sns-follow -->
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../vendor/qrcode-generator.js" defer></script>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>

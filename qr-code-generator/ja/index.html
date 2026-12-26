@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>無料 QR コード生成ツール — URL・テキスト・Wi-Fi・連絡先を PNG・SVG に（期限なし） | Web Tools</title>
+  <meta name="description" content="URL・テキスト・Wi-Fi・連絡先から無料の QR コードを作り PNG・SVG で保存。登録・透かし・有効期限のない永久 QR です。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="無料 QR コード生成ツール — URL・Wi-Fi・連絡先を PNG・SVG に">
+  <meta property="og:description" content="URL・テキスト・Wi-Fi・連絡先から無料の QR コードを作り PNG・SVG で保存。登録・透かし・有効期限のない永久 QR です。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/qr-code-2026-12-26-ja.png">
+  <meta property="og:image:alt" content="無料 QR コード生成ツール — URL・Wi-Fi・連絡先を PNG・SVG に">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
+  <meta name="twitter:title" content="無料 QR コード生成ツール — URL・Wi-Fi・連絡先を PNG・SVG に">
+  <meta name="twitter:description" content="URL・テキスト・Wi-Fi・連絡先から無料の QR コードを作り PNG・SVG で保存。登録・透かし・有効期限のない永久 QR です。">
+  <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/qr-code-2026-12-26-ja.png">
+  <meta name="twitter:image:alt" content="無料 QR コード生成ツール — URL・Wi-Fi・連絡先を PNG・SVG に">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/qr-code-generator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'%3E%3Crect x='12' y='12' width='16' height='16'/%3E%3Crect x='36' y='12' width='16' height='16'/%3E%3Crect x='12' y='36' width='16' height='16'/%3E%3Cpath d='M37 37h6v6h-6zM46 46h6v6h-6zM37 47h6M47 37h5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "無料 QR コード生成ツール — URL・テキスト・Wi-Fi・連絡先", "url": "https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/", "description": "URL・テキスト・Wi-Fi（SSID、パスワード、セキュリティ）・連絡先（vCard 3.0）から無料の QR コードを作り、PNG（256〜2048px）と SVG（ベクター）で即座にダウンロードします。誤り訂正レベル（L・M・Q・H）、余白、コード色・背景色・透過を調整でき、コントラストが低いときは警告を表示します。ブラウザ内だけで生成する静的 QR なので、有効期限・リダイレクト・追跡はなく、登録や透かしもありません。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari.", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "QR コードに有効期限はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。入力した内容をそのまま含む静的 QR なので、サーバー・アカウント・契約とは無関係にずっと使えます。ただし QR に含めた URL が後で変わると内容も変わるため、長く維持する URL を入れてください。"}}, {"@type": "Question", "name": "無料ですか？透かしや登録はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で、登録・メール・インストール・透かしはありません。QR にロゴや追跡用リダイレクトも入れません。"}}, {"@type": "Question", "name": "誤り訂正レベル L・M・Q・H は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "QR が一部隠れたり傷ついたりしても復元できる割合です。L 約 7%、M 約 15%、Q 約 25%、H 約 30% で、標準の M は画面表示やきれいな印刷に十分です。レベルが高いほど同じ内容でも細かく大きくなります。"}}, {"@type": "Question", "name": "Wi-Fi の QR はどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "iOS・Android の標準カメラでスキャンすると Wi-Fi 接続の提案が出ます。通常のネットワークは WPA/WPA2/WPA3、オープンなものは「なし」を選びます。SSID やパスワードに ; , : \" \\ などの文字があれば自動でエスケープします。"}}, {"@type": "Question", "name": "連絡先の QR をスキャンするとどう保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "vCard 3.0 形式なので、iPhone・Android の連絡先アプリに名前・会社・役職・電話・メール・サイトがまとめて保存されます。"}}, {"@type": "Question", "name": "PNG と SVG のどちらを保存すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "画面・メッセンジャー・文書への貼り付けは PNG（512〜1024px）、名刺・チラシ・看板などの印刷は SVG がおすすめです。SVG はベクターなので拡大しても崩れません。"}}, {"@type": "Question", "name": "色を変えてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ただし明るいコードに暗い背景（反転）などコントラストが低いと、一部のスキャナーで読めません。コードは濃く、背景は明るく保ち、コントラストが 3:1 を下回ると警告が表示されます。"}}, {"@type": "Question", "name": "内容が長すぎると表示されたら？", "acceptedAnswer": {"@type": "Answer", "text": "QR コードはバージョン 40・バイトモードで約 2,950 バイトが上限です（誤り訂正 L）。文字数を減らすか、誤り訂正を L に下げてください。URL は短いアドレスを使うと小さくなります。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "無料 QR コード生成ツール — URL・テキスト・Wi-Fi・連絡先", "item": "https://tkdhkclzk.github.io/web-tools/qr-code-generator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V76NEQD7BP');
+  </script>
+</head>
+<body data-vendor="../../vendor/">
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+            <path d="M9 8h6M9 12h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">無料 QR コード生成</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" lang="ja" hreflang="ja" class="is-active" aria-current="page">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ハブ</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト／ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · 透かしなし · ブラウザ内で完結</p>
+        <h1>無料 QR コード生成ツール — URL・Wi-Fi・連絡先を PNG・SVG で</h1>
+        <p class="hero-sub"><strong>URL・テキスト・Wi-Fi・連絡先（名刺）</strong>を入れると、<strong>有効期限のない永久 QR コード</strong>がすぐにできます。<strong>PNG（256〜2048px）</strong>と <strong>SVG（ベクター）</strong>で即ダウンロードし、色・余白・誤り訂正レベルも調整できます。<strong>登録・透かし・追跡リダイレクトはありません。</strong></p>
+      </section>
+
+<section class="tool-shell" aria-label="無料 QR コード生成ツール">
+  <div class="qr-layout">
+    <section class="card" aria-labelledby="qr-form-heading">
+      <h2 class="card-heading" id="qr-form-heading">内容を入力</h2>
+      <div class="type-tabs" role="tablist" aria-label="QR コードの種類">
+        <button type="button" class="type-tab is-active" role="tab" aria-selected="true" data-type="url" id="tab-url">URL</button>
+        <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="text" id="tab-text">テキスト</button>
+        <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="wifi" id="tab-wifi">Wi-Fi</button>
+        <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="contact" id="tab-contact">連絡先</button>
+      </div>
+
+      <form id="qr-form" novalidate autocomplete="off">
+        <div class="form-panel" data-panel="url">
+          <div class="field">
+            <label class="field-label" for="qr-url">ウェブアドレス（URL）</label>
+            <input class="text-input" id="qr-url" type="url" inputmode="url" placeholder="https://example.com" spellcheck="false">
+            <p class="field-help">http:// または https:// がなければ自動で https:// を付けます。</p>
+          </div>
+        </div>
+        <div class="form-panel" data-panel="text" hidden>
+          <div class="field">
+            <label class="field-label" for="qr-text">テキスト</label>
+            <textarea class="text-input" id="qr-text" placeholder="スキャンしたときに表示する文字・メッセージ・クーポンコード"></textarea>
+            <p class="field-help">韓国語・日本語・絵文字も UTF-8 でエンコードされます。</p>
+          </div>
+        </div>
+        <div class="form-panel" data-panel="wifi" hidden>
+          <div class="field">
+            <label class="field-label" for="qr-ssid">Wi-Fi 名（SSID）</label>
+            <input class="text-input" id="qr-ssid" type="text" placeholder="MyWiFi" spellcheck="false" autocapitalize="off">
+          </div>
+          <div class="field">
+            <label class="field-label" for="qr-pass">パスワード</label>
+            <input class="text-input" id="qr-pass" type="text" placeholder="••••••••" spellcheck="false" autocapitalize="off">
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="qr-sec">セキュリティ</label>
+              <select id="qr-sec" class="select-input">
+                <option value="WPA" selected>WPA/WPA2/WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">なし（オープン）</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">ネットワークのオプション</span>
+              <label class="opt-toggle" for="qr-hidden">
+                <input type="checkbox" id="qr-hidden">
+                <span class="opt-title">ステルス（非表示）ネットワーク</span>
+              </label>
+            </div>
+          </div>
+          <p class="field-help">スマホのカメラでスキャンすると Wi-Fi に接続できます。パスワードは QR の中だけに含まれ、どこにも送信されません。</p>
+        </div>
+        <div class="form-panel" data-panel="contact" hidden>
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="qr-name">名前</label>
+              <input class="text-input" id="qr-name" type="text" placeholder="山田 太郎">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-org">会社・組織</label>
+              <input class="text-input" id="qr-org" type="text">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-title">役職</label>
+              <input class="text-input" id="qr-title" type="text">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-phone">電話</label>
+              <input class="text-input" id="qr-phone" type="tel" inputmode="tel" placeholder="電話番号">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-email">メール</label>
+              <input class="text-input" id="qr-email" type="email" inputmode="email" placeholder="メールアドレス">
+            </div>
+            <div class="field">
+              <label class="field-label" for="qr-website">ウェブサイト</label>
+              <input class="text-input" id="qr-website" type="text" inputmode="url" placeholder="example.com" spellcheck="false">
+            </div>
+          </div>
+          <p class="field-help">スキャンすると連絡先アプリに名前・会社・電話・メール・サイトが保存されます（vCard 3.0）。</p>
+        </div>
+
+        <h3 class="sub-heading"><span class="sub-num">2</span>QR のデザイン</h3>
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label" for="qr-ecc">誤り訂正レベル</label>
+            <select id="qr-ecc" class="select-input">
+              <option value="L">L — 約 7% 復元</option>
+              <option value="M" selected>M — 約 15% 復元（標準）</option>
+              <option value="Q">Q — 約 25% 復元</option>
+              <option value="H">H — 約 30% 復元</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="qr-size">PNG サイズ</label>
+            <select id="qr-size" class="select-input">
+              <option value="256">256 × 256 px</option>
+              <option value="512" selected>512 × 512 px</option>
+              <option value="1024">1024 × 1024 px</option>
+              <option value="2048">2048 × 2048 px</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="qr-margin">余白（クワイエットゾーン） <span class="range-val" id="qr-margin-out">4</span></label>
+          <div class="range-row"><input type="range" id="qr-margin" min="0" max="8" step="1" value="4"></div>
+          <p class="field-help">QR の周りの空きモジュール数です。標準的な推奨値は 4 です。</p>
+        </div>
+        <div class="field">
+          <span class="field-label">色</span>
+          <div class="color-row">
+            <label class="color-item"><input type="color" id="qr-fg" value="#000000">コードの色</label>
+            <label class="color-item"><input type="color" id="qr-bg" value="#ffffff">背景色</label>
+            <label class="opt-toggle" for="qr-transparent"><input type="checkbox" id="qr-transparent"><span class="opt-title">背景を透明に</span></label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">初期値に戻す</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card qr-preview-card" aria-labelledby="qr-preview-heading">
+      <h2 class="card-heading" id="qr-preview-heading">QR プレビュー</h2>
+      <div class="qr-preview-wrap">
+        <div class="qr-canvas-box">
+          <canvas id="qr-canvas" width="512" height="512" aria-label="生成した QR コードのプレビュー"></canvas>
+        </div>
+        <p class="qr-meta" id="qr-meta" role="status"></p>
+        <div class="qr-dl-row">
+          <button type="button" class="btn btn-primary" id="btn-png">PNG をダウンロード</button>
+          <button type="button" class="btn" id="btn-svg">SVG をダウンロード</button>
+        </div>
+        <p class="notice notice-warn" id="qr-warn" hidden></p>
+        <code class="payload-box" id="qr-payload"></code>
+      </div>
+      <p class="field-help">QR はこのブラウザ内だけで生成され、期限・リダイレクト・追跡のない永久コードです。印刷前に一度スキャンで確認してください。</p>
+    </aside>
+  </div>
+</section>
+
+      <section class="section" aria-labelledby="h-how">
+        <div class="card guide-card">
+          <h2 id="h-how">使い方 — 4 ステップ</h2>
+          <ol class="guide-steps">
+            <li><strong>種類を選ぶ</strong> — URL・テキスト・Wi-Fi・連絡先の中から作りたい QR コードの種類を選びます。</li>
+            <li><strong>内容を入力</strong> — アドレス、または SSID・パスワード、名前・電話・メールを入れると右のプレビューがリアルタイムで変わります。</li>
+            <li><strong>デザインを調整</strong> — 誤り訂正レベル（L・M・Q・H）、サイズ（256〜2048px）、余白、コードと背景の色を調整します。</li>
+            <li><strong>ダウンロード</strong> — 画面・文書用は PNG、印刷・看板用は SVG（ベクター）で保存。保存した QR は永久に使えます。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-feat">
+        <div class="section-head">
+          <h2 class="section-title" id="h-feat">このツールの特徴</h2>
+        </div>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <h3>その場で生成</h3>
+            <p>入力するとすぐにブラウザ内で QR マトリクスを作り、Canvas と SVG で描画します。</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16a4 4 0 0 1 0-8c2.5 0 4 2.5 5.5 4s3 4 5.5 4a4 4 0 0 0 0-8c-2.5 0-4 2.5-5.5 4S9 16 6.5 16z"/></svg></span>
+            <h3>有効期限なし</h3>
+            <p>リダイレクトや短縮 URL を通さない静的 QR なので、期限切れ・追跡・アカウント停止の心配がありません。</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.3a10 10 0 0 1 14 0M8.5 15.8a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></span>
+            <h3>Wi-Fi 共有</h3>
+            <p>SSID とパスワードを入れて来客用 Wi-Fi の QR を作成。スマホのカメラでスキャンするとすぐ接続できます。</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 14h4"/></svg></span>
+            <h3>連絡先（名刺）</h3>
+            <p>名前・会社・役職・電話・メール・サイトを vCard 3.0 の QR にし、スキャン 1 回で連絡先に保存できます。</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M13 4h7M17 4v7M4 17h6M4 20h4"/></svg></span>
+            <h3>SVG ベクター</h3>
+            <p>SVG は拡大しても崩れないので、名刺・チラシ・看板の印刷に適しています。</p>
+          </article>
+          <article class="feat-card">
+            <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2.1-.6-1.2.2-2.4 1.6-2.4H17a4 4 0 0 0 4-4c0-5.2-4-9.5-9-9.5z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="11" r="1"/></svg></span>
+            <h3>色・余白の調整</h3>
+            <p>コード色・背景色・透過背景・余白を調整でき、コントラストが低いと事前に警告します。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+<h2 id="h-guide">QR コードの作り方と、読み取り確認のポイント</h2>
+<p class="guide-lead">このツールは入力した内容をそのまま含む<strong>静的 QR コード</strong>をブラウザ内で作ります。短縮 URL やリダイレクトサーバーを通さないので、期限切れ・追跡・アカウント停止の心配がありません。</p>
+<h3>1. 種類ごとに入る内容</h3>
+<div class="table-wrap">
+<table class="data-table">
+  <thead><tr><th>種類</th><th>格納される形式</th><th>スキャンすると</th></tr></thead>
+  <tbody>
+    <tr><th>URL</th><td>https://…</td><td>ブラウザでウェブページを開きます。</td></tr>
+    <tr><th>テキスト</th><td>UTF-8 テキスト</td><td>文字・メッセージを表示します（最大約 2,950 バイト）。</td></tr>
+    <tr><th>Wi-Fi</th><td>WIFI:T:WPA;S:SSID;P:パスワード;;</td><td>iOS・Android のカメラが Wi-Fi 接続を提案します。</td></tr>
+    <tr><th>連絡先</th><td>vCard 3.0</td><td>連絡先アプリに名前・会社・電話・メール・サイトを保存します。</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>2. 誤り訂正レベルの選び方</h3>
+<p>QR コードは一部が隠れたり傷ついたりしても、決められた割合までは復元できます。<strong>L 約 7%・M 約 15%・Q 約 25%・H 約 30%</strong>。画面表示やきれいな印刷なら標準の M で十分です。レベルを上げると同じ内容でもモジュール数が増え、コードは細かく大きくなります。</p>
+<h3>3. 読み取りやすくするコツ</h3>
+<ul>
+  <li><strong>濃いコード＋明るい背景</strong> — コントラストが高いほど読み取りやすいです。反転した QR は読めないスキャナーもあります。</li>
+  <li><strong>余白 4 モジュールを保つ</strong> — 初期値のままで周囲の空白がコードを区切ってくれます。</li>
+  <li><strong>印刷サイズ</strong> — 短い内容でも一辺 2cm 以上が目安。遠くから読ませるならさらに大きく。</li>
+  <li><strong>印刷前に実際のスキャン</strong> — スマホのカメラで一度確認しましょう。</li>
+</ul>
+<h3>4. 注意点</h3>
+<p>QR の中身は誰でもスキャンして読めます。パスワードや個人情報は、QR が置かれる場所を考えてから入れてください。後から行き先を変える動的 QR やロゴの埋め込みには対応していません。</p>
+<div class="guide-example"><strong>例</strong> — 来客用 Wi-Fi: SSID <code>Guest-5G</code>・セキュリティ WPA・パスワード <code>welcome2026</code> → <code>WIFI:T:WPA;S:Guest-5G;P:welcome2026;;</code> → 誤り訂正 M・余白 4・512px PNG。印刷して壁に貼れば、来客はカメラを開くだけで接続できます。</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">一緒に使いたい無料ツール</h2>
+        </div>
+        <div class="related-grid related-4">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ハブ</span>
+            <strong>無料ウェブツールハブ</strong>
+            <span class="related-desc">計算機・変換ツールを 1 か所に。登録・インストール不要で、新しいツールが毎日追加されます。</span>
+            <span class="related-cta">ツール一覧へ →</span>
+          </a>
+          <a class="related-card" href="../../pdf-merge-compress/ja/">
+            <span class="related-tag">PDF · 圧縮</span>
+            <strong>PDF 結合・回転・削除・容量削減</strong>
+            <span class="related-desc">PDF を結合し、ページを回転・削除、画像の再圧縮で容量を削減します。</span>
+            <span class="related-cta">ツールを開く →</span>
+          </a>
+          <a class="related-card" href="../../image-compressor/ja/">
+            <span class="related-tag">画像 · 圧縮</span>
+            <strong>画像圧縮・リサイズ・WebP 変換</strong>
+            <span class="related-desc">写真をブラウザで圧縮し JPG・WebP・PNG に変換。前後の容量をリアルタイム表示。</span>
+            <span class="related-cta">ツールを開く →</span>
+          </a>
+          <a class="related-card" href="../../cbm-landed-cost-calculator/ja/">
+            <span class="related-tag">貿易 · 原価</span>
+            <strong>CBM・コンテナ積載＆着地原価計算機</strong>
+            <span class="related-desc">輸出入書類を扱う方向けのコンテナ積載・関税・DDP 原価計算機。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>QR コードに有効期限はありますか？</summary>
+            <div class="faq-a"><p>ありません。入力した内容をそのまま含む静的 QR なので、サーバー・アカウント・契約とは無関係にずっと使えます。ただし QR に含めた URL が後で変わると内容も変わるため、長く維持する URL を入れてください。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>無料ですか？透かしや登録はありますか？</summary>
+            <div class="faq-a"><p>無料で、登録・メール・インストール・透かしはありません。QR にロゴや追跡用リダイレクトも入れません。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>誤り訂正レベル L・M・Q・H は何ですか？</summary>
+            <div class="faq-a"><p>QR が一部隠れたり傷ついたりしても復元できる割合です。L 約 7%、M 約 15%、Q 約 25%、H 約 30% で、標準の M は画面表示やきれいな印刷に十分です。レベルが高いほど同じ内容でも細かく大きくなります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Wi-Fi の QR はどう使いますか？</summary>
+            <div class="faq-a"><p>iOS・Android の標準カメラでスキャンすると Wi-Fi 接続の提案が出ます。通常のネットワークは WPA/WPA2/WPA3、オープンなものは「なし」を選びます。SSID やパスワードに ; , : &quot; \ などの文字があれば自動でエスケープします。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>連絡先の QR をスキャンするとどう保存されますか？</summary>
+            <div class="faq-a"><p>vCard 3.0 形式なので、iPhone・Android の連絡先アプリに名前・会社・役職・電話・メール・サイトがまとめて保存されます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>PNG と SVG のどちらを保存すべきですか？</summary>
+            <div class="faq-a"><p>画面・メッセンジャー・文書への貼り付けは PNG（512〜1024px）、名刺・チラシ・看板などの印刷は SVG がおすすめです。SVG はベクターなので拡大しても崩れません。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>色を変えてもよいですか？</summary>
+            <div class="faq-a"><p>はい。ただし明るいコードに暗い背景（反転）などコントラストが低いと、一部のスキャナーで読めません。コードは濃く、背景は明るく保ち、コントラストが 3:1 を下回ると警告が表示されます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>内容が長すぎると表示されたら？</summary>
+            <div class="faq-a"><p>QR コードはバージョン 40・バイトモードで約 2,950 バイトが上限です（誤り訂正 L）。文字数を減らすか、誤り訂正を L に下げてください。URL は短いアドレスを使うと小さくなります。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">仕組みと注意事項</h2>
+        <ul>
+          <li>QR コードの生成はブラウザ内だけで行われ、入力した内容（SSID・パスワード・連絡先を含む）はサーバーに送信されません。</li>
+          <li>静的 QR なので有効期限・リダイレクト・追跡はありません。中身は誰でもスキャンして読めるため、機密情報は慎重に入れてください。</li>
+          <li>QR マトリクスは qrcode-generator（MIT、ローカル vendor）で作り、Canvas・SVG に直接描画します。外部 CDN は使いません。</li>
+          <li>誤り訂正レベル L・M・Q・H は、それぞれ約 7%・15%・25%・30% の復元能力を持ちます。</li>
+          <li>印刷前に、実際のスマホのカメラでスキャンして行き先と内容を確認してください。</li>
+          <li>動的 QR、ロゴの埋め込み、一括生成はこのツールでは提供していません。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">このツールは入力した内容から静的 QR コードを生成します。スキャン結果と印刷品質は使用前にご自身で確認してください。QR コードは DENSO WAVE INCORPORATED の登録商標です。</p>
+      <p class="footer-meta">© 2026 Web Tools · クッキー・追跡なし · すべての処理はブラウザ内で実行されます。</p>
+      <nav class="footer-links" aria-label="サイト情報">
+        <a href="../../about/ja/">紹介</a>
+        <a href="../../privacy/ja/">プライバシーポリシー</a>
+        <a href="../../contact/ja/">お問い合わせ</a>
+        <a href="../../disclaimer/ja/">免責事項</a>
+      </nav>
+      <!-- sns-follow -->
+      <nav class="footer-social" aria-label="ヒナインサイトの Instagram・Threads・YouTube をフォロー">
+        <span class="footer-social-label">フォロー</span>
+        <a href="https://www.instagram.com/hina.insight.kr/" target="_blank" rel="noopener noreferrer">Instagram @hina.insight.kr</a>
+        <a href="https://www.threads.com/@hina.insight.kr" target="_blank" rel="noopener noreferrer">Threads @hina.insight.kr</a>
+        <a href="https://www.youtube.com/channel/UCqks2Mokh5zv0R060r8q3TA" target="_blank" rel="noopener noreferrer">YouTube @히나의하루</a>
+        <a href="https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw" target="_blank" rel="noopener noreferrer">YouTube @히나인사이트</a>
+      </nav>
+      <!-- /sns-follow -->
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../../vendor/qrcode-generator.js" defer></script>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>
