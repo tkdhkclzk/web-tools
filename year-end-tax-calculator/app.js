@@ -572,7 +572,8 @@
       { key: 'C', val: c.card.C, color: 'var(--warn)', label: T.chartLegendCulture }
     ];
     var x0 = 86, bw = 258;
-    var h = '<svg class="chart-svg" viewBox="0 0 ' + W + ' 356" role="img" aria-label="' + esc(T.chartDed) + '">';
+    var H = 430;
+    var h = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T.chartDed) + '">';
 
     h += svgText(0, 12, T.chartUse, { fill: 'var(--text)', size: 11.5, weight: 700 });
 
@@ -626,13 +627,13 @@
       { name: T.chartGoldMarket, ded: goldMarket.ded, color: 'var(--profit)', gain: goldMarket.ded - c.card.ded }
     ];
     items.forEach(function (it, idx) {
-      var rowY = dy + 12 + idx * 46;
-      h += svgText(0, rowY + 11, it.name, { fill: 'var(--text)', size: 9.4, weight: 600 });
-      var bw2 = 258 * it.ded / maxDed;
-      h += '<rect x="' + x0 + '" y="' + (rowY + 18) + '" width="' + Math.max(1, bw2).toFixed(1) + '" height="18" rx="3" fill="' + it.color + '"></rect>';
-      h += svgText(Math.min(x0 + bw2 + 5, W - 46), rowY + 31, fmtShort(it.ded), { fill: 'var(--text)', size: 9.8, weight: 700 });
+      var rowY = dy + 12 + idx * 52;
+      h += svgText(0, rowY + 11, it.name, { fill: 'var(--text)', size: 9.8, weight: 600 });
+      var bw2 = 220 * it.ded / maxDed;
+      h += '<rect x="' + x0 + '" y="' + (rowY + 17) + '" width="' + Math.max(1, bw2).toFixed(1) + '" height="18" rx="3" fill="' + it.color + '"></rect>';
+      h += svgText(x0 + bw2 + 6, rowY + 30, fmtShort(it.ded), { fill: 'var(--text)', size: 10.2, weight: 700 });
       if (it.gain > 0) {
-        h += svgText(x0, rowY + 18 + 30, '▲ ' + T.chartGain + ' +' + fmtShort(it.gain), { fill: 'var(--profit)', size: 8.8, weight: 600 });
+        h += svgText(x0, rowY + 46, '▲ ' + T.chartGain + '  +' + fmtShort(it.gain), { fill: 'var(--profit)', size: 9.2, weight: 600 });
       }
     });
     h += '</svg>';
