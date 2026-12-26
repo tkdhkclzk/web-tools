@@ -2128,3 +2128,84 @@ tr.is-prepay-row { background: var(--accent-soft); }
   .compare-grid.compare-5 { grid-template-columns: minmax(0, 1fr); }
   .sku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* tk-funnel-css begin */
+/* ---------- Compact toolkit banner (B2B funnel) ---------- */
+
+.tk-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 62%);
+  box-shadow: var(--shadow);
+}
+
+.tk-banner-body { flex: 1 1 320px; min-width: 0; }
+
+.tk-banner-kicker {
+  display: block;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tk-banner-text {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.56;
+}
+.tk-banner-text strong { color: var(--text); font-weight: 700; }
+
+.tk-banner-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: none;
+}
+
+.tk-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.tk-banner-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.tk-banner-cta:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+.tk-banner-sub {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tk-banner-sub:hover { text-decoration: none; }
+.tk-banner-sub:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 640px) {
+  .tk-banner { padding: 14px 15px; }
+  .tk-banner-actions { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-banner-cta { transition: none !important; }
+}
+/* tk-funnel-css end */

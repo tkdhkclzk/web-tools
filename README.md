@@ -57,6 +57,15 @@ The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blo
 
 New tools are added daily under `/{tool-slug}/` (with `/zh/`, `/en/` and `/ja/` variants when available).
 
+## Toolkit library — `/toolkits/` (KO · EN · JA, no zh)
+
+B2B toolkit landing pages (3 languages) that link only to our own Gumroad products — no external affiliate links:
+
+- KO: <https://tkdhkclzk.github.io/web-tools/toolkits/> · EN: <https://tkdhkclzk.github.io/web-tools/toolkits/en/> · JA: <https://tkdhkclzk.github.io/web-tools/toolkits/ja/>
+- Products: Free Import-Export Document Cross-Check Checklist (`$0+`), The Import-Export Document Control Handbook 2026 Edition (`$19 / $49`), 2026 All-in-One Budget, Net Worth & Dividend Tracker (`$19 / $29`).
+- The 3 hubs carry a `#toolkits` section (3 cards + nav/footer anchors); the CBM landed-cost calculator and the stock dividend / compound growth calculators carry one compact banner each (`utm_source=webtools`).
+- `toolkits/` is excluded from `zh/` on purpose (zh pages are frozen).
+
 ## Required pages — About · Privacy · Contact · Disclaimer (4 languages)
 
 AdSense-required static pages: `about/`, `privacy/`, `contact/`, `disclaimer/` — each in KO (`/<page>/`), ZH (`/<page>/zh/`), EN (`/<page>/en/`) and JA (`/<page>/ja/`), linked from the footer of the hub, every tool and the blog list pages; contact/partnership inquiries go through public GitHub Issues (<https://github.com/tkdhkclzk/web-tools/issues>).

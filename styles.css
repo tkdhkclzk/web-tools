@@ -794,3 +794,255 @@ a.tool-card:hover .card-cta .arrow { transform: translateX(3px); }
   .site-footer .footer-social a { padding: 4px 9px; }
 }
 /* sns-follow-css end */
+
+/* tk-funnel-css begin */
+/* ---------- Resources & Toolkits (B2B toolkit funnel) ---------- */
+
+#toolkits { scroll-margin-top: 18px; }
+
+.tk-section { margin: 40px 0 8px; }
+
+.tk-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+
+.tk-head > div { min-width: 0; flex: 1 1 320px; }
+
+.tk-lead {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+.tk-all-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.tk-all-link:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+.tk-all-link:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+.tk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.tk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.tk-card.is-free {
+  border-color: var(--border-strong);
+  background: linear-gradient(150deg, var(--accent-soft), var(--surface) 58%);
+}
+
+.tk-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tk-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.tk-price {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tk-title {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.tk-desc {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.tk-points {
+  margin: 2px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--text-2);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.tk-points li + li { margin-top: 3px; }
+
+.tk-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.tk-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.tk-cta:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+.tk-note {
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+/* ---------- /toolkits/ landing pages ---------- */
+
+.tk-hero { padding: 30px 0 22px; }
+
+.tk-eyebrow {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.tk-block { margin: 34px 0 0; }
+.tk-block > .section-title { margin: 0 0 12px; }
+
+.tk-free-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  padding: 22px 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 62%);
+  box-shadow: var(--shadow);
+}
+.tk-free-banner > div { flex: 1 1 320px; min-width: 0; }
+.tk-free-banner h2 {
+  margin: 8px 0 6px;
+  font-size: clamp(1.12rem, 2.4vw, 1.36rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.tk-free-banner p { margin: 0; max-width: 68ch; color: var(--text-2); font-size: 0.92rem; line-height: 1.62; }
+.tk-free-banner .tk-cta { flex: none; }
+
+.tk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.tk-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 0.88rem; line-height: 1.55; }
+.tk-table th, .tk-table td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.tk-table thead th { background: var(--surface-2); color: var(--text-2); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+.tk-table tbody th { min-width: 170px; font-weight: 700; color: var(--text); }
+.tk-table tbody th a { color: var(--accent); text-decoration: none; }
+.tk-table tbody th a:hover { text-decoration: underline; }
+.tk-table tbody th span { display: block; margin-top: 3px; font-size: 0.78rem; font-weight: 500; color: var(--text-2); }
+.tk-table tbody tr:last-child th, .tk-table tbody tr:last-child td { border-bottom: 0; }
+.tk-table .tk-td-price { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tk-table .tk-td-cta { white-space: nowrap; }
+.tk-table .tk-td-cta a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.tk-table .tk-td-cta a:hover { text-decoration: underline; }
+
+.tk-why { padding: 22px 24px; }
+.tk-why-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--text-2); font-size: 0.93rem; line-height: 1.66; }
+.tk-why-list strong { color: var(--text); font-weight: 700; }
+
+.tk-faq-list { display: grid; gap: 10px; margin-top: 12px; }
+.tk-faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.tk-faq-item summary { cursor: pointer; padding: 14px 18px; font-size: 0.95rem; font-weight: 700; line-height: 1.45; color: var(--text); }
+.tk-faq-item summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 14px; }
+.tk-faq-a { padding: 0 18px 15px; }
+.tk-faq-a p { margin: 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.68; }
+
+.tk-disclaimer { margin: 30px 0 0; color: var(--text-2); font-size: 0.8rem; line-height: 1.6; }
+
+@media (max-width: 560px) {
+  .tk-section { margin-top: 32px; }
+  .tk-card { padding: 18px 18px 16px; }
+  .tk-grid { gap: 14px; }
+  .tk-free-banner { padding: 18px 18px; }
+  .tk-why { padding: 18px 18px; }
+  .tk-faq-item summary { padding: 13px 15px; font-size: 0.92rem; }
+  .tk-faq-a { padding: 0 15px 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-cta, .tk-all-link { transition: none !important; }
+}
+
+.site-footer .footer-toolkits-link {
+  flex-basis: 100%;
+  width: fit-content;
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.site-footer .footer-toolkits-link:hover { text-decoration: underline; }
+.site-footer .footer-toolkits-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+/* tk-funnel-css end */
