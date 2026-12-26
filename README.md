@@ -50,6 +50,7 @@ The builder regenerates the 3 list pages, all post pages, `blog/styles.css`, `bl
 | 8 | US Stock Capital Gains Tax Calculator (미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산) | [열기](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/) | [Open](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/) |
 | 9 | ISA · Pension · IRP Tax Savings Calculator (ISA·연금저축·IRP 절세 계산기 — 세액공제 900만·ISA 비과세·만기 전환) | [열기](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/) | [Open](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/) |
 | 10 | CBM · Container Load &amp; Landed Cost Calculator (CBM·컨테이너 적재 & 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가) | [열기](https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/) | [Open](https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/) |
+| 11 | Year-End Tax Refund Calculator (연말정산 계산기 — 2026년 귀속(2027년 신고) 예상 환급액·카드 소득공제 황금비율) | [열기](https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/) | [Open](https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/) |
 
 New tools are added daily under `/{tool-slug}/` (with `/en/` and `/ja/` variants when available).
 
@@ -165,6 +166,19 @@ cbm-landed-cost-calculator/
 ```
 
 Features (KO / EN / JA): up to 15 carton rows (L × W × H in cm or in, cartons, weight per carton in kg or lb, units per carton) with automatic unit conversion, total CBM, 20ft (33.2 m³) / 40ft (67.7 m³) / 40ft HC (76.4 m³) container fill and containers needed, air volumetric weight (÷6,000) vs actual weight → chargeable weight, LCL W/M freight ton; import landed cost EXW/FOB → CIF → DDP (goods value, FX rate, freight by fixed amount / FCL / LCL / air, insurance 110% × rate, duty base CIF or goods, duty %, VAT/GST % with recoverable input-tax toggle, terminal / brokerage / trucking / bank fees), total landed cost, cash out, recoverable VAT, landed cost per unit, selling price → gross margin, markup and the price for a target margin; container / LCL / air comparison cards, step-by-step cost ladder table, duty-rate sensitivity table, Incoterms 2020 comparison, worked examples, checklist, FAQPage + BreadcrumbList JSON-LD, localStorage autosave, copy result, shareable query-string links, dark mode, 360px+ responsive.
+
+### Year-End Tax Refund Calculator files
+
+```
+year-end-tax-calculator/
+  index.html      Korean page (2026 tax year, filed 2027)
+  en/index.html   English page (expat / global guide)
+  ja/index.html   Japanese page
+  app.js          Shared calculator logic + TAX_YEARS config (vanilla JS, no build)
+  styles.css      Page styles (shared design tokens)
+```
+
+Features (KO / EN / JA only — no zh page): Korea year-end tax settlement (연말정산). **Evergreen:** all tax-year constants live in one `TAX_YEARS = { "2026": {...} }` block in `app.js` (card threshold 25%, rates 15/30/40%, base & extra limits by salary and children, pension savings + IRP ₩9M cap at 16.5%/13.2%, rent 17%/15% with ₩10M cap and ₩80M salary limit, medical 3% floor with ₩7M general cap, education caps, donation split, child/birth/marriage credits, 2026 brackets, work-income deduction, social insurance rates for the marginal-rate estimate); the URL slug and the year-less localStorage key stay the same, so adding a new year is one config block plus a label. UI shows the active year ("2026년 귀속 · 2027년 신고 기준") and reveals a year selector automatically when a second year is added. Results: estimated tax saved / refund with local income tax, 8 stat tiles, gauges, notices, 4 scenario compare cards (current / optimised card mix / pension ₩9M / both), a pure-SVG card golden-ratio bar chart, salary-band table, worked examples, 2026 changes, 2027 outlook, checklist, mistakes, official sources, FAQPage + WebApplication + BreadcrumbList JSON-LD, localStorage autosave, copy result, shareable query-string links, dark mode, 360px+ responsive.
 
 ## License
 

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）・カード黄金比率 | Web Tools</title>
+  <meta name="description" content="総給与とカード使用額、年金貯蓄・IRP、家賃・医療費・教育費・子どもから、2026年所得の年末調整の節税・還付見込みとカード所得控除の黄金比率を計算します。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）">
+  <meta property="og:description" content="総給与とカード使用額、年金貯蓄・IRP、家賃・医療費・教育費・子どもから、2026年所得の年末調整の節税・還付見込みとカード所得控除の黄金比率を計算します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/year-end-tax-2026-12-26-ja.png">
+  <meta property="og:image:alt" content="韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SiroiHina">
+  <meta name="twitter:title" content="韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）">
+  <meta name="twitter:description" content="総給与とカード使用額、年金貯蓄・IRP、家賃・医療費・教育費・子どもから、2026年所得の年末調整の節税・還付見込みとカード所得控除の黄金比率を計算します。">
+  <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/year-end-tax-2026-12-26-ja.png">
+  <meta name="twitter:image:alt" content="韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../charts/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）", "url": "https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/", "description": "総給与、クレジットカード・デビットカード・伝統市場・公共交通の使用額、年金貯蓄・IRP の拠出額、家賃・医療費・教育費・寄付金・子どもの人数を入力すると、韓国の2026年所得（2027年申告）年末調整の節税・還付見込みをウォンで計算します。カード所得控除の最低使用額25%、決済手段別の控除率15%・30%・40%、基本限度・追加限度、年金貯蓄・IRP 900万ウォンの税額控除（16.5%・13.2%）、家賃控除（17%・15%、1,000万限度）、医療費3%の壁、教育費・寄付金、子ども・出産・結婚の税額控除、カード黄金比率の棒グラフ、総給与別の表、FAQ 付き。試算であり、実際の還付額は国税庁ホームタックス基準です。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "@id": "https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "2027年1〜2月の年末調整はどの年の税法が適用されますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年1〜12月の所得を精算する2026年所得なので、2026年所得の現行法が適用されます。2026年12月22日に公布された改正（家賃限度1,400万、公共交通40%所得控除の廃止、出産・養子控除の廃止、子どもの税額控除10歳以上など）は2027年所得（2028年初の年末調整）から適用され、今回には入りません。"}}, {"@type": "Question", "name": "カード所得控除の最低使用額25%はどう適用されますか？", "acceptedAnswer": {"@type": "Answer", "text": "クレジット・デビット・現金領収書・伝統市場・公共交通・文化スポーツの使用合計が総給与の25%を超える必要があり、超えた分にだけ控除率が付きます。最低使用額はクレジットカード15% → デビット・現金（＋文化スポーツ）30% → 伝統市場・公共交通40%の順に差し引かれるので、クレジットカードで壁を埋めて残りを他の手段で払うのが有利です。"}}, {"@type": "Question", "name": "カード所得控除の限度はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "基本限度は総給与7,000万以下300万ウォン、超250万ウォンです。2026年から20歳以下の子どもが1人なら350万・275万、2人以上なら400万・300万ウォンに上がります。基本限度を超えた伝統市場・公共交通（7,000万以下は文化スポーツも）の控除分は、追加限度（7,000万以下300万、超200万ウォン）までさらに控除されます。"}}, {"@type": "Question", "name": "年金貯蓄・IRP の税額控除はいくらまでですか？", "acceptedAnswer": {"@type": "Answer", "text": "年金貯蓄は年600万ウォン、IRP と合わせて年900万ウォンまでが税額控除の対象です。総給与5,500万以下（総合所得金額4,500万以下）は16.5%、超は13.2%（地方所得税込み）で、それぞれ最大148.5万ウォン、118.8万ウォンが戻ります。税額控除は決定税額の範囲内だけです。"}}, {"@type": "Question", "name": "家賃の税額控除の限度と控除率は？", "acceptedAnswer": {"@type": "Answer", "text": "総給与8,000万以下の無住宅世帯主（要件を満たす配偶者を含む）が、国民住宅規模以下または基準時価4億ウォン以下の住宅に払った家賃が対象です。年1,000万ウォン限度で、総給与5,500万以下17%、5,500万超〜8,000万以下15%です。2026年所得から住所の異なる共働き週末夫婦はそれぞれ控除でき（夫婦合計1,000万限度）、子どもが3人以上の世帯は住宅面積基準が100㎡に広がりました。"}}, {"@type": "Question", "name": "医療費の3%の壁はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "総給与の3%を超える医療費にだけ15%（地方所得税込み16.5%）が適用されます。一般の扶養家族は年700万限度、本人・6歳以下・65歳以上・障害者の医療費は限度がありません。不妊治療費は30%、未熟児・先天性異常の医療費は20%です。実損保険金で補填された額は先に差し引きます。"}}, {"@type": "Question", "name": "子どもの税額控除は何歳から受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年所得は9歳以上の子ども・孫が対象です。改正法は13歳以上に変えつつ経過規定で2026年9歳、2027年10歳、2028年11歳、2029年12歳と段階的に上げますが、2017年生まれはこの経過規定から除かれ、2026年所得には入りません。金額は1人25万、2人55万、3人以上は55万＋1人あたり40万ウォンです。"}}, {"@type": "Question", "name": "出産・養子控除と結婚控除は2026年が最後ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。2026年に出生・養子届を出した子どもは第1子30万、第2子50万、第3子以降70万ウォンを2027年1〜2月の年末調整で受けます。2024〜2026年の婚姻届は1人50万ウォン（生涯1回、配偶者それぞれ）を2026年所得で受けます。2027年1月1日以降の出生・養子から出産・養子控除は廃止され、結婚控除は2026年12月31日までの婚姻届分で終わりです。"}}, {"@type": "Question", "name": "この計算機の還付見込みが実際と違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "計算機は総給与から推定した課税標準・限界税率（勤労所得控除、本人・子どもの基本控除、国民年金4.75%と健康保険・雇用保険料を単純化）で計算しています。実際は扶養家族の数、4大保険料、住宅資金控除、標準税額控除の選択、既納付税額などで変わり、税額控除は決定税額の範囲内だけです。国税庁ホームタックスの年末調整プレビューと簡素化データで確認してください。"}}, {"@type": "Question", "name": "2027年から変わる制度を先に当てはめるとどれくらい違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年所得から家賃の税額控除の上限が1,400万に増え、青年（15〜34歳）は17%になり、公共交通40%の所得控除は廃止されます。一方、出産・養子控除は廃止され、子どもの税額控除の年齢は10歳以上になります。今回の2026年所得には適用されないため、この計算機も現行基準で計算します。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）", "item": "https://tkdhkclzk.github.io/web-tools/year-end-tax-calculator/ja/"}]}</script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V76NEQD7BP');
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>
+            <path d="M9 8h6M9 12h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">韓国年末調整 還付シミュレーター</span>
+          <span class="brand-tagline">Web Tools · 無料ツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語選択">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" lang="ja" hreflang="ja" aria-current="page">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ハブ</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト/ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料・登録不要・インストール不要・毎年更新の年末調整シミュレーター</p>
+        <h1>韓国年末調整 還付シミュレーター — 2026年所得（2027年申告）</h1>
+        <p class="hero-sub">韓国の総給与とカード使用額、年金貯蓄・IRP、家賃・医療費・教育費・子どもを入力すると、<strong>2026年所得（2027年1〜2月の年末調整）の節税・還付見込み</strong>をウォンで計算します。<strong>カード所得控除の最低使用額25%</strong>と決済手段別の控除率（クレジット15%・デビット・現金30%・伝統市場・公共交通40%）、<strong>年金貯蓄・IRP 900万ウォンの税額控除（16.5%・13.2%）</strong>、<strong>家賃17%・15%</strong>、<strong>医療費3%の壁</strong>、教育費・寄付金、子ども・出産・結婚の税額控除まで1ページで。例の値が入っているので開いてすぐ結果が出ます。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">所得と控除項目を入力してください</h2>
+          <div class="tax-year-bar">
+            <p class="tax-year-note"><strong id="tax-year-note">2026年所得・2027年申告基準</strong> · 毎年最新の税法に合わせて更新</p>
+            <select id="in-taxyear" class="tax-year-select" aria-label="対象年分" hidden></select>
+          </div>
+
+          <h3 class="sub-heading"><span class="sub-num">1</span>所得</h3>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="in-salary">総給与（年）</label>
+              <span class="inline-badge" id="rate-badge">年金 13.2%・家賃 15%</span>
+            </div>
+            <div class="input-unit">
+              <input id="in-salary" type="number" min="0" step="1000000" value="60000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="salary-chips" role="group" aria-label="総給与（年）">
+              <button type="button" class="chip" data-v="30000000">3,000万</button>
+              <button type="button" class="chip" data-v="40000000">4,000万</button>
+              <button type="button" class="chip" data-v="50000000">5,000万</button>
+              <button type="button" class="chip" data-v="55000000">5,500万（境界）</button>
+              <button type="button" class="chip" data-v="60000000">6,000万</button>
+              <button type="button" class="chip" data-v="70000000">7,000万</button>
+              <button type="button" class="chip" data-v="80000000">8,000万</button>
+              <button type="button" class="chip" data-v="100000000">1億</button>
+            </div>
+            <p class="field-help">総給与は年俸から非課税所得（食事代・育児手当など）を除いた課税対象の給与です。5,500万・7,000万・8,000万ウォンが控除率と限度の境界です。</p>
+          </div>
+
+          <h3 class="sub-heading"><span class="sub-num">2</span>カード・現金の使用額</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-credit">クレジットカード使用額（年）</label>
+            <div class="input-unit">
+              <input id="in-credit" type="number" min="0" step="100000" value="15600000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="credit-chips" role="group" aria-label="クレジットカード使用額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="10000000">1,000万</button>
+              <button type="button" class="chip" data-v="15000000">1,500万</button>
+              <button type="button" class="chip" data-v="20000000">2,000万</button>
+              <button type="button" class="chip" data-v="25000000">2,500万</button>
+            </div>
+            <p class="field-help">海外利用分、自動車購入、公共料金、保険料、マンション管理費は除きます。最低使用額（総給与の25%）はクレジットカード使用分から先に差し引かれます。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-debit">デビットカード・現金領収書の使用額（年）</label>
+            <div class="input-unit">
+              <input id="in-debit" type="number" min="0" step="100000" value="4800000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="debit-chips" role="group" aria-label="デビットカード・現金領収書の使用額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="3000000">300万</button>
+              <button type="button" class="chip" data-v="5000000">500万</button>
+              <button type="button" class="chip" data-v="8000000">800万</button>
+              <button type="button" class="chip" data-v="10000000">1,000万</button>
+            </div>
+            <p class="field-help">デビットカード、記名式プリペイドカード、現金領収書、簡易決済に連携した口座の使用分。控除率30%。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-market">伝統市場・公共交通の使用額（年）</label>
+            <div class="input-unit">
+              <input id="in-market" type="number" min="0" step="100000" value="2400000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="market-chips" role="group" aria-label="伝統市場・公共交通の使用額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="1000000">100万</button>
+              <button type="button" class="chip" data-v="2000000">200万</button>
+              <button type="button" class="chip" data-v="3000000">300万</button>
+              <button type="button" class="chip" data-v="4000000">400万</button>
+            </div>
+            <p class="field-help">伝統市場（40%）と公共交通（バス・地下鉄・タクシー・列車、40%）の合計。基本限度とは別に追加限度（年300万、総給与7,000万超は200万）まで控除されます。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-culture">文化スポーツ使用額（年）</label>
+            <div class="input-unit">
+              <input id="in-culture" type="number" min="0" step="100000" value="1200000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="culture-chips" role="group" aria-label="文化スポーツ使用額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="500000">50万</button>
+              <button type="button" class="chip" data-v="1000000">100万</button>
+              <button type="button" class="chip" data-v="2000000">200万</button>
+            </div>
+            <p class="field-help">書籍・新聞・観覧・博物館・美術館・映画・プール・ジム（30%）。総給与7,000万以下だけ別枠30%が適用され、超えると一般クレジットカード使用分（15%）に合算されます。</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-cardkids">カード限度に加算される子どもの数（20歳以下）</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-cardkids">
+              <label class="seg-opt"><input type="radio" name="cardkids" value="0"><span>なし</span></label>
+              <label class="seg-opt"><input type="radio" name="cardkids" value="1" checked><span>1人</span></label>
+              <label class="seg-opt"><input type="radio" name="cardkids" value="2"><span>2人以上</span></label>
+            </div>
+            <p class="field-help">2026年から20歳以下の子どもが1人なら基本限度＋50万、2人以上なら＋100万ウォン（総給与7,000万超は＋25万・＋50万）です。</p>
+          </div>
+
+          <h3 class="sub-heading"><span class="sub-num">3</span>税額控除の項目</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-pension">年金貯蓄の拠出額（年）</label>
+            <div class="input-unit">
+              <input id="in-pension" type="number" min="0" step="100000" value="4000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="pension-chips" role="group" aria-label="年金貯蓄の拠出額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="3000000">300万</button>
+              <button type="button" class="chip" data-v="4000000">400万</button>
+              <button type="button" class="chip" data-v="6000000">600万（限度）</button>
+            </div>
+            <p class="field-help">年金貯蓄単独の税額控除限度は年600万ウォンです。総給与5,500万以下は16.5%（国税15%＋地方1.5%）、超は13.2%です。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-irp">IRP 追加拠出額（年）</label>
+            <div class="input-unit">
+              <input id="in-irp" type="number" min="0" step="100000" value="2000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="irp-chips" role="group" aria-label="IRP 追加拠出額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="3000000">300万</button>
+              <button type="button" class="chip" data-v="6000000">600万</button>
+              <button type="button" class="chip" data-v="9000000">900万</button>
+            </div>
+            <p class="field-help">年金貯蓄と合わせて年900万ウォンまで税額控除されます。年金貯蓄600万を埋めたら IRP 300万で残りを埋めるのが一般的です。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-rent">家賃額（年）</label>
+            <div class="input-unit">
+              <input id="in-rent" type="number" min="0" step="100000" value="8400000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="rent-chips" role="group" aria-label="家賃額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="6000000">600万（月50万）</button>
+              <button type="button" class="chip" data-v="8400000">840万（月70万）</button>
+              <button type="button" class="chip" data-v="10000000">1,000万（限度）</button>
+            </div>
+            <p class="field-help">総給与8,000万以下の無住宅世帯主（要件を満たす配偶者を含む）。5,500万以下17%、超15%、年1,000万限度。賃貸契約書の住所と住民登録の住所が一致し、口座振替の証憑が必要です。</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-medtype">医療費の区分</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-medtype">
+              <label class="seg-opt"><input type="radio" name="medtype" value="general" checked><span>一般の扶養家族（年700万限度）</span></label>
+              <label class="seg-opt"><input type="radio" name="medtype" value="unlimited"><span>本人・6歳以下・65歳以上・障害者（限度なし）</span></label>
+            </div>
+            <p class="field-help">総給与の3%を超える医療費だけが控除対象です。実損保険金・自己負担上限の事後還付金は先に差し引きます。不妊治療は30%、未熟児・先天性異常は20%で別計算です。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-medical">医療費の支出額（年）</label>
+            <div class="input-unit">
+              <input id="in-medical" type="number" min="0" step="100000" value="2000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="medical-chips" role="group" aria-label="医療費の支出額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="1000000">100万</button>
+              <button type="button" class="chip" data-v="2000000">200万</button>
+              <button type="button" class="chip" data-v="3000000">300万</button>
+              <button type="button" class="chip" data-v="5000000">500万</button>
+            </div>
+            <p class="field-help">メガネ・コンタクトレンズ（1人50万）、産後ケア施設（出産1回200万）、補聴器・障害者補装具も医療費に含まれます。</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-edutype">教育費の区分</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-edutype">
+              <label class="seg-opt"><input type="radio" name="edutype" value="school" checked><span>就学前・小中高（1人300万）</span></label>
+              <label class="seg-opt"><input type="radio" name="edutype" value="college"><span>大学生（1人900万）</span></label>
+              <label class="seg-opt"><input type="radio" name="edutype" value="self"><span>本人・大学院（限度なし）</span></label>
+            </div>
+            <p class="field-help">控除率15%。2026年から9歳未満または小学2年生以下の子どもの芸術・体育塾の受講料も300万の範囲で控除され、大学生の子どもの所得要件は廃止されました。扶養家族の大学院生は除きます。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-education">教育費の支出額（年）</label>
+            <div class="input-unit">
+              <input id="in-education" type="number" min="0" step="100000" value="3000000" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="education-chips" role="group" aria-label="教育費の支出額（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="1000000">100万</button>
+              <button type="button" class="chip" data-v="3000000">300万</button>
+              <button type="button" class="chip" data-v="5000000">500万</button>
+              <button type="button" class="chip" data-v="9000000">900万</button>
+            </div>
+            <p class="field-help">限度は上で選んだ区分に従います。中高生の制服（年50万）、現場体験学習費（年30万）、大学の入学選考料・大学修学能力試験の受験料も含まれます。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-donation">寄付金（年）</label>
+            <div class="input-unit">
+              <input id="in-donation" type="number" min="0" step="100000" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">ウォン</span>
+            </div>
+            <div class="chips" id="donation-chips" role="group" aria-label="寄付金（年）">
+              <button type="button" class="chip" data-v="0">0</button>
+              <button type="button" class="chip" data-v="1000000">100万</button>
+              <button type="button" class="chip" data-v="5000000">500万</button>
+              <button type="button" class="chip" data-v="10000000">1,000万</button>
+              <button type="button" class="chip" data-v="20000000">2,000万</button>
+            </div>
+            <p class="field-help">適格な寄付金領収書が基準です。1,000万まで15%、超は30%の税額控除。所得金額の30%（宗教団体は別）の限度で実際の控除額は減ることがあります。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-childcredit">子どもの税額控除の対象人数（9歳以上）</label>
+            <div class="input-unit">
+              <input id="in-childcredit" type="number" min="0" max="10" step="1" value="1" inputmode="numeric" autocomplete="off">
+              <span class="unit">人</span>
+            </div>
+            <div class="chips" id="childcredit-chips" role="group" aria-label="子どもの税額控除の対象人数（9歳以上）">
+              <button type="button" class="chip" data-v="0">0人</button>
+              <button type="button" class="chip" data-v="1">1人</button>
+              <button type="button" class="chip" data-v="2">2人</button>
+              <button type="button" class="chip" data-v="3">3人</button>
+            </div>
+            <p class="field-help">2026年所得は9歳以上（2017年生まれを除く、2016年12月31日以前の出生）の基本控除対象の子ども・孫が対象です。1人25万、2人55万、3人以上は55万＋1人あたり40万ウォン。</p>
+          </div>
+
+          <h3 class="sub-heading"><span class="sub-num">4</span>家族・ライフイベント</h3>
+
+          <div class="field">
+            <span class="field-label" id="lbl-birth">2026年の出産・養子</span>
+            <div class="seg seg-4" role="radiogroup" aria-labelledby="lbl-birth">
+              <label class="seg-opt"><input type="radio" name="birth" value="none" checked><span>なし</span></label>
+              <label class="seg-opt"><input type="radio" name="birth" value="first"><span>第1子 30万</span></label>
+              <label class="seg-opt"><input type="radio" name="birth" value="second"><span>第2子 50万</span></label>
+              <label class="seg-opt"><input type="radio" name="birth" value="third"><span>第3子以降 70万</span></label>
+            </div>
+            <p class="field-help">2026年12月31日までに出生・養子届を出した子どもが対象です。2027年の出生からこの税額控除は廃止されます。</p>
+          </div>
+          <div class="field">
+            <label class="opt-check" for="in-marriage">
+              <input type="checkbox" id="in-marriage">
+              <span class="opt-text"><strong>2026年に婚姻届を出した（1人50万ウォン）</strong><em>2024〜2026年の婚姻届、生涯1回。12月31日受付分まで2026年所得です。配偶者もそれぞれ受け取れます。</em></span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">リセット</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">計算結果</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn" id="btn-link">共有リンクをコピー</button>
+          </div>
+          <p class="result-hint">入力した値はこのブラウザにだけ保存され、サーバーには送信されません。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">節税シナリオの比較</h2>
+            <p class="section-sub">いまの入力、カード配分の最適化、年金貯蓄・IRP を900万まで埋める、どちらも合わせる場合を同じ条件で比べます。</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-cardchart">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-cardchart">カード所得控除の黄金比率 — 同じ使用額で、もっと戻る</h2>
+            <p class="section-sub">クレジットカードは最低使用額（総給与の25%）を埋めるためだけに使い、残りは控除率の高い伝統市場・公共交通（40%）やデビット・現金領収書（30%）で払うのが黄金比率です。</p>
+          </div>
+        </div>
+        <div class="card table-card" id="card-chart-body"></div>
+        <p class="field-help chart-note">棒グラフは同じ総使用額を配分し直したときのカード所得控除額を比べています。赤い点線が最低使用額（総給与の25%）で、その左側は控除が0ウォンになる範囲です。限度（基本＋追加）を超える使用額は控除が増えません。</p>
+      </section>
+
+      <section class="section" aria-labelledby="h-table">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-table">総給与帯別の節税・還付の目安</h2>
+            <p class="section-sub">ほかの入力はそのままで総給与だけを変え、控除率・壁・限度・還付額がどう変わるかを比べます。</p>
+          </div>
+        </div>
+        <div class="card table-card" id="tax-table-wrap"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">2026年所得の韓国年末調整（연말정산）の計算方法</h2>
+          <p class="guide-lead">勤務先が<strong>2027年1〜2月</strong>に行う年末調整は、<strong>2026年1〜12月の所得</strong>を精算する「2026年所得（귀속）」です。2026年12月22日に公布された改正（家賃控除の上限1,400万ウォン、公共交通40%所得控除の廃止、出産・養子控除の廃止など）は<strong>2027年所得</strong>（2028年初の年末調整）から適用されるため、この計算機には含めていません。以下は2026年所得に適用される現行ルールです。</p>
+          <ol class="guide-steps">
+            <li><strong>カード所得控除</strong> — クレジット・デビット・現金領収書・伝統市場・公共交通・文化スポーツの年間使用合計が総給与の25%（最低使用額）を超えたとき、超えた分にクレジットカード15%、デビット・現金領収書30%、文化スポーツ30%（総給与7,000万以下限定）、伝統市場・公共交通40%を掛けます。その後、基本限度と追加限度で頭打ちになります。最低使用額は最も率の低いクレジットカード使用分から差し引かれます。</li>
+            <li><strong>カード節税額</strong> = カード所得控除 × 推定限界税率 × 1.1（地方所得税10%込み）。所得控除は課税標準を下げるので、自分の税率区分の分だけ税が減ります。</li>
+            <li><strong>年金貯蓄・IRP の税額控除</strong> = [min(年金貯蓄, 600万ウォン) + min(IRP, 900万ウォン − 年金貯蓄の控除対象)] × 16.5%（総給与5,500万以下）または13.2%（超）。国税15%・12%＋地方所得税1.5%・1.2%です。</li>
+            <li><strong>家賃の税額控除</strong> = min(年間家賃, 1,000万ウォン) × 17%（総給与5,500万以下）または15%（5,500万超〜8,000万以下）。総給与8,000万超は対象外です。</li>
+            <li><strong>医療費の税額控除</strong> = (医療費 − 総給与の3%) × 15%。一般の扶養家族は年700万ウォン限度、本人・6歳以下・65歳以上・障害者は限度なし。不妊治療は30%、未熟児・先天性異常は20%で別計算です。</li>
+            <li><strong>教育費・寄付金の税額控除</strong> = 教育費15%（就学前・小中高は1人年300万、大学生は1人年900万、本人・大学院は限度なし）＋ 寄付金15%（1,000万超の部分は30%）。</li>
+            <li><strong>子ども・出産・結婚の税額控除</strong> = 子ども（2026年所得は9歳以上：1人25万・2人55万・3人以上は55万＋2人超1人あたり40万）＋ 出産・養子（2026年：第1子30万・第2子50万・第3子以降70万）＋ 結婚（2026年婚姻届、1人50万）。</li>
+            <li><strong>控除の上限</strong> — 税額控除はその年の算出税額から勤労所得税額控除を引いた額（推定）の範囲内だけです。合計が超える場合は上限までしか反映しません。</li>
+          </ol>
+
+          <div class="guide-example"><strong>計算例1 — 総給与5,000万ウォン、クレジット1,500万・デビット500万・伝統市場100万・公共交通100万・文化スポーツ50万</strong><br>最低使用額は1,250万ウォンで、クレジット使用分（1,500万）がこれを超えるため、最低使用額はすべて15%で差し引かれます。控除前の金額は 1,500万×15% ＋ 500万×30% ＋ 100万×40% ＋ 100万×40% ＋ 50万×30% = 470万ウォン。ここから 1,250万×15% = 187.5万を引いた<strong>282.5万ウォン</strong>が控除されます。子どものいない基本限度300万以内なので全額が認められ、限界税率15%で<strong>約46.6万ウォン</strong>の節税です。</div>
+          <div class="guide-example"><strong>計算例2 — 年金貯蓄600万＋IRP 300万、総給与4,800万ウォン</strong><br>合計900万ウォンの全額が控除対象です。900万 × 16.5% = <strong>148.5万ウォン</strong>（国税135万＋地方13.5万）が戻ります。総給与6,000万（13.2%）なら 900万 × 13.2% = <strong>118.8万ウォン</strong>です。</div>
+          <div class="guide-example"><strong>計算例3 — 年間家賃840万ウォン（月70万）、総給与5,000万ウォン</strong><br>総給与5,500万以下なので17%です。840万 × 17% = 142.8万（国税）＋ 地方所得税14.28万 = <strong>約157.1万ウォン</strong>。1,000万まで埋めれば最大187万ウォンです。総給与5,500万〜8,000万の区間は15%で最大165万ウォンです。</div>
+
+          <h3>2026年所得から変わった点</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>項目</th><th>2026年所得（今回の年末調整）</th></tr></thead>
+              <tbody>
+<tr><th>週末夫婦の家賃控除</th><td>仕事で住所が異なる無住宅の共働き週末夫婦は、世帯主と配偶者がそれぞれ家賃の税額控除を受けられます。夫婦合計で年1,000万ウォン限度、総給与8,000万以下、控除率15%または17%。</td></tr>
+<tr><th>多子世帯の対象住宅</th><td>基本控除対象の子どもなどが3人以上なら、対象住宅の面積基準が国民住宅規模（85㎡）以下から住居専用面積100㎡以下に広がります（基準時価4億ウォン以下の住宅はそのまま）。</td></tr>
+<tr><th>保育手当の非課税</th><td>労働者1人あたり月20万ウォンから、6歳以下の子ども1人あたり月20万ウォンに。子ども2人なら月40万（年480万）まで非課税です。</td></tr>
+<tr><th>教育費の税額控除</th><td>年末時点で9歳未満または小学2年生以下の子どもの芸術塾（音楽・美術・ダンス）と体育施設の受講料も、1人年300万限度のなかで15%控除。大学生の子どもの所得要件は廃止され、アルバイト収入があっても親が授業料を控除できます。</td></tr>
+<tr><th>カード所得控除の限度加算</th><td>総給与7,000万以下：子どもなし300万・1人350万・2人以上400万ウォン。7,000万超：250万・275万・300万ウォン。限度を上げられる子どもは20歳以下の直系卑属です。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">出典：韓国国税庁プレスリリース（2026年12月16日）／所得税法§59の2改正（2026年4月21日公布）：子どもの税額控除の年齢が8歳以上から13歳以上に変わり、経過規定により2026年所得は<strong>9歳以上（2017年生まれを除く、2016年12月31日以前の出生）</strong>が対象です。年末調整簡素化サービスは2027年1月15日開設予定です。</p>
+
+          <h3>2027年所得（2028年初の年末調整）から変わる点 — 今回は未反映</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>制度</th><th>2026年所得（現行）</th><th>2027年所得から</th></tr></thead>
+              <tbody>
+<tr><th>家賃控除の上限</th><td>年1,000万ウォン</td><td>年1,400万ウォン、青年（15〜34歳）は17%優遇（2027〜2029年の支払分）</td></tr>
+<tr><th>公共交通の所得控除</th><td>公共交通利用分40%を別枠控除</td><td>40%の別枠控除を廃止（決済手段別の15%・30%に吸収）</td></tr>
+<tr><th>出産・養子・結婚の税額控除</th><td>出産・養子30・50・70万、結婚1人50万</td><td>出産・養子の税額控除を廃止（2027年1月1日以降の出生・養子から）、結婚控除は終了（2026年12月31日までの婚姻届分）</td></tr>
+<tr><th>子どもの税額控除の年齢</th><td>9歳以上</td><td>10歳以上</td></tr>
+<tr><th>扶養家族の所得要件</th><td>所得金額100万・総給与500万以下</td><td>所得金額300万・総給与750万以下</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">2026年12月22日に公布された所得税法（法律第22151号）・租税特例制限法（法律第22152号）の改正は、ほとんどが2027年1月1日以降の所得・支払・使用分から適用されます。2027年1〜2月の今回の年末調整は従来どおり（家賃限度1,000万、公共交通40%、出産・養子控除など）です。</p>
+
+          <h3>決済手段別の控除率・限度</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>区分</th><th>控除率</th><th>基本限度</th><th>追加限度</th></tr></thead>
+              <tbody>
+<tr><th>クレジットカード</th><td>15%</td><td rowspan="4">総給与7,000万以下：300万ウォン<br>（子ども1人350万・2人以上400万）<br>7,000万超：250万ウォン<br>（1人275万・2人以上300万）</td><td rowspan="4">伝統市場・公共交通（＋文化スポーツ、7,000万以下）<br>7,000万以下：年300万ウォン<br>7,000万超：年200万ウォン</td></tr>
+<tr><th>デビット・現金領収書</th><td>30%</td></tr>
+<tr><th>文化スポーツ（書籍・観覧・映画・プール・ジム）</th><td>30%（総給与7,000万以下限定）</td></tr>
+<tr><th>伝統市場・公共交通</th><td>40%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">最低使用額は総給与の25%で、クレジットカード使用分 → デビット・現金領収書（＋文化スポーツ）→ 伝統市場・公共交通の順に差し引きます。自動車購入、公共料金、マンション管理費、保険料、商品券、海外利用分は使用額に含みません。</p>
+
+          <h3>還付を最大化するチェックリスト</h3>
+          <ul>
+            <li><strong>12月31日までに年金貯蓄・IRP を拠出</strong> — その年に払った分だけが控除対象です。年金貯蓄600万 → IRP 300万の順で900万の限度を埋めます。</li>
+            <li><strong>クレジットカードは最低使用額（総給与25%）まで</strong> — それを超える支出は伝統市場・公共交通（40%）やデビット・現金領収書（30%）で払います。</li>
+            <li><strong>子どもの人数でカード限度が上がる</strong> — 20歳以下の子ども1人で50万（総給与7,000万超は25万）ウォン増えます。申告書に漏れなく記載しましょう。</li>
+            <li><strong>家賃は1,000万まで、5,500万の境界に注意</strong> — 総給与5,500万以下は17%、5,500万超〜8,000万以下は15%。契約書の住所と住民登録の住所が一致し、口座振替の証憑が必要です。</li>
+            <li><strong>医療費は3%の壁を越える</strong> — 家族の医療費、メガネ・コンタクト（1人50万）、産後ケア施設（1回200万）を1人に集めて壁を越えましょう。実損保険金は先に差し引きます。</li>
+            <li><strong>教育費は塾の領収書まで</strong> — 簡素化サービスに出ない芸術・体育塾の受講料、制服（年50万）、現場体験学習費（年30万）は教育費納入証明書で控除できます。</li>
+            <li><strong>大学生の授業料は所得と無関係</strong> — 2026年から子どもの所得要件が廃止され、アルバイトをしていても親が1人年900万限度で控除できます（扶養控除は別の要件）。</li>
+            <li><strong>子どもの税額控除は9歳以上だけ</strong> — 2026年所得は2016年12月31日以前に生まれた子どもが対象です。2017年生まれは9歳でも除外されます。共働きは子どもを片方にまとめて扶養控除を受けると2人55万（1人ずつ分けると50万）になります。</li>
+            <li><strong>2026年の出産・結婚は最後のチャンス</strong> — 2026年に出生・養子届を出した子ども（30・50・70万）と2026年12月31日までの婚姻届（1人50万）は2027年1〜2月の年末調整で受け取れます。2027年以降は廃止です。</li>
+            <li><strong>寄付金領収書・現金領収書の登録</strong> — 適格な寄付金領収書がないと15%（1,000万超は30%）の控除は受けられません。現金領収書は所得控除の登録が必要です。</li>
+          </ul>
+
+          <h3>よくある間違い</h3>
+          <ul>
+            <li>年金貯蓄にだけ900万を入れて600万しか控除されない（超過300万は対象外）</li>
+            <li>総給与5,500万の境界で年金・家賃の控除率を間違える</li>
+            <li>クレジットカードだけで最低使用額を越えた後もクレジットカードで払い続ける</li>
+            <li>医療費が総給与の3%を超えず、控除が0ウォンになる</li>
+            <li>家賃控除で転入届をしておらず、契約書の住所と住民登録が違う</li>
+            <li>税額控除を決定税額と関係なく全額還付されると計算する（決定税額の範囲内だけ）</li>
+            <li>2027年改正（家賃1,400万、公共交通40%廃止など）を2026年所得に先に当てはめる</li>
+          </ul>
+
+          <h3>公式の確認先</h3>
+          <ul>
+            <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=6645" target="_blank" rel="noopener noreferrer">韓国国税庁 年末調整総合案内 — 家賃額の税額控除</a></li>
+            <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874&amp;mi=2304" target="_blank" rel="noopener noreferrer">韓国国税庁 年末調整総合案内 — 特別税額控除（医療費・教育費・寄付金）</a></li>
+            <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=012602&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">国家法令情報センター — 租税特例制限法 第126条の2（クレジットカード等の所得控除）</a></li>
+            <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20260101&amp;joNo=009502&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">国家法令情報センター — 租税特例制限法 第95条の2（家賃額の税額控除、2026年1月1日施行）</a></li>
+            <li><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=ce0344d3cb634f0eddb7a05cff652894" target="_blank" rel="noopener noreferrer">韓国国税庁 プレスリリース（2026年12月16日）</a></li>
+            <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=24001131" target="_blank" rel="noopener noreferrer">国民年金公団 — 2026年 4大保険料率（国民年金9.5%、労働者4.75%）</a></li>
+          </ul>
+          <p class="guide-more">関連計算機: <a href="../../isa-pension-tax-calculator/ja/">新NISA・iDeCo 節税シミュレーター</a> · <a href="../../us-stock-tax-calculator/ja/">米国株 譲渡所得税・損益通算 計算ツール</a> · <a href="../../compound-growth-calculator/ja/">複利・積立投資シミュレーター</a> · <a href="../../dsr-mortgage-calculator/ja/">DSR・住宅ローン借入限度 計算機</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">一緒に使いたい無料ツール</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ハブ</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール集</strong>
+            <span class="related-desc">この年末調整シミュレーターを含む全ツールを1か所に。登録・インストール不要で、新しいツールが毎日追加されます。</span>
+            <span class="related-cta">ツール一覧へ →</span>
+          </a>
+          <a class="related-card" href="../../isa-pension-tax-calculator/ja/">
+            <span class="related-tag">節税</span>
+            <strong>新NISA・iDeCo 節税シミュレーター</strong>
+            <span class="related-desc">iDeCo の掛金所得控除と運用益非課税、新NISA の非課税メリットを特定口座と比較します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../us-stock-tax-calculator/ja/">
+            <span class="related-tag">税金・譲渡益</span>
+            <strong>米国株 譲渡所得税・損益通算 計算ツール</strong>
+            <span class="related-desc">銘柄ごとの損益を通算し、手数料・為替を反映した譲渡所得税20.315%の目安を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/ja/">
+            <span class="related-tag">複利・投資</span>
+            <strong>複利・積立投資シミュレーター</strong>
+            <span class="related-desc">初期投資額・毎月積立・年利回りから5・10・20・30年後の資産を試算します。</span>
+            <span class="related-cta">シミュレーターを開く →</span>
+          </a>
+          <a class="related-card" href="../../dsr-mortgage-calculator/ja/">
+            <span class="related-tag">ローン・限度</span>
+            <strong>DSR・住宅ローン借入限度 計算機</strong>
+            <span class="related-desc">年収・金利・既存ローンからストレス DSR 基準の最大借入額と月返済額を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>2027年1〜2月の年末調整はどの年の税法が適用されますか？</summary>
+            <div class="faq-a"><p>2026年1〜12月の所得を精算する2026年所得なので、2026年所得の現行法が適用されます。2026年12月22日に公布された改正（家賃限度1,400万、公共交通40%所得控除の廃止、出産・養子控除の廃止、子どもの税額控除10歳以上など）は2027年所得（2028年初の年末調整）から適用され、今回には入りません。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>カード所得控除の最低使用額25%はどう適用されますか？</summary>
+            <div class="faq-a"><p>クレジット・デビット・現金領収書・伝統市場・公共交通・文化スポーツの使用合計が総給与の25%を超える必要があり、超えた分にだけ控除率が付きます。最低使用額はクレジットカード15% → デビット・現金（＋文化スポーツ）30% → 伝統市場・公共交通40%の順に差し引かれるので、クレジットカードで壁を埋めて残りを他の手段で払うのが有利です。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>カード所得控除の限度はいくらですか？</summary>
+            <div class="faq-a"><p>基本限度は総給与7,000万以下300万ウォン、超250万ウォンです。2026年から20歳以下の子どもが1人なら350万・275万、2人以上なら400万・300万ウォンに上がります。基本限度を超えた伝統市場・公共交通（7,000万以下は文化スポーツも）の控除分は、追加限度（7,000万以下300万、超200万ウォン）までさらに控除されます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>年金貯蓄・IRP の税額控除はいくらまでですか？</summary>
+            <div class="faq-a"><p>年金貯蓄は年600万ウォン、IRP と合わせて年900万ウォンまでが税額控除の対象です。総給与5,500万以下（総合所得金額4,500万以下）は16.5%、超は13.2%（地方所得税込み）で、それぞれ最大148.5万ウォン、118.8万ウォンが戻ります。税額控除は決定税額の範囲内だけです。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>家賃の税額控除の限度と控除率は？</summary>
+            <div class="faq-a"><p>総給与8,000万以下の無住宅世帯主（要件を満たす配偶者を含む）が、国民住宅規模以下または基準時価4億ウォン以下の住宅に払った家賃が対象です。年1,000万ウォン限度で、総給与5,500万以下17%、5,500万超〜8,000万以下15%です。2026年所得から住所の異なる共働き週末夫婦はそれぞれ控除でき（夫婦合計1,000万限度）、子どもが3人以上の世帯は住宅面積基準が100㎡に広がりました。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>医療費の3%の壁はどう計算しますか？</summary>
+            <div class="faq-a"><p>総給与の3%を超える医療費にだけ15%（地方所得税込み16.5%）が適用されます。一般の扶養家族は年700万限度、本人・6歳以下・65歳以上・障害者の医療費は限度がありません。不妊治療費は30%、未熟児・先天性異常の医療費は20%です。実損保険金で補填された額は先に差し引きます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>子どもの税額控除は何歳から受けられますか？</summary>
+            <div class="faq-a"><p>2026年所得は9歳以上の子ども・孫が対象です。改正法は13歳以上に変えつつ経過規定で2026年9歳、2027年10歳、2028年11歳、2029年12歳と段階的に上げますが、2017年生まれはこの経過規定から除かれ、2026年所得には入りません。金額は1人25万、2人55万、3人以上は55万＋1人あたり40万ウォンです。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>出産・養子控除と結婚控除は2026年が最後ですか？</summary>
+            <div class="faq-a"><p>はい。2026年に出生・養子届を出した子どもは第1子30万、第2子50万、第3子以降70万ウォンを2027年1〜2月の年末調整で受けます。2024〜2026年の婚姻届は1人50万ウォン（生涯1回、配偶者それぞれ）を2026年所得で受けます。2027年1月1日以降の出生・養子から出産・養子控除は廃止され、結婚控除は2026年12月31日までの婚姻届分で終わりです。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>この計算機の還付見込みが実際と違うのはなぜですか？</summary>
+            <div class="faq-a"><p>計算機は総給与から推定した課税標準・限界税率（勤労所得控除、本人・子どもの基本控除、国民年金4.75%と健康保険・雇用保険料を単純化）で計算しています。実際は扶養家族の数、4大保険料、住宅資金控除、標準税額控除の選択、既納付税額などで変わり、税額控除は決定税額の範囲内だけです。国税庁ホームタックスの年末調整プレビューと簡素化データで確認してください。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>2027年から変わる制度を先に当てはめるとどれくらい違いますか？</summary>
+            <div class="faq-a"><p>2027年所得から家賃の税額控除の上限が1,400万に増え、青年（15〜34歳）は17%になり、公共交通40%の所得控除は廃止されます。一方、出産・養子控除は廃止され、子どもの税額控除の年齢は10歳以上になります。今回の2026年所得には適用されないため、この計算機も現行基準で計算します。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提と基準</h2>
+        <ul>
+          <li>2026年所得（2027年1〜2月の年末調整）に適用される現行税法を基準にしています。2026年12月22日に公布された改正のうち、2027年1月1日以降の所得・支払・使用分から適用される条項（家賃限度1,400万、公共交通40%廃止、出産・養子控除廃止、扶養家族の所得要件緩和など）は反映していません。</li>
+          <li>カード所得控除は総給与の25%を最低使用額とし、租税特例制限法第126条の2第2項の算式どおりクレジットカード → デビット・現金領収書（＋文化スポーツ）→ 伝統市場・公共交通の順に差し引いた後、基本限度（子どもの人数加算）と追加限度（7,000万以下300万・超200万ウォン）を適用します。総給与7,000万超は文化スポーツ使用額が一般クレジットカード使用分（15%）に合算されます。</li>
+          <li>課税標準の推定：総給与 − 勤労所得控除（所得税法第47条）− 基本控除（本人150万＋子どもの税額控除対象・出産の子ども1人あたり150万ウォン）− 国民年金（基準所得月額上限659万、労働者4.75%）− 健康保険・長期療養・雇用保険料（給与の4.0674%＋0.9%）− カード所得控除。この推定課税標準の税率区分を限界税率として使います。</li>
+          <li>限界税率の区分（2026年）：1,400万以下6%・5,000万以下15%・8,800万以下24%・1.5億以下35%・3億以下38%・5億以下40%・10億以下42%・超45%。</li>
+          <li>カード所得控除の節税額 = カード所得控除 × 限界税率 × 1.1（地方所得税10%）。税額控除は国税基準の控除額に地方所得税10%を足して1.1倍で反映します：年金貯蓄・IRP 15%・12%（＋地方1.5%・1.2%）、家賃17%・15%、医療費・教育費・寄付金15%（寄付金の1,000万超分は30%）。</li>
+          <li>税額控除は算出税額から勤労所得税額控除（算出税額130万以下55%、超は71.5万＋超過分30%、総給与別限度74万〜20万）を引いた額を推定限度とし、合計が超える場合は限度までしか反映しません。標準税額控除（13万）、保障性保険料、住宅資金控除、寄付金の種類別所得限度、不妊治療・未熟児などの優遇控除率は単純化のため除いています。</li>
+          <li>医療費の控除対象 = （医療費 − 総給与の3%）。一般の扶養家族は年700万、本人などは限度なしで計算します。実際は一般の扶養家族の医療費から先に3%を引き、不足分を本人などの医療費から引きます。</li>
+          <li>寄付金は適格な寄付金領収書を前提に1,000万まで15%、超は30%で計算し、所得金額の30%（宗教団体は別）の限度は反映していません。</li>
+          <li>家賃の税額控除は総給与8,000万超は0、5,500万以下17%、超15%、年1,000万限度で計算します。住宅要件（国民住宅規模以下または基準時価4億以下、子ども3人以上は100㎡以下）、無住宅世帯主、住所一致、支払証憑は別に確認が必要です。</li>
+          <li>この計算機は参考用の試算であり、実際の税額・還付額と異なることがあります。税額控除は決定税額の範囲内だけに適用され、実際の還付額は既納付税額（源泉徴収）と会社の年末調整の結果で変わります。実際の申告・確定還付額は国税庁ホームタックスと年末調整簡素化サービスで確認してください。</li>
+          <li>入力値はサーバーに送信されず、このブラウザ（localStorage）と共有リンクにだけ保存されます。</li>
+        </ul>
+      </section>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">あわせて読みたい記事</h2>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../blog/posts/isa-pension-tax-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">iDeCo 月23,000円＋新NISAで20年、約547万円お得</span><span class="wt-related-desc">iDeCoと新NISA、どちらも始めているけれど「結局いくらお得なのか」を数字で見たことはありますか？ iDeCoの 掛金所得控除と運用益非課税 、新NISAの 非課税メリット…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/dsr-mortgage-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">年収600万円で住宅ローンはいくら？返済負担率35%・ストレス金利1.0%で計算</span><span class="wt-related-desc">年収600万円で住宅ローンはいくら借りられるのでしょうか？ 年収・返済負担率の上限（30%・35%など）・既存ローン・金利・ストレス金利・借入期間を入れると、…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/us-stock-tax-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">米国株で利益70万円・損失15万円なら税金はいくら？損益通算と税率20.315%をやさしく計算</span><span class="wt-related-desc">米国株やETFを売却したときの税金、ちゃんと計算できていますか？ 上場株式等の譲渡益は 損益通算 → 必要経費（手数料）控除 → 税率20.315%（所得税15% +…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">この計算機は参考用の試算であり、実際の税額・還付額は決定税額、既納付税額、扶養家族・控除の要件、法令改正によって変わります。実際の申告・確定還付額は国税庁ホームタックスと会社の年末調整の結果を確認してください。</p>
+      <p class="footer-meta">© 2026 Web Tools · クッキー・追跡なし · すべての計算はブラウザで実行されます。</p>
+      <nav class="footer-links" aria-label="サイト案内">
+        <a href="../../about/ja/">紹介</a>
+        <a href="../../privacy/ja/">プライバシーポリシー</a>
+        <a href="../../contact/ja/">お問い合わせ</a>
+        <a href="../../disclaimer/ja/">免責事項</a>
+      </nav>
+      <!-- sns-follow -->
+      <nav class="footer-social" aria-label="ヒナインサイトの Instagram・Threads・YouTube をフォロー">
+        <span class="footer-social-label">フォロー</span>
+        <a href="https://www.instagram.com/hina.insight.kr/" target="_blank" rel="noopener noreferrer">Instagram @hina.insight.kr</a>
+        <a href="https://www.threads.com/@hina.insight.kr" target="_blank" rel="noopener noreferrer">Threads @hina.insight.kr</a>
+        <a href="https://www.youtube.com/channel/UCqks2Mokh5zv0R060r8q3TA" target="_blank" rel="noopener noreferrer">YouTube @히나의하루</a>
+        <a href="https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw" target="_blank" rel="noopener noreferrer">YouTube @히나인사이트</a>
+      </nav>
+      <!-- /sns-follow -->
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=2" defer></script>
+</body>
+</html>
