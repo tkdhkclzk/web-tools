@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans",sans-serif}.t{font-size:52px;font-weight:700;fill:#0f172a}.l{font-size:36px;fill:#475569}.v{font-size:40px;font-weight:700}.f{font-size:32px;fill:#64748b}</style>
+<text x="75" y="105" class="t">Average cost vs break-even after</text>
+<text x="75" y="173" class="t">averaging down</text>
+<line x1="470" y1="286" x2="470" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="648" y1="286" x2="648" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="825" y1="286" x2="825" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1002" y1="286" x2="1002" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1180" y1="286" x2="1180" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="470" y1="286" x2="470" y2="745" stroke="#94a3b8" stroke-width="3"/>
+<text x="442" y="363" text-anchor="end" class="l">First price</text>
+<rect x="470" y="332" width="710" height="86" rx="8" fill="#2563eb"/>
+<text x="1202" y="389" class="v" fill="#2563eb">$185</text>
+<text x="442" y="511" text-anchor="end" class="l">Average cost</text>
+<rect x="470" y="480" width="664" height="86" rx="8" fill="#0d9488"/>
+<text x="1156" y="537" class="v" fill="#0d9488">$173.00</text>
+<text x="442" y="659" text-anchor="end" class="l">Break-even</text>
+<rect x="470" y="628" width="664" height="86" rx="8" fill="#d97706"/>
+<text x="1156" y="685" class="v" fill="#d97706">$173.03</text>
+<text x="75" y="825" class="f">10 shares at $185 + 15 shares at $165 · Hina Insight</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans",sans-serif}.t{font-size:52px;font-weight:700;fill:#0f172a}.l{font-size:36px;fill:#475569}.v{font-size:40px;font-weight:700}.f{font-size:32px;fill:#64748b}</style>
+<text x="75" y="105" class="t">$10,000 at 9% a year: growth by</text>
+<text x="75" y="173" class="t">horizon</text>
+<line x1="470" y1="286" x2="470" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="648" y1="286" x2="648" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="825" y1="286" x2="825" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1002" y1="286" x2="1002" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1180" y1="286" x2="1180" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="470" y1="286" x2="470" y2="745" stroke="#94a3b8" stroke-width="3"/>
+<text x="442" y="344" text-anchor="end" class="l">After 5 years</text>
+<rect x="470" y="324" width="75" height="64" rx="8" fill="#2563eb"/>
+<text x="567" y="370" class="v" fill="#2563eb">$15,657</text>
+<text x="442" y="456" text-anchor="end" class="l">After 10 years</text>
+<rect x="470" y="435" width="118" height="64" rx="8" fill="#0d9488"/>
+<text x="610" y="482" class="v" fill="#0d9488">$24,514</text>
+<text x="442" y="566" text-anchor="end" class="l">After 20 years</text>
+<rect x="470" y="546" width="290" height="64" rx="8" fill="#d97706"/>
+<text x="782" y="592" class="v" fill="#d97706">$60,092</text>
+<text x="442" y="678" text-anchor="end" class="l">After 30 years</text>
+<rect x="470" y="657" width="710" height="64" rx="8" fill="#64748b"/>
+<text x="1202" y="704" class="v" fill="#64748b">$147,306</text>
+<text x="75" y="825" class="f">No monthly contribution · monthly compounding ·</text>
+<text x="75" y="869" class="f">before tax and inflation · Hina Insight</text>
+</svg>

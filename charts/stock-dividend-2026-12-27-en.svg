@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans",sans-serif}.t{font-size:52px;font-weight:700;fill:#0f172a}.l{font-size:36px;fill:#475569}.v{font-size:40px;font-weight:700}.f{font-size:32px;fill:#64748b}</style>
+<text x="75" y="105" class="t">Capital needed for $1,000 a month</text>
+<text x="75" y="173" class="t">in dividends</text>
+<line x1="470" y1="286" x2="470" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="648" y1="286" x2="648" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="825" y1="286" x2="825" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1002" y1="286" x2="1002" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1180" y1="286" x2="1180" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="470" y1="286" x2="470" y2="745" stroke="#94a3b8" stroke-width="3"/>
+<text x="442" y="339" text-anchor="end" class="l">5% yield ·</text>
+<text x="442" y="387" text-anchor="end" class="l">pre-tax</text>
+<rect x="470" y="332" width="362" height="86" rx="8" fill="#2563eb"/>
+<text x="854" y="389" class="v" fill="#2563eb">$240,000</text>
+<text x="442" y="487" text-anchor="end" class="l">3% yield ·</text>
+<text x="442" y="535" text-anchor="end" class="l">pre-tax</text>
+<rect x="470" y="480" width="604" height="86" rx="8" fill="#0d9488"/>
+<text x="1096" y="537" class="v" fill="#0d9488">$400,000</text>
+<text x="442" y="635" text-anchor="end" class="l">3% yield · after</text>
+<text x="442" y="683" text-anchor="end" class="l">tax</text>
+<rect x="470" y="628" width="710" height="86" rx="8" fill="#d97706"/>
+<text x="1202" y="685" class="v" fill="#d97706">$470,588</text>
+<text x="75" y="825" class="f">Pre-tax capital by yield, and after-tax at a 15% tax</text>
+<text x="75" y="869" class="f">assumption · Hina Insight</text>
+</svg>

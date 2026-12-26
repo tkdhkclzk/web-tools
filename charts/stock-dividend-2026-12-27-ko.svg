@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans",sans-serif}.t{font-size:52px;font-weight:700;fill:#0f172a}.l{font-size:36px;fill:#475569}.v{font-size:40px;font-weight:700}.f{font-size:32px;fill:#64748b}</style>
+<text x="75" y="105" class="t">월 100만 원 배당에 필요한 투자금</text>
+<line x1="470" y1="285" x2="470" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="648" y1="285" x2="648" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="825" y1="285" x2="825" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1002" y1="285" x2="1002" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="1180" y1="285" x2="1180" y2="745" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="470" y1="285" x2="470" y2="745" stroke="#94a3b8" stroke-width="3"/>
+<text x="442" y="362" text-anchor="end" class="l">수익률 5% · 세전</text>
+<rect x="470" y="331" width="360" height="86" rx="8" fill="#2563eb"/>
+<text x="852" y="388" class="v" fill="#2563eb">2억 4,000만 원</text>
+<text x="442" y="510" text-anchor="end" class="l">수익률 3% · 세전</text>
+<rect x="470" y="479" width="601" height="86" rx="8" fill="#0d9488"/>
+<text x="1093" y="536" class="v" fill="#0d9488">4억 원</text>
+<text x="442" y="659" text-anchor="end" class="l">수익률 3% · 세후 목표</text>
+<rect x="470" y="628" width="710" height="86" rx="8" fill="#d97706"/>
+<text x="1202" y="685" class="v" fill="#d97706">약 4억 7,281만 원</text>
+<text x="75" y="825" class="f">수익률별 세전 필요액과 세율 15.4% 반영액 · 히나 인사이트</text>
+</svg>
