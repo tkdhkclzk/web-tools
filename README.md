@@ -53,6 +53,7 @@ The builder regenerates the 4 list pages, 92 post pages, `blog/styles.css`, `blo
 | 7 | DSR & Mortgage Affordability Calculator (DSR·주택담보대출 한도 계산기 — 스트레스 DSR 반영) | [열기](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/dsr-mortgage-calculator/ja/) |
 | 8 | US Stock Capital Gains Tax Calculator (미국주식 양도소득세 계산기 — 250만 원 공제·22%·손익통산) | [열기](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/us-stock-tax-calculator/ja/) |
 | 9 | ISA · Pension · IRP Tax Savings Calculator (ISA·연금저축·IRP 절세 계산기 — 세액공제 900만·ISA 비과세·만기 전환) | [열기](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/isa-pension-tax-calculator/ja/) |
+| 10 | CBM · Container Load &amp; Landed Cost Calculator (CBM·컨테이너 적재 & 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가) | [열기](https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/) | — | [Open](https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/) | [開く](https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/) |
 
 New tools are added daily under `/{tool-slug}/` (with `/zh/`, `/en/` and `/ja/` variants when available).
 
@@ -150,6 +151,19 @@ isa-pension-tax-calculator/
 ```
 
 Features (KO / EN / JA only — no zh page): KO — pension savings (연금저축, 6M KRW cap) + IRP (9M combined cap) tax credit at 16.5% / 13.2% by gross salary threshold (55M KRW, incl. local income tax), brokerage ISA (20M/yr · 100M total cap, 2M general / 4M seomin tax-free, 9.9% separate taxation vs 15.4% taxable account), ISA maturity rollover to a pension account (10% of the rolled amount, capped at 3M KRW in extra credit), usage gauges, scenario comparison cards and a credit-by-contribution table; EN — Traditional 401(k)/IRA (pre-tax) vs Roth IRA/401(k) vs taxable brokerage on the same take-home pay with 2026 limits ($24,500 401(k) + $7,500 IRA), 2026 single-filer bracket gross-up, retirement tax rate, 0/15/20% long-term gains and dividend drag; JA — iDeCo monthly contribution (2026-12 limits: 62,000 yen employee / 75,000 yen self-employed) with income-tax deduction + tax-free growth vs 新NISA (3.6M/yr · 18M lifetime cap, tax-free) vs 特定口座 20.315%. localStorage autosave, copy result, shareable query-string links, dark mode, 360px+ responsive, FAQPage + BreadcrumbList JSON-LD.
+
+### CBM · Container Load & Landed Cost Calculator files
+
+```
+cbm-landed-cost-calculator/
+  index.html      Korean page
+  en/index.html   English page
+  ja/index.html   Japanese page
+  app.js          Shared calculator logic (vanilla JS, no build)
+  styles.css      Page styles (shared design tokens)
+```
+
+Features (KO / EN / JA only — no zh page): up to 15 carton rows (L × W × H in cm or in, cartons, weight per carton in kg or lb, units per carton) with automatic unit conversion, total CBM, 20ft (33.2 m³) / 40ft (67.7 m³) / 40ft HC (76.4 m³) container fill and containers needed, air volumetric weight (÷6,000) vs actual weight → chargeable weight, LCL W/M freight ton; import landed cost EXW/FOB → CIF → DDP (goods value, FX rate, freight by fixed amount / FCL / LCL / air, insurance 110% × rate, duty base CIF or goods, duty %, VAT/GST % with recoverable input-tax toggle, terminal / brokerage / trucking / bank fees), total landed cost, cash out, recoverable VAT, landed cost per unit, selling price → gross margin, markup and the price for a target margin; container / LCL / air comparison cards, step-by-step cost ladder table, duty-rate sensitivity table, Incoterms 2020 comparison, worked examples, checklist, FAQPage + BreadcrumbList JSON-LD, localStorage autosave, copy result, shareable query-string links, dark mode, 360px+ responsive.
 
 ## License
 

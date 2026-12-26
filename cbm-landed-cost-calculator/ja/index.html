@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価 | Web Tools</title>
+  <meta name="description" content="カートンの縦×横×高さ・数量・重量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量（÷6,000）、LCLのW/Mを計算し、為替・運賃・保険・関税率・消費税・ターミナル・通関・国内輸送費を足して輸入着地原価（CIF・DDP）、1個当たり原価、粗利率と目標粗利率の販売価格まで計算します。インコタームズ2020の比較表とFAQ付き。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
+  <meta property="og:description" content="カートンのサイズと数量を入れるだけ。合計CBM・コンテナ積載率・航空請求重量・CIF・関税・消費税・DDP着地原価・1個当たり原価・粗利を一度に計算します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-ja.png">
+  <meta property="og:image:alt" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
+  <meta name="twitter:description" content="合計CBM・コンテナ積載率・航空容積重量（÷6,000）・LCL W/M・輸入着地原価（CIF→DDP）・1個当たり原価・粗利率を1ページで計算。">
+  <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-ja.png">
+  <meta name="twitter:image:alt" content="CBM・コンテナ積載＆輸入着地原価計算機 — 関税・消費税・DDP原価">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CBM・コンテナ積載＆輸入着地原価計算機",
+  "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/",
+  "description": "カートンの縦×横×高さ・数量・重量から合計CBM、20ft・40ft・40HCコンテナの積載率、航空の容積重量（÷6,000）、LCLのW/Mを計算し、為替・運賃・保険・関税率・消費税・ターミナル・通関・国内輸送費を足して輸入着地原価（CIF・DDP）、1個当たり原価、粗利率と目標粗利率の販売価格まで計算します。インコタームズ2020の比較表とFAQ付き。",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "CBMはどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "縦 × 横 × 高さ（cm）÷ 1,000,000 × カートン数が、1品目のCBM（立方メートル、m³）です。たとえば52×38×30cmの箱は59,280 cm³ = 0.05928 m³で、120個なら7.11 m³になります。品目が複数あるときは品目ごとのCBMを合計します。計算機は最大15行まで自動で合計します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20ft・40ft・40ft HCコンテナにはどのくらい入りますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "公称積載容積は20ftが33.2 m³、40ftが67.7 m³、40ft HC（ハイキューブ）が76.4 m³です。ただし実際はパレットや積み方の都合で80〜90%程度で止まることが多いです。積載率が85%を超える場合は、コンテナをもう1本用意するか積み方を調整するのが安全です。計算機は必要本数（切り上げ）と余裕容積も表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "航空の容積重量 ÷6,000 とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "航空会社やフォワーダーがかさばる貨物の運賃を出すときに使う基準で、6,000 cm³（縦×横×高さ）を1 kgとみなします。容積重量（kg）= 合計CBM × 1,000,000 ÷ 6,000 です。実重量と容積重量の大きい方が請求重量になります。例：12.49 m³なら容積重量2,081 kg、実重量2,560 kgなら2,560 kgで計算します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LCLのW/M（運賃トン）はどう計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "W/MはWeight or Measurementの略で、1 m³（容積）または1トン（重量）の大きい方を1 W/Mとみなします。たとえば容積12.49 m³、重量2.56トンならW/Mは12.49で、LCL単価が$95/W/Mなら運賃は 12.49 × $95 = $1,186.39 です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "着地原価（Landed Cost）とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "貨物が仕向地の倉庫に届くまでに実際にかかった費用のすべてです。商品代（EXW/FOB）＋国際運賃＋保険料＋輸入関税＋消費税＋ターミナル・通関・国内輸送・銀行手数料を足します。DDP価格や国内販売価格を決めるときの基準原価で、消費税は事業者であれば仕入税額控除で戻るため、原価からは外して別に表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CIFとDDPは何が違いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CIF（Cost, Insurance and Freight）は売主が仕向港までの運賃と保険料を負担する条件で、輸入通関・関税・消費税は買主の負担です。DDP（Delivered Duty Paid）は売主が仕向地の通関・関税・消費税まで負担し、買主は貨物を受け取るだけになります。計算機の段階表では、商品代（FOB）→ CIF → 関税 → 仕向地費用 → 着地原価の順に、どこまで含まれているかを確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "輸入消費税は原価に入れるべきですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "課税事業者であれば輸入消費税は仕入税額控除で戻るので、着地原価から外し、現金支出にだけ含めます。計算機の「消費税を仕入税額控除できる」にチェックすると、そのように計算します。免税事業者や個人は戻らないため、チェックを外して消費税を原価に含めてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "関税は何に対して課されますか？CIF基準ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "日本と韓国は運賃と保険を足したCIF価格を課税価格として関税を課し、米国は原則として商品の取引価格（商品代）に課します。計算機の「関税の課税価格基準」でCIFと商品代を切り替えて比べてみてください。関税率は品目のHSコードごとに異なり、EPA・FTAの原産地証明があれば税率が下がることがあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為替レートはどれを使えばよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "輸入申告では税関の換算レートが使われ、代金を支払う日には銀行の実際のレートが使われます。原価計算には税関の換算レート（申告日基準）か実際の支払レートを使えばよく、2つの差は為替差損益になります。"
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "CBM・コンテナ積載＆輸入着地原価計算機", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/"}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V76NEQD7BP');
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z"/>
+            <path d="M3 8.5 12 13l9-4.5M12 13v7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CBM・着地原価計算機</span>
+          <span class="brand-tagline">Web Tools · 無料ウェブツール</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="言語選択">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="../en/" lang="en" hreflang="en">EN</a>
+          <a href="./" class="is-active" lang="ja" hreflang="ja" aria-current="page">JA</a>
+        </nav>
+        <a class="hub-link" href="../../ja/">← ハブ</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="ライト／ダークテーマ切替">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">無料 · 登録不要 · インストール不要</p>
+        <h1>CBM・コンテナ積載＆輸入着地原価計算機</h1>
+        <p class="hero-sub">カートンのサイズと数量を入れるだけで<strong>合計CBM</strong>、<strong>20ft・40ft・40ft HCの積載率</strong>、<strong>航空の容積重量（÷6,000）</strong>、<strong>LCL W/M</strong>を計算し、為替・運賃・保険・関税率・消費税・通関費を足して<strong>輸入着地原価（CIF→DDP）</strong>と<strong>1個当たり原価・粗利率</strong>まで表示します。例の値が入っているので、開いた直後から結果が出ます。</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">貨物と輸入費用を入力してください</h2>
+
+          <h3 class="sub-heading"><span class="sub-num">1</span>貨物・梱包情報（カートン最大15行）</h3>
+
+          <div class="field">
+            <span class="field-label" id="lbl-unitsys">単位</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-unitsys">
+              <label class="seg-opt"><input type="radio" name="unitsys" value="metric" checked><span>cm · kg（メートル法）</span></label>
+              <label class="seg-opt"><input type="radio" name="unitsys" value="imperial"><span>in · lb（ヤードポンド法）</span></label>
+            </div>
+            <p class="field-help">単位を切り替えると入力した数字が自動で換算されます。結果（CBM・kg・積載率）は国際輸送の標準であるm³・kgで表示します。</p>
+          </div>
+
+          <div id="carton-rows"></div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-sm" id="btn-add-row">+ カートン追加</button>
+            <span class="field-help" style="margin:0">縦・横・高さ、カートン数、カートン当たり重量、カートン当たり数量を入れてください。結果は右側（スマホでは下）にすぐ表示されます。</span>
+          </div>
+
+
+          <h3 class="sub-heading"><span class="sub-num">2</span>輸入費用（EXW/FOB → CIF → DDP）</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-goods">商品価格（USD・合計）</label>
+            <div class="input-unit">
+              <input id="in-goods" type="number" min="0" step="10" value="41040" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="field-help">例：4,320個 × $9.50 = $41,040。輸出者のインボイスにあるEXW/FOB金額を入れます。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-fx">為替レート（1 USD = ? 円）</label>
+            <div class="input-unit">
+              <input id="in-fx" type="number" min="0" step="1" value="155" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+            <div class="chips" id="fx-chips" role="group" aria-label="為替レート（1 USD = ? 円）">
+              <button type="button" class="chip" data-fx="150">150円</button>
+              <button type="button" class="chip" data-fx="155">155円</button>
+              <button type="button" class="chip" data-fx="160">160円</button>
+              <button type="button" class="chip" data-fx="165">165円</button>
+            </div>
+            <p class="field-help">税関の換算レート、または実際に支払う銀行のレートを入れてください。円建ての金額はすべてこのレートで変わります。</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-freightmode">運賃の計算方式</span>
+            <div class="seg seg-4" role="radiogroup" aria-labelledby="lbl-freightmode">
+              <label class="seg-opt"><input type="radio" name="freightmode" value="amount"><span>総額を入力</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="fcl"><span>コンテナ（FCL）</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="lcl" checked><span>LCL（W/M）</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="air"><span>航空（kg）</span></label>
+            </div>
+          </div>
+
+          <div class="field" id="fcl-box" hidden>
+            <span class="field-label" id="lbl-container">コンテナの種類（FCL）</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-container">
+              <label class="seg-opt"><input type="radio" name="container" value="c20" checked><span>20ft（33.2 m³）</span></label>
+              <label class="seg-opt"><input type="radio" name="container" value="c40"><span>40ft（67.7 m³）</span></label>
+              <label class="seg-opt"><input type="radio" name="container" value="c40hc"><span>40ft HC（76.4 m³）</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-freight" id="freight-rate-label">LCL単価（USD / W/M）</label>
+            <div class="input-unit">
+              <input id="in-freight" type="number" min="0" step="1" value="95" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="field-help" id="freight-help">W/M = 容積（m³）と重量（トン）の大きい方です。方式を変えるとこの欄の意味が変わります。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-ins">保険料率（(商品代＋運賃)の110%基準）</label>
+            <div class="input-unit">
+              <input id="in-ins" type="number" min="0" step="0.05" value="0.3" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-help">保険料 = (商品代 ＋ 運賃) × 110% × 料率。通常0.2〜0.5%程度で、保険をかけない場合は0にします。</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-dutybase">関税の課税価格基準</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-dutybase">
+              <label class="seg-opt"><input type="radio" name="dutybase" value="cif" checked><span>CIF基準（日本・韓国）</span></label>
+              <label class="seg-opt"><input type="radio" name="dutybase" value="goods"><span>商品代のみ（米国など）</span></label>
+            </div>
+            <p class="field-help">日本と韓国は運賃・保険を足したCIF価格に関税を課します。米国は原則として商品の取引価格に課します。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-duty">関税率（HSコード基準）</label>
+            <div class="input-unit">
+              <input id="in-duty" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="duty-chips" role="group" aria-label="関税率（HSコード基準）">
+              <button type="button" class="chip" data-duty="0">0%</button>
+              <button type="button" class="chip" data-duty="5">5%</button>
+              <button type="button" class="chip" data-duty="8">8%</button>
+              <button type="button" class="chip" data-duty="10">10%</button>
+              <button type="button" class="chip" data-duty="13">13%</button>
+              <button type="button" class="chip" data-duty="20">20%</button>
+            </div>
+            <p class="field-help">関税率は品目のHSコード（国際統一商品分類）によって異なります。日本の場合は税関の実行関税率表、韓国はUNI-PASSで確認してください。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-vat">消費税率</label>
+            <div class="input-unit">
+              <input id="in-vat" type="number" min="0" step="0.1" value="10" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="vat-chips" role="group" aria-label="消費税率">
+              <button type="button" class="chip" data-vat="0">0%</button>
+              <button type="button" class="chip" data-vat="10">10%</button>
+            </div>
+            <p class="field-help">輸入消費税 = (CIF + 関税) × 10%。事業者は仕入税額控除で還付されます。</p>
+          </div>
+          <div class="field">
+            <label class="opt-check" for="in-vat-recover">
+              <input type="checkbox" id="in-vat-recover" checked>
+              <span class="opt-text"><strong>消費税を仕入税額控除できる</strong><em>チェックすると消費税を着地原価から外し、現金支出にだけ含めます。免税事業者・個人の場合は外してください。</em></span>
+            </label>
+          </div>
+
+            <h3 class="sub-heading"><span class="sub-num">3</span>仕向地費用（円）</h3>
+
+            <p class="field-help" style="margin:6px 0 0">ターミナル・CFS取扱料、通関代行料、国内輸送費、銀行手数料・書類費を入れてください。円建てです。</p>
+
+          <div class="field">
+            <label class="field-label" for="in-term">ターミナル・CFS取扱料</label>
+            <div class="input-unit">
+              <input id="in-term" type="number" min="0" step="1000" value="20000" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-broker">通関代行料（通関業者）</label>
+            <div class="input-unit">
+              <input id="in-broker" type="number" min="0" step="1000" value="15000" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-truck">国内輸送費（配送）</label>
+            <div class="input-unit">
+              <input id="in-truck" type="number" min="0" step="1000" value="30000" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-bank">銀行手数料・書類費</label>
+            <div class="input-unit">
+              <input id="in-bank" type="number" min="0" step="1000" value="8000" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+          </div>
+            <h3 class="sub-heading"><span class="sub-num">4</span>販売価格と目標粗利率</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-price">1個当たり販売価格（円）</label>
+            <div class="input-unit">
+              <input id="in-price" type="number" min="0" step="0.5" value="2600" inputmode="decimal" autocomplete="off">
+              <span class="unit">円</span>
+            </div>
+            <p class="field-help">1個売るときの価格です。この価格から粗利率・値入率・粗利益を計算します。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-target">目標粗利率</label>
+            <div class="input-unit">
+              <input id="in-target" type="number" min="0" step="1" value="30" inputmode="decimal" autocomplete="off" max="95">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="target-chips" role="group" aria-label="目標粗利率">
+              <button type="button" class="chip" data-target="20">20%</button>
+              <button type="button" class="chip" data-target="30">30%</button>
+              <button type="button" class="chip" data-target="40">40%</button>
+              <button type="button" class="chip" data-target="50">50%</button>
+            </div>
+            <p class="field-help">この粗利率を得るには1個いくらで売ればよいかを計算します。粗利率 = (販売価格 − 原価) ÷ 販売価格。</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">リセット</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">計算結果</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+            <button type="button" class="btn" id="btn-link">共有リンクをコピー</button>
+          </div>
+          <p class="result-hint">入力値はこのブラウザにのみ保存され、サーバーには送信されません。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">コンテナ3種・LCL・航空の積載比較</h2>
+            <p class="section-sub">現在の貨物で、20ft・40ft・40ft HCの積載率、LCLの運賃基準（W/M）、航空請求重量を並べて比較します。</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-ladder">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-ladder">EXW・FOB → CIF → DDP の段階別コスト</h2>
+            <p class="section-sub">商品代から始めて、運賃・保険（CIF）、関税、消費税、仕向地費用を順に足し、最終の着地原価まで表示します。</p>
+          </div>
+        </div>
+        <div class="card table-card" id="ladder-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-duty">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-duty">関税率別の着地原価・1個当たり原価</h2>
+            <p class="section-sub">関税率だけを変えたときに総着地原価と1個当たり原価がどう変わるかを比較します。現在の入力値が強調されます。</p>
+          </div>
+        </div>
+        <div class="card table-card" id="duty-table-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">CBM・コンテナ積載・着地原価の計算方法</h2>
+          <p class="guide-lead">輸入原価表は「容積（CBM）」と「費用（着地原価）」の2本柱で作ります。カートンのサイズと数量を入れると、合計CBM・コンテナ積載率・航空の容積重量・LCLの運賃基準（W/M）が出ます。そこに商品代・運賃・保険・関税・消費税・通関などの仕向地費用を足して、最終的な着地原価と1個当たりの原価を計算します。</p>
+
+          <h3>3ステップで使う</h3>
+          <ol class="guide-steps">
+            <li><strong>カートン情報を入力</strong> — 商品ごとに縦・横・高さ（cmまたはin）、カートン数、カートン当たり重量、カートン当たり数量を入れます。品目が複数あれば「+ カートン追加」で行を増やします（最大15行）。</li>
+            <li><strong>輸入費用を入力</strong> — 商品価格（USD合計）、為替レート、運賃方式（総額・コンテナFCL・LCL・航空）、関税率・消費税率、ターミナル・通関・国内輸送・銀行費用を入れます。例の値が入っているので、開いた直後から結果が表示されます。</li>
+            <li><strong>結果を確認・共有</strong> — 合計CBM、コンテナ積載率、CIF、関税、消費税、総着地原価、1個当たり原価、粗利率と目標粗利率の販売価格を確認します。「共有リンクをコピー」で同じ条件をそのまま渡せます。入力値はこのブラウザに自動保存されます。</li>
+          </ol>
+
+          <h3>計算式</h3>
+          <div class="formula">
+            <p><strong>合計CBM（m³）</strong> = Σ(縦cm × 横cm × 高さcm ÷ 1,000,000 × カートン数)</p>
+            <p><strong>コンテナ積載率</strong> = 合計CBM ÷ 公称積載容積 &nbsp;·&nbsp; 20ft 33.2 m³・40ft 67.7 m³・40ft HC 76.4 m³</p>
+            <p><strong>航空の容積重量（kg）</strong> = 合計CBM × 1,000,000 ÷ 6,000 &nbsp;·&nbsp; <strong>航空請求重量</strong> = max(実重量, 容積重量)</p>
+            <p><strong>LCL W/M（運賃トン）</strong> = max(合計CBM, 合計重量トン)</p>
+            <p><strong>保険料</strong> = (商品代 + 国際運賃) × 110% × 料率 &nbsp;·&nbsp; <strong>CIF</strong> = 商品代 + 国際運賃 + 保険料</p>
+            <p><strong>関税</strong> = 課税価格(CIFまたは商品代) × 関税率 &nbsp;·&nbsp; <strong>消費税</strong> = (CIF + 関税) × 消費税率</p>
+            <p><strong>総着地原価</strong> = 商品代 + 運賃 + 保険 + 関税 + 仕向地費用（＋控除できない消費税）</p>
+            <p><strong>1個当たり原価</strong> = 総着地原価 ÷ 合計数量（カートン数 × カートン当たり数量）</p>
+            <p><strong>粗利率</strong> = (販売価格 − 1個当たり原価) ÷ 販売価格 &nbsp;·&nbsp; <strong>目標粗利率の販売価格</strong> = 1個当たり原価 ÷ (1 − 目標粗利率)</p>
+          </div>
+
+          <h3>計算例 2つ</h3>
+          <div class="guide-example"><strong>例1 — カートン2種200個、合計12.49 m³・20ft積載率37.6%</strong><br>52×38×30cmのカートン120個は1個0.05928 m³ → 7.11 m³、52×38×34cmのカートン80個は1個0.067184 m³ → 5.37 m³で、合計<strong>12.49 m³</strong>です。20ft（33.2 m³）の積載率は<strong>37.6%</strong>、40ftは18.4%、40ft HCは16.3%。実重量2,560 kgと航空の容積重量（12.49 m³ × 1,000,000 ÷ 6,000 = 2,081 kg）の大きい方、<strong>2,560 kg</strong>が航空請求重量になります。LCL W/Mは max(12.49 m³, 2.56トン) = <strong>12.49 W/M</strong>です。</div>
+          <div class="guide-example"><strong>例2 — 商品代 $41,040、LCL $95/W/M、関税8%・消費税10%</strong><br>運賃は 12.49 W/M × $95 = $1,186.39、保険料は ($41,040 + $1,186.39) × 110% × 0.3% = $139.35 で、<strong>CIFは $42,365.74</strong>。ここに関税8%の $3,389.26 と消費税10%の $4,575.50 を足し、ターミナル20,000円・通関15,000円・国内輸送30,000円・銀行8,000円（合計73,000円）を加えます。為替155円で<strong>総着地原価 7,165,024円</strong>（消費税は仕入税額控除できる前提）、4,320個で<strong>1個当たり 1,659円</strong>です。販売価格を2,600円にすると粗利率36.2%・値入率56.8%、粗利率30%を確保するには1個<strong>2,369円</strong>以上が必要です。</div>
+          <div class="guide-example"><strong>例3 — 同じ貨物を航空便で送ると？（1kg $4.50）</strong><br>航空運賃は請求重量2,560 kg × $4.50 = <strong>$11,520</strong>で、LCLの $1,186.39 の約9.7倍です。かさばる貨物は容積重量（÷6,000）で請求されるためさらに高くなります。急ぎの少量でなければ海上LCLかコンテナ（FCL）が有利です。</div>
+
+          <h3>インコタームズ2020 早見表 — 誰が何を負担するか</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>条件</th><th>売主（輸出者）の負担</th><th>買主（輸入者）の負担</th><th>輸送方式</th></tr></thead>
+              <tbody>
+<tr><th>EXW（工場渡し）</th><td>工場で貨物を引き渡すまで</td><td>輸出通関、国内輸送、国際運賃・保険、輸入通関・関税・消費税、国内配送のすべて</td><td>全方式</td></tr>
+<tr><th>FOB（本船渡し）</th><td>輸出通関 ＋ 船積み港までの輸送と本船への積込み</td><td>国際運賃・保険、輸入通関・関税・消費税、到着後の輸送</td><td>海上・内陸水運</td></tr>
+<tr><th>CFR（運賃込み）</th><td>輸出通関 ＋ 国際運賃</td><td>保険料、輸入通関・関税・消費税、到着後の輸送</td><td>海上・内陸水運</td></tr>
+<tr><th>CIF（運賃・保険料込み）</th><td>輸出通関 ＋ 国際運賃 ＋ 保険料</td><td>輸入通関・関税・消費税、到着後の輸送（この計算機の出発点）</td><td>海上・内陸水運</td></tr>
+<tr><th>DAP（仕向地持込渡し）</th><td>輸出通関 ＋ 運賃・保険 ＋ 仕向地までの持込</td><td>輸入通関・関税・消費税</td><td>全方式</td></tr>
+<tr><th>DDP（関税込持込渡し）</th><td>仕向地の通関・関税・消費税まですべて（この計算機の到着点）</td><td>届いた貨物を受け取るだけ</td><td>全方式</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">インコタームズ2020は費用とリスクの分担を定めるもので、所有権の移転や代金支払条件を定めるものではありません。契約書の条件と輸入申告者（通関の名義）も確認してください。</p>
+
+          <h3>輸入原価チェックリスト</h3>
+          <ul>
+            <li><strong>運賃がどこまでか</strong> — FOBの船積み港までか、仕向港のターミナルまでか、自宅までか。運賃と仕向地費用で同じ区間を二重計上しないように分けて入れます。</li>
+            <li><strong>課税価格の基準</strong> — 日本と韓国は運賃・保険込みのCIFに課税し、米国は原則として商品の取引価格に課税します。計算機の「関税の課税価格基準」を切り替えて比べてください。</li>
+            <li><strong>HSコード別の関税率</strong> — 同じ商品でも素材や用途で税率が変わります。日本の場合は税関の実行関税率表、韓国はUNI-PASSでHSコードから確認します。経済連携協定（EPA/FTA）の原産地証明があれば税率が0%になることもあります。</li>
+            <li><strong>消費税は事業者なら原価ではない</strong> — 輸入消費税は仕入税額控除で戻ります。「消費税を仕入税額控除できる」にチェックすると着地原価から外れ、現金支出にだけ入ります。免税事業者・個人はチェックを外してください。</li>
+            <li><strong>隠れた仕向地費用</strong> — ターミナル取扱料・CFS料・通関手数料・保税倉庫料・検査料・国内輸送費・銀行手数料を忘れると、1個当たり原価が実際より低く出ます。</li>
+            <li><strong>為替レートの決め方</strong> — 輸入申告では税関の換算レート、支払いでは銀行の実際のレートが使われます。差は為替差損益になります。</li>
+          </ul>
+
+          <h3>よくある間違い</h3>
+          <ul>
+            <li>カートンのサイズをmmやmで入力する — 入力単位はcm（またはin）です。52cmの箱を520と入れるとCBMが1,000倍になります。</li>
+            <li>「カートン数」と「カートン当たり数量」を逆に入れる — カートン数は箱の数、カートン当たり数量は1箱に入っている個数です。</li>
+            <li>積載率100%で収まると考える — パレットや積み方の都合で、実際は公称容積の80〜90%で止まることが多いです。</li>
+            <li>航空運賃を実重量だけで計算する — かさばる貨物は容積重量（÷6,000）が大きければその値で請求されます。</li>
+            <li>消費税を原価に含めたまま粗利を見る — 事業者なら消費税を除いて粗利を確認しないと実際の利益が見えません。</li>
+            <li>関税率0%を前提に価格を決める — 実際のHSコードの税率とEPA/FTAの適用可否を確認してから決めましょう。</li>
+          </ul>
+          <p class="guide-more">関連計算ツール: <a href="../../us-stock-tax-calculator/ja/">米国株 譲渡益税 計算ツール</a> · <a href="../../isa-pension-tax-calculator/ja/">新NISA・iDeCo 節税シミュレーター</a> · <a href="../../loan-interest-calculator/ja/">ローン利息計算ツール</a> · <a href="../../compound-growth-calculator/ja/">複利・積立投資シミュレーター</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">あわせて使いたい無料ツール</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../../ja/">
+            <span class="related-tag">Web Tools ハブ</span>
+            <strong>無料ウェブツールハブ — 計算機・変換ツール一覧</strong>
+            <span class="related-desc">CBM・着地原価計算機を含む無料ツールを一か所に。登録もインストールも不要で、新しいツールが毎日追加されます。</span>
+            <span class="related-cta">ツール一覧を見る →</span>
+          </a>
+          <a class="related-card" href="../../us-stock-tax-calculator/ja/">
+            <span class="related-tag">為替・税金</span>
+            <strong>米国株 譲渡益税 計算ツール</strong>
+            <span class="related-desc">銘柄ごとの売買から損益通算・手数料・税率20.315%を反映した譲渡益税と税引後の利益を計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../isa-pension-tax-calculator/ja/">
+            <span class="related-tag">税金・節税</span>
+            <strong>新NISA・iDeCo 節税シミュレーター</strong>
+            <span class="related-desc">iDeCoの掛金所得控除と新NISAの非課税メリットを、特定口座（20.315%）と比較して計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/ja/">
+            <span class="related-tag">ローン・利息</span>
+            <strong>ローン利息計算ツール</strong>
+            <span class="related-desc">元利均等・元金均等・満期一括の返済額を比較し、据置期間や繰上返済のシナリオも計算します。</span>
+            <span class="related-cta">計算機を開く →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/ja/">
+            <span class="related-tag">複利・投資</span>
+            <strong>複利・積立投資シミュレーター</strong>
+            <span class="related-desc">初期投資額・毎月の積立額・年率リターンから5・10・20・30年後の予想資産と元本、利益を計算します。</span>
+            <span class="related-cta">シミュレーターを開く →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>CBMはどう計算しますか？</summary>
+            <div class="faq-a"><p>縦 × 横 × 高さ（cm）÷ 1,000,000 × カートン数が、1品目のCBM（立方メートル、m³）です。たとえば52×38×30cmの箱は59,280 cm³ = 0.05928 m³で、120個なら7.11 m³になります。品目が複数あるときは品目ごとのCBMを合計します。計算機は最大15行まで自動で合計します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>20ft・40ft・40ft HCコンテナにはどのくらい入りますか？</summary>
+            <div class="faq-a"><p>公称積載容積は20ftが33.2 m³、40ftが67.7 m³、40ft HC（ハイキューブ）が76.4 m³です。ただし実際はパレットや積み方の都合で80〜90%程度で止まることが多いです。積載率が85%を超える場合は、コンテナをもう1本用意するか積み方を調整するのが安全です。計算機は必要本数（切り上げ）と余裕容積も表示します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>航空の容積重量 ÷6,000 とは何ですか？</summary>
+            <div class="faq-a"><p>航空会社やフォワーダーがかさばる貨物の運賃を出すときに使う基準で、6,000 cm³（縦×横×高さ）を1 kgとみなします。容積重量（kg）= 合計CBM × 1,000,000 ÷ 6,000 です。実重量と容積重量の大きい方が請求重量になります。例：12.49 m³なら容積重量2,081 kg、実重量2,560 kgなら2,560 kgで計算します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>LCLのW/M（運賃トン）はどう計算しますか？</summary>
+            <div class="faq-a"><p>W/MはWeight or Measurementの略で、1 m³（容積）または1トン（重量）の大きい方を1 W/Mとみなします。たとえば容積12.49 m³、重量2.56トンならW/Mは12.49で、LCL単価が$95/W/Mなら運賃は 12.49 × $95 = $1,186.39 です。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>着地原価（Landed Cost）とは何ですか？</summary>
+            <div class="faq-a"><p>貨物が仕向地の倉庫に届くまでに実際にかかった費用のすべてです。商品代（EXW/FOB）＋国際運賃＋保険料＋輸入関税＋消費税＋ターミナル・通関・国内輸送・銀行手数料を足します。DDP価格や国内販売価格を決めるときの基準原価で、消費税は事業者であれば仕入税額控除で戻るため、原価からは外して別に表示します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>CIFとDDPは何が違いますか？</summary>
+            <div class="faq-a"><p>CIF（Cost, Insurance and Freight）は売主が仕向港までの運賃と保険料を負担する条件で、輸入通関・関税・消費税は買主の負担です。DDP（Delivered Duty Paid）は売主が仕向地の通関・関税・消費税まで負担し、買主は貨物を受け取るだけになります。計算機の段階表では、商品代（FOB）→ CIF → 関税 → 仕向地費用 → 着地原価の順に、どこまで含まれているかを確認できます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>輸入消費税は原価に入れるべきですか？</summary>
+            <div class="faq-a"><p>課税事業者であれば輸入消費税は仕入税額控除で戻るので、着地原価から外し、現金支出にだけ含めます。計算機の「消費税を仕入税額控除できる」にチェックすると、そのように計算します。免税事業者や個人は戻らないため、チェックを外して消費税を原価に含めてください。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>関税は何に対して課されますか？CIF基準ですか？</summary>
+            <div class="faq-a"><p>日本と韓国は運賃と保険を足したCIF価格を課税価格として関税を課し、米国は原則として商品の取引価格（商品代）に課します。計算機の「関税の課税価格基準」でCIFと商品代を切り替えて比べてみてください。関税率は品目のHSコードごとに異なり、EPA・FTAの原産地証明があれば税率が下がることがあります。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>為替レートはどれを使えばよいですか？</summary>
+            <div class="faq-a"><p>輸入申告では税関の換算レートが使われ、代金を支払う日には銀行の実際のレートが使われます。原価計算には税関の換算レート（申告日基準）か実際の支払レートを使えばよく、2つの差は為替差損益になります。</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">計算の前提と基準</h2>
+        <ul>
+          <li>合計CBM = Σ(縦 × 横 × 高さ ÷ 1,000,000 × カートン数)。入力単位がinの場合は1 in = 2.54 cm、lbの場合は1 lb = 0.45359237 kgで換算します。</li>
+          <li>コンテナの公称積載容積は20ft 33.2 m³、40ft 67.7 m³、40ft HC 76.4 m³です。積載率 = 合計CBM ÷ 容積、必要本数 = 切り上げ(合計CBM ÷ 容積)。コンテナ自重・パレット・積載ロスは反映していません。</li>
+          <li>航空の容積重量 = 合計CBM × 1,000,000 ÷ 6,000、航空請求重量 = max(実重量, 容積重量)。LCL W/M = max(合計CBM, 合計重量トン)。</li>
+          <li>保険料 = (商品代 ＋ 国際運賃) × 110% × 保険料率。料率の初期値0.3%は例です。</li>
+          <li>関税 = 課税価格（CIFまたは商品代）× 関税率、消費税 = (CIF ＋ 関税) × 消費税率。仕入税額控除にチェックすると消費税を着地原価から外し、現金支出にだけ含めます。</li>
+          <li>仕向地費用（ターミナル・CFS、通関代行、国内輸送、銀行・書類）は円で入力し、決済通貨（USD）の金額は為替レートで円に換算した値です。円単位の丸めは各表示の段階で行います。</li>
+          <li>粗利率 = (販売価格 − 1個当たり原価) ÷ 販売価格、値入率 = (販売価格 − 1個当たり原価) ÷ 1個当たり原価、目標粗利率の販売価格 = 1個当たり原価 ÷ (1 − 目標粗利率)。</li>
+          <li>関税率・消費税率・為替レート・運賃は実際の契約と申告内容によって変わります。この計算機は参考用であり、通関・税務・契約上の責任を負いません。</li>
+          <li>入力値はサーバーに送信されず、このブラウザ（localStorage）と共有リンクにのみ保存されます。</li>
+        </ul>
+      </section>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">あわせて読みたい記事</h2>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../blog/posts/us-stock-tax-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">米国株で利益70万円・損失15万円なら税金はいくら？損益通算と税率20.315%をやさしく計算</span><span class="wt-related-desc">米国株やETFを売却したときの税金、ちゃんと計算できていますか？ 上場株式等の譲渡益は 損益通算 → 必要経費（手数料）控除 → 税率20.315%（所得税15% +…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/travel-osaka-kyoto-winter-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">大阪・京都の冬3泊4日、1月のホテルは12月より24%安い</span><span class="wt-related-desc">まず数字から。2027年1月に東京から大阪・京都へ3泊4日で行くなら、新幹線往復とホテル3泊の自分手配は1人 44,240円 （大阪・2名1室・食事別）。</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/dsr-mortgage-ja.html"><span class="wt-related-kicker">ブログ</span><span class="wt-related-name">年収600万円で住宅ローンはいくら？返済負担率35%・ストレス金利1.0%で計算</span><span class="wt-related-desc">年収600万円で住宅ローンはいくら借りられるのでしょうか？ 年収・返済負担率の上限（30%・35%など）・既存ローン・金利・ストレス金利・借入期間を入れると、 借入可能額…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">この計算機は参考用のシミュレーションです。実際の運賃・関税・消費税・為替レートは品目（HSコード）、契約条件、申告日基準によって変わります。輸入申告や価格設定の前に、通関業者や税関の案内を確認してください。</p>
+      <p class="footer-meta">© 2026 Web Tools · Cookie・トラッキングなし · すべての計算はブラウザ内で実行されます。</p>
+      <nav class="footer-links" aria-label="サイト情報">
+        <a href="../../about/ja/">運営者情報</a>
+        <a href="../../privacy/ja/">プライバシーポリシー</a>
+        <a href="../../contact/ja/">お問い合わせ</a>
+        <a href="../../disclaimer/ja/">免責事項</a>
+      </nav>
+      <!-- sns-follow -->
+      <nav class="footer-social" aria-label="ヒナインサイトのInstagram・Threads・YouTubeをフォロー">
+        <span class="footer-social-label">フォロー</span>
+        <a href="https://www.instagram.com/hina.insight.kr/" target="_blank" rel="noopener noreferrer">Instagram @hina.insight.kr</a>
+        <a href="https://www.threads.com/@hina.insight.kr" target="_blank" rel="noopener noreferrer">Threads @hina.insight.kr</a>
+        <a href="https://www.youtube.com/channel/UCqks2Mokh5zv0R060r8q3TA" target="_blank" rel="noopener noreferrer">YouTube @히나의하루</a>
+        <a href="https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw" target="_blank" rel="noopener noreferrer">YouTube @히나인사이트</a>
+      </nav>
+      <!-- /sns-follow -->
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>

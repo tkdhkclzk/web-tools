@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가 | Web Tools</title>
+  <meta name="description" content="카톤 가로×세로×높이·수량·중량으로 총 CBM, 20ft·40ft·40HC 컨테이너 적재율, 항공 부피중량(÷6,000)과 LCL W/M을 계산하고, 환율·운임·보험·관세율·부가세·터미널·통관·내륙운송비를 더해 수입 착지도 원가(CIF·DDP), 단위당 원가, 마진과 목표 판매가까지 바로 계산합니다. 인코텀즈 2020 비교표와 FAQ 포함.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
+  <meta property="og:description" content="박스 크기와 수량만 넣으면 총 CBM, 컨테이너 적재율, 항공 청구중량, CIF·관세·부가세·DDP 착지도 원가와 단위당 원가·마진까지 한 번에 계산합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-ko.png">
+  <meta property="og:image:alt" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
+  <meta name="twitter:description" content="총 CBM·컨테이너 적재율·항공 부피중량(÷6,000)·LCL W/M·수입 착지도 원가(CIF→DDP)·단위당 원가·마진을 한 페이지에서 계산합니다.">
+  <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-ko.png">
+  <meta name="twitter:image:alt" content="CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기 — 관세·부가세·DDP 원가">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CBM·컨테이너 적재 & 수입 착지도 원가 계산기",
+  "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/",
+  "description": "카톤 가로×세로×높이·수량·중량으로 총 CBM, 20ft·40ft·40HC 컨테이너 적재율, 항공 부피중량(÷6,000)과 LCL W/M을 계산하고, 환율·운임·보험·관세율·부가세·터미널·통관·내륙운송비를 더해 수입 착지도 원가(CIF·DDP), 단위당 원가, 마진과 목표 판매가까지 바로 계산합니다. 인코텀즈 2020 비교표와 FAQ 포함.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "CBM은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가로 × 세로 × 높이(cm) ÷ 1,000,000 × 카톤 수가 카톤 한 종류의 CBM(입방미터, m³)입니다. 예를 들어 52×38×30cm 박스는 59,280 cm³ = 0.05928 m³이고, 120개면 7.11 m³입니다. 제품이 여러 가지면 제품별 CBM을 모두 더합니다. 계산기는 최대 15행까지 자동으로 합산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20ft·40ft·40ft HC 컨테이너에는 얼마나 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공칭 적재 용적은 20ft 33.2 m³, 40ft 67.7 m³, 40ft HC(하이큐브) 76.4 m³입니다. 다만 실제로는 파렛트와 적재 방식 때문에 80~90% 선에서 멈추는 경우가 많습니다. 적재율이 85%를 넘으면 컨테이너 한 대를 더 잡거나 배치를 조정하는 것이 안전합니다. 계산기는 필요 대수(올림)와 남는 용적을 함께 보여줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "항공 부피중량 ÷6,000은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "항공사와 포워더가 부피가 큰 화물의 운임을 매길 때 쓰는 기준으로, 6,000 cm³(가로×세로×높이)를 1 kg으로 봅니다. 부피중량(kg) = 총 CBM × 1,000,000 ÷ 6,000입니다. 실제 중량과 부피중량 중 큰 값이 청구중량(과금중량)이 됩니다. 예: 12.49 m³면 부피중량 2,081 kg이고, 실중량 2,560 kg이면 2,560 kg으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LCL W/M(운임 톤)은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "W/M은 Weight or Measurement의 약자로, 1 m³(부피) 또는 1톤(중량) 중 큰 값을 1 W/M으로 봅니다. 예를 들어 부피 12.49 m³, 중량 2.56톤이면 W/M은 12.49이고, LCL 단가가 $95/W/M이면 운임은 12.49 × $95 = $1,186.39입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "착지도 원가(Landed Cost)란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "물건이 목적지 창고에 도착할 때까지 실제로 들어간 모든 비용입니다. 물품가(EXW/FOB) + 국제 운임 + 보험료 + 수입 관세 + 부가세 + 터미널·통관·내륙 운송·은행 수수료를 모두 더합니다. DDP 가격이나 국내 판매가를 정할 때의 기준 원가이며, 부가세는 사업자라면 매입세액으로 돌려받으므로 원가에서 빼고 따로 봅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CIF와 DDP는 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CIF(Cost, Insurance and Freight)는 매도자가 목적항까지 운임과 보험료를 부담하는 조건이고, 수입 통관·관세·부가세는 매수자 몫입니다. DDP(Delivered Duty Paid)는 매도자가 목적지 통관·관세·부가세까지 모두 부담해 물건을 받기만 하면 되는 조건입니다. 계산기의 단계별 표에서 물품가(FOB) → CIF → 관세 → 목적지 비용 → 착지도 원가(사실상 DDP 원가) 순서로 어디까지 포함됐는지 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수입 부가세는 원가에 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사업자(과세사업자)라면 수입 부가세는 매입세액으로 공제되어 돌아오므로 착지도 원가에서 빼고 현금 지출에만 넣습니다. 계산기의 '부가세 환급 가능'을 체크하면 그렇게 계산합니다. 면세사업자나 개인이라면 다시 돌려받지 못하므로 체크를 해제해 부가세를 원가에 포함하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "관세는 무엇에 매기나요? CIF 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국과 일본은 운임과 보험료를 더한 CIF 가격을 과세가격으로 삼아 관세를 매기고, 미국은 원칙적으로 물품 거래가격(물품가)에만 매깁니다. 계산기의 '관세 과세가격 기준'에서 CIF와 물품가를 바꿔 결과를 비교해 보세요. 관세율은 품목의 HS 코드별로 다르며, 자유무역협정(FTA) 원산지증명을 갖추면 세율이 낮아질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환율은 어느 것을 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수입 신고를 할 때는 관세청 고시 환율이 적용되고, 대금을 보내는 날에는 은행의 실제 결제 환율이 적용됩니다. 원가 계산에는 관세청 고시 환율(신고일 기준)이나 실제 송금 환율을 넣으면 되고, 두 환율의 차이는 외화환산손익으로 남습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "무료 웹 도구 허브", "item": "https://tkdhkclzk.github.io/web-tools/"}, {"@type": "ListItem", "position": 2, "name": "CBM·컨테이너 적재 & 수입 착지도 원가 계산기", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/"}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V76NEQD7BP');
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z"/>
+            <path d="M3 8.5 12 13l9-4.5M12 13v7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CBM·착지도 원가 계산기</span>
+          <span class="brand-tagline">Web Tools · 무료 웹 도구</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="언어 선택">
+          <a href="./" class="is-active" lang="ko" hreflang="ko" aria-current="page">KO</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+          <a href="ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../">← 허브</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="라이트/다크 테마 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">무료 · 가입 불필요 · 설치 불필요</p>
+        <h1>CBM·컨테이너 적재 &amp; 수입 착지도 원가 계산기</h1>
+        <p class="hero-sub">박스 크기와 수량만 넣으면 <strong>총 부피(CBM)</strong>와 <strong>20ft·40ft·40ft HC 적재율</strong>, <strong>항공 부피중량(÷6,000)</strong>, <strong>LCL W/M</strong>을 계산하고, 환율·운임·보험·관세율·부가세·통관비를 더해 <strong>수입 착지도 원가(CIF→DDP)</strong>와 <strong>단위당 원가·마진</strong>까지 보여줍니다. 예시 값이 들어 있어 열자마자 결과가 나옵니다.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">화물과 수입 비용을 입력하세요</h2>
+
+          <h3 class="sub-heading"><span class="sub-num">1</span>화물 · 포장 정보 (카톤 최대 15행)</h3>
+
+          <div class="field">
+            <span class="field-label" id="lbl-unitsys">단위</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-unitsys">
+              <label class="seg-opt"><input type="radio" name="unitsys" value="metric" checked><span>cm · kg (미터법)</span></label>
+              <label class="seg-opt"><input type="radio" name="unitsys" value="imperial"><span>in · lb (야드파운드)</span></label>
+            </div>
+            <p class="field-help">단위를 바꾸면 입력한 숫자가 자동으로 환산됩니다. 결과(CBM·kg·적재율)는 국제 운송 표준인 m³·kg 기준으로 표시됩니다.</p>
+          </div>
+
+          <div id="carton-rows"></div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-sm" id="btn-add-row">+ 카톤 추가</button>
+            <span class="field-help" style="margin:0">가로·세로·높이, 카톤 수, 카톤당 중량, 카톤당 수량을 넣으세요. 결과는 오른쪽(모바일은 아래)에 바로 나옵니다.</span>
+          </div>
+
+
+          <h3 class="sub-heading"><span class="sub-num">2</span>수입 비용 (EXW/FOB → CIF → DDP)</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-goods">물품 가격 (USD, 총액)</label>
+            <div class="input-unit">
+              <input id="in-goods" type="number" min="0" step="10" value="41040" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="field-help">예: 4,320개 × $9.50 = $41,040. 수출자 인보이스의 EXW/FOB 금액을 넣으세요.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-fx">환율 (1 USD = ? KRW)</label>
+            <div class="input-unit">
+              <input id="in-fx" type="number" min="0" step="1" value="1350" inputmode="decimal" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" id="fx-chips" role="group" aria-label="환율 (1 USD = ? KRW)">
+              <button type="button" class="chip" data-fx="1300">1,300원</button>
+              <button type="button" class="chip" data-fx="1350">1,350원</button>
+              <button type="button" class="chip" data-fx="1400">1,400원</button>
+              <button type="button" class="chip" data-fx="1450">1,450원</button>
+            </div>
+            <p class="field-help">관세청 고시 환율이나 실제 결제 환율을 넣으세요. 모든 원화 금액이 이 환율로 바뀝니다.</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-freightmode">운임 계산 방식</span>
+            <div class="seg seg-4" role="radiogroup" aria-labelledby="lbl-freightmode">
+              <label class="seg-opt"><input type="radio" name="freightmode" value="amount"><span>총액 입력</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="fcl"><span>컨테이너(FCL)</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="lcl" checked><span>LCL (W/M)</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="air"><span>항공 (kg)</span></label>
+            </div>
+          </div>
+
+          <div class="field" id="fcl-box" hidden>
+            <span class="field-label" id="lbl-container">컨테이너 종류 (FCL)</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-container">
+              <label class="seg-opt"><input type="radio" name="container" value="c20" checked><span>20ft (33.2 m³)</span></label>
+              <label class="seg-opt"><input type="radio" name="container" value="c40"><span>40ft (67.7 m³)</span></label>
+              <label class="seg-opt"><input type="radio" name="container" value="c40hc"><span>40ft HC (76.4 m³)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-freight" id="freight-rate-label">LCL 단가 (USD / W/M)</label>
+            <div class="input-unit">
+              <input id="in-freight" type="number" min="0" step="1" value="95" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="field-help" id="freight-help">W/M = 부피(m³)와 중량(톤) 중 큰 값입니다. 방식을 바꾸면 이 칸의 의미가 바뀝니다.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-ins">보험료율 ((물품가 + 운임)의 110% 기준)</label>
+            <div class="input-unit">
+              <input id="in-ins" type="number" min="0" step="0.05" value="0.3" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-help">보험료 = (물품가 + 운임) × 110% × 요율. 보통 0.2~0.5%이며, 보험을 들지 않으면 0으로 두세요.</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-dutybase">관세 과세가격 기준</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-dutybase">
+              <label class="seg-opt"><input type="radio" name="dutybase" value="cif" checked><span>CIF 기준 (한국·일본)</span></label>
+              <label class="seg-opt"><input type="radio" name="dutybase" value="goods"><span>물품가만 (미국 등)</span></label>
+            </div>
+            <p class="field-help">한국과 일본은 운임·보험을 더한 CIF 가격에 관세를 매깁니다. 미국은 일반적으로 물품 거래가격에만 매깁니다.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-duty">관세율 (HS 품목 기준)</label>
+            <div class="input-unit">
+              <input id="in-duty" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="duty-chips" role="group" aria-label="관세율 (HS 품목 기준)">
+              <button type="button" class="chip" data-duty="0">0%</button>
+              <button type="button" class="chip" data-duty="5">5%</button>
+              <button type="button" class="chip" data-duty="8">8%</button>
+              <button type="button" class="chip" data-duty="10">10%</button>
+              <button type="button" class="chip" data-duty="13">13%</button>
+              <button type="button" class="chip" data-duty="20">20%</button>
+            </div>
+            <p class="field-help">관세율은 품목의 HS 코드(국제통일상품분류)에 따라 다릅니다. 한국은 관세청 UNI-PASS, 일본은 세관 관세율표에서 확인하세요.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-vat">부가세율 (VAT)</label>
+            <div class="input-unit">
+              <input id="in-vat" type="number" min="0" step="0.1" value="10" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="vat-chips" role="group" aria-label="부가세율 (VAT)">
+              <button type="button" class="chip" data-vat="0">0%</button>
+              <button type="button" class="chip" data-vat="10">10%</button>
+            </div>
+            <p class="field-help">수입 부가세 = (CIF + 관세) × 10%. 사업자면 매입세액으로 환급받습니다.</p>
+          </div>
+          <div class="field">
+            <label class="opt-check" for="in-vat-recover">
+              <input type="checkbox" id="in-vat-recover" checked>
+              <span class="opt-text"><strong>부가세 환급 가능 (매입세액 공제)</strong><em>체크하면 부가세를 착지도 원가에서 빼고 현금 지출에만 포함합니다. 면세사업자·개인이면 해제하세요.</em></span>
+            </label>
+          </div>
+
+            <h3 class="sub-heading"><span class="sub-num">3</span>목적지 비용 (원화)</h3>
+
+            <p class="field-help" style="margin:6px 0 0">터미널·CFS 처리비, 관세사 통관 대행료, 내륙 운송비, 은행 수수료·서류비를 넣으세요. 원화 기준입니다.</p>
+
+          <div class="field">
+            <label class="field-label" for="in-term">터미널 · CFS 처리비</label>
+            <div class="input-unit">
+              <input id="in-term" type="number" min="0" step="1000" value="200000" inputmode="decimal" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-broker">통관 대행료 (관세사)</label>
+            <div class="input-unit">
+              <input id="in-broker" type="number" min="0" step="1000" value="150000" inputmode="decimal" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-truck">내륙 운송비 (배송)</label>
+            <div class="input-unit">
+              <input id="in-truck" type="number" min="0" step="1000" value="300000" inputmode="decimal" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-bank">은행 수수료 · 서류비</label>
+            <div class="input-unit">
+              <input id="in-bank" type="number" min="0" step="1000" value="80000" inputmode="decimal" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+            <h3 class="sub-heading"><span class="sub-num">4</span>판매가격과 목표 마진</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-price">단위당 판매가 (원)</label>
+            <div class="input-unit">
+              <input id="in-price" type="number" min="0" step="0.5" value="22000" inputmode="decimal" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="field-help">제품 하나를 팔 때 받을 가격입니다. 이 가격으로 마진율·마크업·총이익을 계산합니다.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-target">목표 마진율</label>
+            <div class="input-unit">
+              <input id="in-target" type="number" min="0" step="1" value="30" inputmode="decimal" autocomplete="off" max="95">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="target-chips" role="group" aria-label="목표 마진율">
+              <button type="button" class="chip" data-target="20">20%</button>
+              <button type="button" class="chip" data-target="30">30%</button>
+              <button type="button" class="chip" data-target="40">40%</button>
+              <button type="button" class="chip" data-target="50">50%</button>
+            </div>
+            <p class="field-help">이 마진율을 얻으려면 단위당 얼마에 팔아야 하는지 계산합니다. 마진율 = (판매가 − 원가) ÷ 판매가.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">초기화</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">계산 결과</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">결과 복사</button>
+            <button type="button" class="btn" id="btn-link">공유 링크 복사</button>
+          </div>
+          <p class="result-hint">입력한 값은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">컨테이너 3종 · LCL · 항공 적재 비교</h2>
+            <p class="section-sub">현재 화물 기준으로 20ft·40ft·40ft HC 적재율, LCL 운임 기준(W/M), 항공 청구중량을 나란히 비교합니다.</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-ladder">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-ladder">EXW·FOB → CIF → DDP 단계별 원가</h2>
+            <p class="section-sub">물품가에서 시작해 운임·보험(CIF), 관세, 부가세, 목적지 비용을 차례로 더해 최종 착지도 원가까지 보여줍니다.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="ladder-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-duty">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-duty">관세율별 착지도 원가 · 단위당 원가</h2>
+            <p class="section-sub">관세율만 바꿨을 때 총 착지도 원가와 단위당 원가가 얼마나 달라지는지 비교합니다. 현재 입력값이 강조됩니다.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="duty-table-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">CBM·컨테이너 적재와 착지도 원가, 이렇게 계산됩니다</h2>
+          <p class="guide-lead">수입 원가표는 "부피(CBM)"와 "비용(착지도 원가)" 두 축으로 만듭니다. 계산기에 카톤 크기와 수량을 넣으면 총 부피와 컨테이너 적재율·항공 청구중량·LCL 운임 기준(W/M)이 나오고, 물품가에 운임·보험·관세·부가세·통관비를 차례로 더해 최종 착지도 원가와 단위당 원가를 계산합니다.</p>
+
+          <h3>3단계로 쓰는 법</h3>
+          <ol class="guide-steps">
+            <li><strong>카톤 정보 입력</strong> — 제품별 박스 가로·세로·높이(cm 또는 in), 카톤 수, 카톤당 중량, 카톤당 수량을 넣습니다. 제품이 여러 가지면 "+ 카톤 추가"로 줄을 늘립니다(최대 15행).</li>
+            <li><strong>수입 비용 입력</strong> — 물품 가격(USD 총액), 환율, 운임 방식(총액·컨테이너 FCL·LCL·항공), 관세율·부가세율, 터미널·통관·내륙·은행 비용을 넣습니다. 예시 값이 이미 들어 있어 기본 결과가 바로 보입니다.</li>
+            <li><strong>결과 확인·저장</strong> — 총 CBM, 컨테이너 적재율, CIF, 관세, 부가세, 총 착지도 원가, 단위당 원가, 마진과 목표 마진 판매가를 확인하고 "공유 링크 복사"로 다른 사람에게 그대로 보냅니다. 입력값은 이 브라우저에 자동 저장됩니다.</li>
+          </ol>
+
+          <h3>계산 공식</h3>
+          <div class="formula">
+            <p><strong>총 CBM (m³)</strong> = Σ(가로 cm × 세로 cm × 높이 cm ÷ 1,000,000 × 카톤 수)</p>
+            <p><strong>컨테이너 적재율</strong> = 총 CBM ÷ 공칭 적재 용적 &nbsp;·&nbsp; 20ft 33.2 m³ · 40ft 67.7 m³ · 40ft HC 76.4 m³</p>
+            <p><strong>항공 부피중량 (kg)</strong> = 총 CBM × 1,000,000 ÷ 6,000 &nbsp;·&nbsp; <strong>항공 청구중량</strong> = max(실중량, 부피중량)</p>
+            <p><strong>LCL W/M (운임 톤)</strong> = max(총 CBM, 총 중량(톤))</p>
+            <p><strong>보험료</strong> = (물품가 + 국제운임) × 110% × 요율 &nbsp;·&nbsp; <strong>CIF</strong> = 물품가 + 국제운임 + 보험료</p>
+            <p><strong>관세</strong> = 과세가격(CIF 또는 물품가) × 관세율 &nbsp;·&nbsp; <strong>부가세</strong> = (CIF + 관세) × 부가세율</p>
+            <p><strong>총 착지도 원가</strong> = 물품가 + 운임 + 보험 + 관세 + 목적지 비용 (+ 환급 불가한 부가세)</p>
+            <p><strong>단위당 원가</strong> = 총 착지도 원가 ÷ 총 수량(카톤 수 × 카톤당 수량)</p>
+            <p><strong>마진율</strong> = (판매가 − 단위당 원가) ÷ 판매가 &nbsp;·&nbsp; <strong>목표 마진 판매가</strong> = 단위당 원가 ÷ (1 − 목표 마진율)</p>
+          </div>
+
+          <h3>계산 예시 2가지</h3>
+          <div class="guide-example"><strong>예시 1 — 카톤 2종 200개, 총 12.49 m³ · 20ft 적재율 37.6%</strong><br>52×38×30cm 카톤 120개는 카톤당 0.05928 m³ → 7.11 m³, 52×38×34cm 카톤 80개는 카톤당 0.067184 m³ → 5.37 m³로 합계 <strong>12.49 m³</strong>입니다. 20ft(33.2 m³) 적재율 <strong>37.6%</strong>, 40ft 18.4%, 40ft HC 16.3%입니다. 실중량 2,560 kg과 항공 부피중량(12.49 m³ × 1,000,000 ÷ 6,000 = 2,081 kg) 중 큰 값인 <strong>2,560 kg</strong>이 항공 청구중량이고, LCL W/M은 max(12.49 m³, 2.56톤) = <strong>12.49 W/M</strong>입니다.</div>
+          <div class="guide-example"><strong>예시 2 — 물품 $41,040, LCL $95/W/M, 관세 8% · 부가세 10%</strong><br>운임은 12.49 W/M × $95 = $1,186.39, 보험료는 ($41,040 + $1,186.39) × 110% × 0.3% = $139.35로 <strong>CIF는 $42,365.74</strong>입니다. 여기에 관세 8% $3,389.26과 부가세 10% $4,575.50을 더하고, 터미널 200,000원·통관 150,000원·내륙 300,000원·은행 80,000원(합계 730,000원)을 더합니다. 환율 1,350원 기준 <strong>총 착지도 원가 62,499,245원</strong>(부가세 환급 전제)이고, 4,320개 기준 <strong>단위당 14,467원</strong>입니다. 판매가를 22,000원으로 잡으면 마진 34.2%·마크업 52.1%이고, 마진 30%를 맞추려면 단위당 <strong>20,668원</strong> 이상 받아야 합니다.</div>
+          <div class="guide-example"><strong>예시 3 — 같은 화물을 항공으로 보내면? (kg당 $4.50)</strong><br>항공 운임은 청구중량 2,560 kg × $4.50 = <strong>$11,520</strong>으로, LCL $1,186.39보다 약 9.7배 비쌉니다. 부피가 큰 화물일수록 항공은 부피중량(÷6,000)으로 계산돼 운임이 더 커지므로, 급한 소량이 아니면 해상 LCL이나 컨테이너(FCL)가 유리합니다.</div>
+
+          <h3>인코텀즈 2020 한눈 비교 — 누가 무엇을 내나</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>조건</th><th>매도자(수출자) 부담</th><th>매수자(수입자) 부담</th><th>운송 방식</th></tr></thead>
+              <tbody>
+<tr><th>EXW (공장 인도)</th><td>공장에서 물건을 인도하는 것까지</td><td>수출 통관, 국내 운송, 국제 운임·보험, 수입 통관·관세·부가세, 내륙 운송 전부</td><td>모든 운송</td></tr>
+<tr><th>FOB (본선 인도)</th><td>수출 통관 + 선적항까지 운송·선적</td><td>국제 운임·보험, 수입 통관·관세·부가세, 도착 후 운송</td><td>해상·내륙수로</td></tr>
+<tr><th>CFR (운임 포함)</th><td>수출 통관 + 국제 운임</td><td>보험료, 수입 통관·관세·부가세, 도착 후 운송</td><td>해상·내륙수로</td></tr>
+<tr><th>CIF (운임·보험 포함)</th><td>수출 통관 + 국제 운임 + 보험료</td><td>수입 통관·관세·부가세, 도착 후 운송 (이 계산기의 출발점)</td><td>해상·내륙수로</td></tr>
+<tr><th>DAP (목적지 인도)</th><td>수출 통관 + 국제 운임·보험 + 도착지 인도까지</td><td>수입 통관·관세·부가세</td><td>모든 운송</td></tr>
+<tr><th>DDP (관세 지급 인도)</th><td>목적지 통관·관세·부가세까지 전부 (이 계산기의 도착점)</td><td>도착한 물건을 받기만 하면 됨</td><td>모든 운송</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">인코텀즈 2020은 비용과 위험의 분담을 정할 뿐, 소유권 이전이나 대금 지급 조건은 정하지 않습니다. 실제 계약서의 조건과 통관 방식(수입신고인)을 함께 확인하세요.</p>
+
+          <h3>수입 원가 체크리스트</h3>
+          <ul>
+            <li><strong>운임은 어느 구간까지인지</strong> — FOB의 선적항까지인지, 목적항(터미널)까지인지, 집 앞 배송까지인지에 따라 운임과 목적지 비용이 겹치지 않게 나눠 넣으세요.</li>
+            <li><strong>관세 과세가격 확인</strong> — 한국·일본은 운임·보험을 더한 CIF에 관세를 매기고, 미국은 원칙적으로 물품 거래가격에 매깁니다. 계산기의 "관세 과세가격 기준"을 바꿔 비교하세요.</li>
+            <li><strong>HS 코드별 관세율</strong> — 같은 제품이라도 재질·용도에 따라 관세율이 달라집니다. 한국은 관세청 UNI-PASS, 일본은 세관의 관세율표에서 HS 코드로 확인하세요. 자유무역협정(FTA) 원산지증명이 있으면 관세율이 0%까지 낮아질 수 있습니다.</li>
+            <li><strong>부가세는 사업자면 비용이 아님</strong> — 수입 부가세는 매입세액으로 공제되어 돌아옵니다. "부가세 환급 가능"을 체크하면 착지도 원가에서 빠지고 현금 지출에만 잡힙니다. 면세사업자·개인은 체크를 해제하세요.</li>
+            <li><strong>숨은 목적지 비용</strong> — 컨테이너 반출료·보세창고료·검사 수수료·환급 수수료·내륙 운송비를 빠뜨리면 단위당 원가가 실제보다 낮게 나옵니다.</li>
+            <li><strong>환율은 관세청 고시 환율이나 실제 결제 환율</strong> — 수입 신고일 기준 환율과 실제 송금일 환율이 다르면 차이가 외화환산손익으로 남습니다.</li>
+          </ul>
+
+          <h3>자주 하는 실수</h3>
+          <ul>
+            <li>카톤 크기를 mm나 m로 입력하는 경우 — 계산기 입력 단위는 cm(또는 in)입니다. 52cm 박스를 520으로 넣으면 CBM이 1,000배 커집니다.</li>
+            <li>카톤 수와 카톤당 수량을 바꿔 넣는 경우 — "카톤 수"는 박스 개수, "카톤당 수량"은 박스 하나에 든 제품 개수입니다.</li>
+            <li>적재율 100%를 채운다고 컨테이너에 다 들어간다고 생각하는 경우 — 실제로는 파렛트·적재 방식 때문에 80~90% 수준에서 멈추는 경우가 많습니다.</li>
+            <li>항공 운임을 실중량으로만 계산하는 경우 — 부피가 큰 화물은 부피중량(÷6,000)이 더 커서 그 값으로 청구됩니다.</li>
+            <li>부가세를 원가에 넣은 채 마진을 계산하는 경우 — 사업자면 부가세를 빼고 마진을 봐야 실제 수익이 보입니다.</li>
+            <li>관세율 0%를 가정하고 가격을 정하는 경우 — 실제 HS 코드 관세율과 FTA 적용 여부를 확인한 뒤 최종 가격을 정하세요.</li>
+          </ul>
+          <p class="guide-more">관련 계산기: <a href="../us-stock-tax-calculator/">미국주식 양도소득세 계산기</a> · <a href="../isa-pension-tax-calculator/">ISA·연금저축·IRP 절세 계산기</a> · <a href="../loan-interest-calculator/">대출이자 계산기</a> · <a href="../compound-growth-calculator/">복리·적립식 투자 시뮬레이터</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">함께 쓰면 좋은 무료 도구</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../">
+            <span class="related-tag">Web Tools 허브</span>
+            <strong>무료 웹 도구 허브 — 계산기·변환 도구 모음</strong>
+            <span class="related-desc">CBM·착지도 원가 계산기를 포함한 모든 무료 도구를 한곳에서. 가입·설치 없이 바로 쓰고, 새로운 도구가 매일 추가됩니다.</span>
+            <span class="related-cta">도구 모아 보기 →</span>
+          </a>
+          <a class="related-card" href="../us-stock-tax-calculator/">
+            <span class="related-tag">환율 · 세금</span>
+            <strong>미국주식 양도소득세 계산기</strong>
+            <span class="related-desc">종목별 매매 내역으로 손익통산·수수료·250만 원 공제를 반영한 22% 양도소득세와 세후 수익을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../isa-pension-tax-calculator/">
+            <span class="related-tag">세금 · 절세</span>
+            <strong>ISA·연금저축·IRP 절세 계산기</strong>
+            <span class="related-desc">연금저축·IRP 세액공제 환급액과 ISA 비과세·9.9% 분리과세 절세액, 만기 전환 추가 환급을 계산합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../loan-interest-calculator/">
+            <span class="related-tag">대출 · 이자</span>
+            <strong>대출이자 계산기</strong>
+            <span class="related-desc">원리금균등·원금균등·만기일시 상환액과 거치기간·중도상환 시나리오를 비교합니다.</span>
+            <span class="related-cta">계산기 열기 →</span>
+          </a>
+          <a class="related-card" href="../compound-growth-calculator/">
+            <span class="related-tag">복리 · 투자</span>
+            <strong>복리·적립식 투자 시뮬레이터</strong>
+            <span class="related-desc">초기 투자금·월 적립금·연 수익률로 5·10·20·30년 후 예상 자산과 누적 원금, 순수익을 계산합니다.</span>
+            <span class="related-cta">시뮬레이터 열기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>CBM은 어떻게 계산하나요?</summary>
+            <div class="faq-a"><p>가로 × 세로 × 높이(cm) ÷ 1,000,000 × 카톤 수가 카톤 한 종류의 CBM(입방미터, m³)입니다. 예를 들어 52×38×30cm 박스는 59,280 cm³ = 0.05928 m³이고, 120개면 7.11 m³입니다. 제품이 여러 가지면 제품별 CBM을 모두 더합니다. 계산기는 최대 15행까지 자동으로 합산합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>20ft·40ft·40ft HC 컨테이너에는 얼마나 들어가나요?</summary>
+            <div class="faq-a"><p>공칭 적재 용적은 20ft 33.2 m³, 40ft 67.7 m³, 40ft HC(하이큐브) 76.4 m³입니다. 다만 실제로는 파렛트와 적재 방식 때문에 80~90% 선에서 멈추는 경우가 많습니다. 적재율이 85%를 넘으면 컨테이너 한 대를 더 잡거나 배치를 조정하는 것이 안전합니다. 계산기는 필요 대수(올림)와 남는 용적을 함께 보여줍니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>항공 부피중량 ÷6,000은 무엇인가요?</summary>
+            <div class="faq-a"><p>항공사와 포워더가 부피가 큰 화물의 운임을 매길 때 쓰는 기준으로, 6,000 cm³(가로×세로×높이)를 1 kg으로 봅니다. 부피중량(kg) = 총 CBM × 1,000,000 ÷ 6,000입니다. 실제 중량과 부피중량 중 큰 값이 청구중량(과금중량)이 됩니다. 예: 12.49 m³면 부피중량 2,081 kg이고, 실중량 2,560 kg이면 2,560 kg으로 계산합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>LCL W/M(운임 톤)은 어떻게 계산하나요?</summary>
+            <div class="faq-a"><p>W/M은 Weight or Measurement의 약자로, 1 m³(부피) 또는 1톤(중량) 중 큰 값을 1 W/M으로 봅니다. 예를 들어 부피 12.49 m³, 중량 2.56톤이면 W/M은 12.49이고, LCL 단가가 $95/W/M이면 운임은 12.49 × $95 = $1,186.39입니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>착지도 원가(Landed Cost)란 무엇인가요?</summary>
+            <div class="faq-a"><p>물건이 목적지 창고에 도착할 때까지 실제로 들어간 모든 비용입니다. 물품가(EXW/FOB) + 국제 운임 + 보험료 + 수입 관세 + 부가세 + 터미널·통관·내륙 운송·은행 수수료를 모두 더합니다. DDP 가격이나 국내 판매가를 정할 때의 기준 원가이며, 부가세는 사업자라면 매입세액으로 돌려받으므로 원가에서 빼고 따로 봅니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>CIF와 DDP는 무엇이 다른가요?</summary>
+            <div class="faq-a"><p>CIF(Cost, Insurance and Freight)는 매도자가 목적항까지 운임과 보험료를 부담하는 조건이고, 수입 통관·관세·부가세는 매수자 몫입니다. DDP(Delivered Duty Paid)는 매도자가 목적지 통관·관세·부가세까지 모두 부담해 물건을 받기만 하면 되는 조건입니다. 계산기의 단계별 표에서 물품가(FOB) → CIF → 관세 → 목적지 비용 → 착지도 원가(사실상 DDP 원가) 순서로 어디까지 포함됐는지 확인할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>수입 부가세는 원가에 넣어야 하나요?</summary>
+            <div class="faq-a"><p>사업자(과세사업자)라면 수입 부가세는 매입세액으로 공제되어 돌아오므로 착지도 원가에서 빼고 현금 지출에만 넣습니다. 계산기의 &#x27;부가세 환급 가능&#x27;을 체크하면 그렇게 계산합니다. 면세사업자나 개인이라면 다시 돌려받지 못하므로 체크를 해제해 부가세를 원가에 포함하세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>관세는 무엇에 매기나요? CIF 기준인가요?</summary>
+            <div class="faq-a"><p>한국과 일본은 운임과 보험료를 더한 CIF 가격을 과세가격으로 삼아 관세를 매기고, 미국은 원칙적으로 물품 거래가격(물품가)에만 매깁니다. 계산기의 &#x27;관세 과세가격 기준&#x27;에서 CIF와 물품가를 바꿔 결과를 비교해 보세요. 관세율은 품목의 HS 코드별로 다르며, 자유무역협정(FTA) 원산지증명을 갖추면 세율이 낮아질 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>환율은 어느 것을 넣어야 하나요?</summary>
+            <div class="faq-a"><p>수입 신고를 할 때는 관세청 고시 환율이 적용되고, 대금을 보내는 날에는 은행의 실제 결제 환율이 적용됩니다. 원가 계산에는 관세청 고시 환율(신고일 기준)이나 실제 송금 환율을 넣으면 되고, 두 환율의 차이는 외화환산손익으로 남습니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">계산 가정과 기준</h2>
+        <ul>
+          <li>총 CBM = Σ(가로 × 세로 × 높이 ÷ 1,000,000 × 카톤 수)이며, 입력 단위가 in이면 1 in = 2.54 cm, lb이면 1 lb = 0.45359237 kg으로 환산합니다.</li>
+          <li>컨테이너 공칭 적재 용적은 20ft 33.2 m³, 40ft 67.7 m³, 40ft HC 76.4 m³입니다. 적재율 = 총 CBM ÷ 용적, 필요 대수 = 올림(총 CBM ÷ 용적). 컨테이너 자체 중량·파렛트·적재 손실은 반영하지 않았습니다.</li>
+          <li>항공 부피중량 = 총 CBM × 1,000,000 ÷ 6,000, 항공 청구중량 = max(실중량, 부피중량). LCL W/M = max(총 CBM, 총 중량 ÷ 1,000).</li>
+          <li>보험료 = (물품가 + 국제운임) × 110% × 보험료율. 보험료율 기본값 0.3%는 예시입니다.</li>
+          <li>관세 = 과세가격(CIF 또는 물품가) × 관세율, 부가세 = (CIF + 관세) × 부가세율. 부가세 환급을 체크하면 부가세를 착지도 원가에서 제외하고 현금 지출에만 포함합니다.</li>
+          <li>목적지 비용(터미널·CFS, 통관 대행, 내륙 운송, 은행·서류)은 원화로 입력하며, 결제 통화(USD) 금액은 환율로 환산한 값입니다. 원 단위 반올림은 각 표시 단계에서 합니다.</li>
+          <li>마진율 = (판매가 − 단위당 원가) ÷ 판매가, 마크업 = (판매가 − 단위당 원가) ÷ 단위당 원가, 목표 마진 판매가 = 단위당 원가 ÷ (1 − 목표 마진율).</li>
+          <li>관세율·부가세율·환율·운임은 실제 계약과 신고 내용에 따라 달라집니다. 이 계산기는 참고용이며 통관·세무·계약상의 책임을 지지 않습니다.</li>
+          <li>입력값은 서버로 전송되지 않고 이 브라우저(localStorage)와 공유 링크에만 저장됩니다.</li>
+        </ul>
+      </section>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">함께 읽으면 좋은 글</h2>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../blog/posts/us-stock-tax-ko.html"><span class="wt-related-kicker">블로그</span><span class="wt-related-name">미국주식 수익 1,000만 원이면 양도세 얼마? 250만 원 공제·22%·손익통산 계산</span><span class="wt-related-desc">미국주식을 팔아서 수익이 났는데, 세금은 얼마나 나올까요? 해외주식(미국주식) 양도차익은 손익통산 → 연 250만 원 기본공제 → 22%(국세 20% + 지방소득세 2%) 순서로 세금을 계산해요. 종목별…</span></a></li>
+        <li><a class="wt-related-card" href="../blog/posts/travel-osaka-kyoto-winter-ko.html"><span class="wt-related-kicker">블로그</span><span class="wt-related-name">오사카·교토 겨울 3박 4일, 1월 68만 원이면 될까?</span><span class="wt-related-desc">2027년 1월에 오사카·교토 3박 4일을 간다면, 2인 1실 기준 1인 자유여행 경비는 항공 30만 원·식비 20만 7,000원·숙박 12만 2,000원 등 모두 68만 3,000원 으로 계산돼요. 같은 기간…</span></a></li>
+        <li><a class="wt-related-card" href="../blog/posts/dsr-mortgage-ko.html"><span class="wt-related-kicker">블로그</span><span class="wt-related-name">연봉 6,000만 원 주택담보대출 한도 얼마까지? 스트레스 총부채원리금상환비율 1.2%p·40% 적용 계산</span><span class="wt-related-desc">연봉 6,000만 원으로 주택담보대출을 얼마까지 받을 수 있을까요? 스트레스 총부채원리금상환비율 가산금리(예: 수도권 1.2%p)와 총부채원리금상환비율 한도(은행권 40%), 기존 대출을 넣으면 최대 대출…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">이 계산기는 참고용 시뮬레이션이며 실제 운임·관세·부가세·환율은 품목(HS 코드), 계약 조건, 신고일 기준에 따라 달라집니다. 수입 신고와 가격 결정 전에 관세사·관세청 안내를 확인하세요.</p>
+      <p class="footer-meta">© 2026 Web Tools · 쿠키·추적 없음 · 모든 계산은 브라우저에서 실행됩니다.</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../about/">소개</a>
+        <a href="../privacy/">개인정보처리방침</a>
+        <a href="../contact/">문의</a>
+        <a href="../disclaimer/">면책조항</a>
+      </nav>
+      <!-- sns-follow -->
+      <nav class="footer-social" aria-label="히나 인사이트 인스타그램·스레드·유튜브 팔로우">
+        <span class="footer-social-label">팔로우</span>
+        <a href="https://www.instagram.com/hina.insight.kr/" target="_blank" rel="noopener noreferrer">Instagram @hina.insight.kr</a>
+        <a href="https://www.threads.com/@hina.insight.kr" target="_blank" rel="noopener noreferrer">Threads @hina.insight.kr</a>
+        <a href="https://www.youtube.com/channel/UCqks2Mokh5zv0R060r8q3TA" target="_blank" rel="noopener noreferrer">YouTube @히나의하루</a>
+        <a href="https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw" target="_blank" rel="noopener noreferrer">YouTube @히나인사이트</a>
+      </nav>
+      <!-- /sns-follow -->
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>

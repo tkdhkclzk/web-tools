@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit | Web Tools</title>
+  <meta name="description" content="Enter carton length × width × height, quantity and weight to get total CBM, 20ft/40ft/40HC container fill, air volumetric weight (÷6,000) and LCL W/M — then add FX rate, freight, insurance, duty, VAT/GST, terminal, brokerage and trucking to see CIF, DDP landed cost, cost per unit, margin and the price for your target margin. Incoterms 2020 comparison and FAQ included.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
+  <meta property="og:description" content="Carton sizes and quantities in → total CBM, container fill, air chargeable weight, CIF, duty, VAT/GST, DDP landed cost per unit and margin out.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
+  <meta property="og:site_name" content="Web Tools">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-en.png">
+  <meta property="og:image:alt" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1520">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
+  <meta name="twitter:description" content="Total CBM, container fill, air volumetric weight (÷6,000), LCL W/M, import landed cost (CIF → DDP), cost per unit and margin in one page.">
+  <meta name="twitter:image" content="https://tkdhkclzk.github.io/web-tools/charts/cbm-landed-cost-2026-12-26-en.png">
+  <meta name="twitter:image:alt" content="CBM, Container Load &amp; Landed Cost Calculator — Duty, VAT, DDP Cost per Unit">
+  <link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
+  <link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/">
+  <link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 40l12-12 9 9 19-19'/%3E%3Cpath d='M40 18h12v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('web-tools:theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CBM, Container Load & Landed Cost Calculator",
+  "url": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/",
+  "description": "Enter carton length × width × height, quantity and weight to get total CBM, 20ft/40ft/40HC container fill, air volumetric weight (÷6,000) and LCL W/M — then add FX rate, freight, insurance, duty, VAT/GST, terminal, brokerage and trucking to see CIF, DDP landed cost, cost per unit, margin and the price for your target margin. Incoterms 2020 comparison and FAQ included.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate CBM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CBM (cubic metres) = length × width × height in centimetres ÷ 1,000,000 × cartons. A 52×38×30 cm carton is 59,280 cm³ = 0.05928 m³, so 120 of them take 7.11 m³. Add the CBM of every product line. The calculator sums up to 15 rows for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much fits in a 20ft, 40ft or 40ft HC container?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nominal capacities are 33.2 m³ for 20ft, 67.7 m³ for 40ft and 76.4 m³ for 40ft HC (high cube). In practice, pallets and stacking usually stop you at 80–90% of that. Above roughly 85% fill it is safer to plan another container or rearrange the load. The calculator shows the containers needed (rounded up) and the space left over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is volumetric weight and the ÷6,000 divisor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Air carriers price bulky cargo on volume: 6,000 cm³ (length × width × height) counts as 1 kg. Volumetric weight (kg) = total CBM × 1,000,000 ÷ 6,000. The chargeable weight is the larger of actual weight and volumetric weight. Example: 12.49 m³ gives 2,081 kg volumetric; with 2,560 kg actual, you are charged for 2,560 kg."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is LCL W/M (revenue ton)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "W/M stands for Weight or Measurement: 1 m³ or 1 tonne, whichever is larger, is one W/M. With 12.49 m³ and 2.56 tonnes, W/M is 12.49. At $95/W/M the LCL freight is 12.49 × $95 = $1,186.39."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is landed cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every cost to get the goods to your door: goods (EXW/FOB) + international freight + insurance + import duty + VAT/GST + terminal, brokerage, inland trucking and bank fees. It is the cost base for a DDP price or a domestic selling price. For a VAT-registered business, import VAT/GST is reclaimed as input tax and tracked separately from cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between CIF and DDP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under CIF (Cost, Insurance and Freight) the seller pays freight and insurance to the destination port; the buyer handles import clearance, duty and VAT/GST. Under DDP (Delivered Duty Paid) the seller covers import clearance, duty and VAT/GST too, so the buyer simply receives the goods. The step table shows where your quote sits: goods (FOB) → CIF → duty → destination charges → landed cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is import VAT/GST part of landed cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a registered business, import VAT/GST is usually recovered as an input tax credit, so it is left out of the landed cost and shown in cash out only. Tick 'VAT/GST recoverable' to do that. Exempt businesses and private buyers cannot reclaim it, so untick the box to add it to cost. US importers have no federal VAT — only sales tax when the goods are sold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is duty calculated on CIF or on the goods value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Korea and Japan assess duty on CIF (goods + freight + insurance); the US generally assesses it on the transaction value of the goods only. Switch 'Duty basis' to compare. Rates depend on the HS code, and a free trade agreement (FTA) certificate of origin can bring the rate down — sometimes to 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which exchange rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Customs applies its own published rate on the declaration date, while your bank applies the rate on the payment date. For a cost sheet, use the customs rate (declaration date) or the actual payment rate; the gap between them ends up as an FX gain or loss."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free Web Tools Hub", "item": "https://tkdhkclzk.github.io/web-tools/en/"}, {"@type": "ListItem", "position": 2, "name": "CBM, Container Load & Landed Cost Calculator", "item": "https://tkdhkclzk.github.io/web-tools/cbm-landed-cost-calculator/en/"}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V76NEQD7BP');
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./">
+
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z"/>
+            <path d="M3 8.5 12 13l9-4.5M12 13v7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CBM & Landed Cost Calculator</span>
+          <span class="brand-tagline">Web Tools · free online tool</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="../" lang="ko" hreflang="ko">KO</a>
+          <a href="./" class="is-active" lang="en" hreflang="en" aria-current="page">EN</a>
+          <a href="../ja/" lang="ja" hreflang="ja">JA</a>
+        </nav>
+        <a class="hub-link" href="../../en/">← Hub</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle light / dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-eyebrow">Free · no sign-up · nothing to install</p>
+        <h1>CBM, Container Load &amp; Landed Cost Calculator</h1>
+        <p class="hero-sub">Enter carton size and quantity to get <strong>total CBM</strong>, <strong>20ft / 40ft / 40ft HC container fill</strong>, <strong>air volumetric weight (÷6,000)</strong> and <strong>LCL W/M</strong>. Then add FX rate, freight, insurance, duty, VAT/GST and clearance fees to see the <strong>import landed cost (CIF → DDP)</strong> and <strong>cost per unit and margin</strong>. Example values are loaded, so a result appears immediately.</p>
+      </section>
+
+      <div class="layout">
+        <form class="card" id="calc-form" novalidate aria-labelledby="h-inputs">
+          <h2 class="card-heading" id="h-inputs">Enter your cargo and import costs</h2>
+
+          <h3 class="sub-heading"><span class="sub-num">1</span>Cargo &amp; packing (up to 15 carton rows)</h3>
+
+          <div class="field">
+            <span class="field-label" id="lbl-unitsys">Units</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-unitsys">
+              <label class="seg-opt"><input type="radio" name="unitsys" value="metric" checked><span>cm · kg (metric)</span></label>
+              <label class="seg-opt"><input type="radio" name="unitsys" value="imperial"><span>in · lb (imperial)</span></label>
+            </div>
+            <p class="field-help">Switching units converts the numbers you typed. Results (CBM, kg, fill) are always shown in m³ and kg, the international shipping standard.</p>
+          </div>
+
+          <div id="carton-rows"></div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-sm" id="btn-add-row">+ Add carton row</button>
+            <span class="field-help" style="margin:0">Enter length, width, height, cartons, weight per carton and units per carton. The result updates on the right (below on mobile).</span>
+          </div>
+
+
+          <h3 class="sub-heading"><span class="sub-num">2</span>Import costs (EXW/FOB → CIF → DDP)</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-goods">Goods value (USD, total)</label>
+            <div class="input-unit">
+              <input id="in-goods" type="number" min="0" step="10" value="41040" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="field-help">e.g. 4,320 units × $9.50 = $41,040. Use the EXW/FOB amount on the supplier's invoice.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-fx">FX rate (1 USD = ? USD)</label>
+            <div class="input-unit">
+              <input id="in-fx" type="number" min="0" step="1" value="1" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <div class="chips" id="fx-chips" role="group" aria-label="FX rate (1 USD = ? USD)">
+              <button type="button" class="chip" data-fx="1">$1.00</button>
+              <button type="button" class="chip" data-fx="0.92">0.92</button>
+              <button type="button" class="chip" data-fx="0.79">0.79</button>
+            </div>
+            <p class="field-help">Leave at 1 for US dollars. Enter your own factor if you buy in USD and report landed cost in another currency (figures keep the $ sign).</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-freightmode">Freight mode</span>
+            <div class="seg seg-4" role="radiogroup" aria-labelledby="lbl-freightmode">
+              <label class="seg-opt"><input type="radio" name="freightmode" value="amount"><span>Fixed amount</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="fcl"><span>Container (FCL)</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="lcl" checked><span>LCL (W/M)</span></label>
+              <label class="seg-opt"><input type="radio" name="freightmode" value="air"><span>Air (kg)</span></label>
+            </div>
+          </div>
+
+          <div class="field" id="fcl-box" hidden>
+            <span class="field-label" id="lbl-container">Container type (FCL)</span>
+            <div class="seg seg-3" role="radiogroup" aria-labelledby="lbl-container">
+              <label class="seg-opt"><input type="radio" name="container" value="c20" checked><span>20ft (33.2 m³)</span></label>
+              <label class="seg-opt"><input type="radio" name="container" value="c40"><span>40ft (67.7 m³)</span></label>
+              <label class="seg-opt"><input type="radio" name="container" value="c40hc"><span>40ft HC (76.4 m³)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-freight" id="freight-rate-label">LCL rate (USD / W/M)</label>
+            <div class="input-unit">
+              <input id="in-freight" type="number" min="0" step="1" value="95" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="field-help" id="freight-help">W/M = the larger of CBM and weight in tonnes. Changing the mode changes what this field means.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-ins">Insurance rate (on 110% of goods + freight)</label>
+            <div class="input-unit">
+              <input id="in-ins" type="number" min="0" step="0.05" value="0.3" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-help">Insurance = (goods + freight) × 110% × rate. Usually 0.2–0.5%; enter 0 if you do not insure.</p>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-dutybase">Duty basis</span>
+            <div class="seg seg-2" role="radiogroup" aria-labelledby="lbl-dutybase">
+              <label class="seg-opt"><input type="radio" name="dutybase" value="cif"><span>CIF (Korea, Japan, EU)</span></label>
+              <label class="seg-opt"><input type="radio" name="dutybase" value="goods" checked><span>Goods value (US)</span></label>
+            </div>
+            <p class="field-help">Korea and Japan assess duty on CIF (goods + freight + insurance). The US generally assesses duty on the transaction value of the goods only.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="in-duty">Duty rate (HS code)</label>
+            <div class="input-unit">
+              <input id="in-duty" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="duty-chips" role="group" aria-label="Duty rate (HS code)">
+              <button type="button" class="chip" data-duty="0">0%</button>
+              <button type="button" class="chip" data-duty="5">5%</button>
+              <button type="button" class="chip" data-duty="8">8%</button>
+              <button type="button" class="chip" data-duty="10">10%</button>
+              <button type="button" class="chip" data-duty="13">13%</button>
+              <button type="button" class="chip" data-duty="20">20%</button>
+            </div>
+            <p class="field-help">Duty rates depend on the item's Harmonized System (HS) code — check the HTSUS in the US, UNI-PASS in Korea or the Japan Customs tariff.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-vat">VAT / GST rate</label>
+            <div class="input-unit">
+              <input id="in-vat" type="number" min="0" step="0.1" value="0" inputmode="decimal" autocomplete="off" max="100">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="vat-chips" role="group" aria-label="VAT / GST rate">
+              <button type="button" class="chip" data-vat="0">0%</button>
+              <button type="button" class="chip" data-vat="5">5%</button>
+              <button type="button" class="chip" data-vat="10">10%</button>
+              <button type="button" class="chip" data-vat="20">20%</button>
+            </div>
+            <p class="field-help">US importers pay 0% federal VAT. EU/UK 20%, Australia 10% GST, Canada 5% GST. VAT/GST = (CIF + duty) × rate.</p>
+          </div>
+          <div class="field">
+            <label class="opt-check" for="in-vat-recover">
+              <input type="checkbox" id="in-vat-recover" checked>
+              <span class="opt-text"><strong>VAT/GST recoverable (input tax credit)</strong><em>When ticked, VAT/GST is left out of the landed cost and appears only in cash out. Untick for exempt businesses or private buyers.</em></span>
+            </label>
+          </div>
+
+            <h3 class="sub-heading"><span class="sub-num">3</span>Destination charges (USD)</h3>
+
+            <p class="field-help" style="margin:6px 0 0">Terminal handling/CFS, customs broker, inland trucking and bank/document fees. Entered in USD.</p>
+
+          <div class="field">
+            <label class="field-label" for="in-term">Terminal handling / CFS</label>
+            <div class="input-unit">
+              <input id="in-term" type="number" min="0" step="1000" value="200" inputmode="decimal" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-broker">Customs broker fee</label>
+            <div class="input-unit">
+              <input id="in-broker" type="number" min="0" step="1000" value="150" inputmode="decimal" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-truck">Inland trucking / drayage</label>
+            <div class="input-unit">
+              <input id="in-truck" type="number" min="0" step="1000" value="300" inputmode="decimal" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-bank">Bank charges &amp; documents</label>
+            <div class="input-unit">
+              <input id="in-bank" type="number" min="0" step="1000" value="80" inputmode="decimal" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+            <h3 class="sub-heading"><span class="sub-num">4</span>Selling price and target margin</h3>
+
+          <div class="field">
+            <label class="field-label" for="in-price">Selling price per unit ($)</label>
+            <div class="input-unit">
+              <input id="in-price" type="number" min="0" step="0.5" value="17.5" inputmode="decimal" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+            <p class="field-help">What you will charge for one unit. Gross margin, markup and gross profit are calculated from this price.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="in-target">Target margin</label>
+            <div class="input-unit">
+              <input id="in-target" type="number" min="0" step="1" value="30" inputmode="decimal" autocomplete="off" max="95">
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="target-chips" role="group" aria-label="Target margin">
+              <button type="button" class="chip" data-target="20">20%</button>
+              <button type="button" class="chip" data-target="30">30%</button>
+              <button type="button" class="chip" data-target="40">40%</button>
+              <button type="button" class="chip" data-target="50">50%</button>
+            </div>
+            <p class="field-help">Shows the price you need to charge per unit to hit this margin. Margin = (price − cost) ÷ price.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </form>
+
+        <section class="card result-card" aria-labelledby="h-summary">
+          <h2 class="card-heading" id="h-summary">Result</h2>
+          <div id="summary-body"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+            <button type="button" class="btn" id="btn-link">Copy share link</button>
+          </div>
+          <p class="result-hint">Inputs are saved in this browser only and are never sent to a server.</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-compare">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-compare">Container types, LCL and air compared</h2>
+            <p class="section-sub">For the current cargo: fill rate for 20ft, 40ft and 40ft HC, the LCL freight ton (W/M) and the air chargeable weight side by side.</p>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-ladder">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-ladder">EXW / FOB → CIF → DDP, step by step</h2>
+            <p class="section-sub">From the goods value through freight and insurance (CIF), duty, VAT/GST and destination charges to the final landed cost.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="ladder-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-duty">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="h-duty">Landed cost by duty rate</h2>
+            <p class="section-sub">How total landed cost and cost per unit move as the duty rate changes. Your current rate is highlighted.</p>
+          </div>
+        </div>
+        <div class="card table-card" id="duty-table-body"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-guide">
+        <div class="card guide-card">
+          <h2 id="h-guide">How CBM, container fill and landed cost are calculated</h2>
+          <p class="guide-lead">An import cost sheet stands on two legs: how much space the shipment takes (CBM) and what it really costs to get it to your door (landed cost). Enter carton sizes and quantities to get total CBM, container fill, air chargeable weight and the LCL freight ton (W/M). Then goods value + freight + insurance + duty + VAT/GST + destination charges add up to the total landed cost and the landed cost per unit.</p>
+
+          <h3>Three steps</h3>
+          <ol class="guide-steps">
+            <li><strong>Enter your cartons</strong> — length, width, height (cm or in), cartons, weight per carton and units per carton for each product. Use "+ Add carton row" for more products (up to 15 rows).</li>
+            <li><strong>Enter the import costs</strong> — goods value (USD), FX rate, freight mode (fixed amount, FCL container, LCL or air), duty rate, VAT/GST rate and terminal, brokerage, trucking and bank fees. Example values are already loaded, so you see a result right away.</li>
+            <li><strong>Read and share the result</strong> — total CBM, container fill, CIF, duty, VAT/GST, total landed cost, cost per unit, margin and the price you need for your target margin. "Copy share link" sends the whole scenario to a colleague. Inputs are saved in this browser only.</li>
+          </ol>
+
+          <h3>Formulas</h3>
+          <div class="formula">
+            <p><strong>Total CBM (m³)</strong> = Σ(length cm × width cm × height cm ÷ 1,000,000 × cartons)</p>
+            <p><strong>Container fill</strong> = total CBM ÷ nominal capacity &nbsp;·&nbsp; 20ft 33.2 m³ · 40ft 67.7 m³ · 40ft HC 76.4 m³</p>
+            <p><strong>Air volumetric weight (kg)</strong> = total CBM × 1,000,000 ÷ 6,000 &nbsp;·&nbsp; <strong>chargeable weight</strong> = max(actual kg, volumetric kg)</p>
+            <p><strong>LCL W/M (revenue ton)</strong> = max(total CBM, total weight in tonnes)</p>
+            <p><strong>Insurance</strong> = (goods + freight) × 110% × rate &nbsp;·&nbsp; <strong>CIF</strong> = goods + freight + insurance</p>
+            <p><strong>Duty</strong> = dutiable value (CIF or goods) × duty rate &nbsp;·&nbsp; <strong>VAT/GST</strong> = (CIF + duty) × rate</p>
+            <p><strong>Total landed cost</strong> = goods + freight + insurance + duty + destination charges (+ VAT/GST when not recoverable)</p>
+            <p><strong>Landed cost per unit</strong> = total landed cost ÷ total units (cartons × units per carton)</p>
+            <p><strong>Gross margin</strong> = (price − cost per unit) ÷ price &nbsp;·&nbsp; <strong>price for a target margin</strong> = cost per unit ÷ (1 − target margin)</p>
+          </div>
+
+          <h3>Two worked examples</h3>
+          <div class="guide-example"><strong>Example 1 — 200 cartons, 12.49 m³ · 20ft fill 37.6%</strong><br>120 cartons at 52×38×30 cm are 0.05928 m³ each → 7.11 m³, and 80 cartons at 52×38×34 cm are 0.067184 m³ each → 5.37 m³, for <strong>12.49 m³</strong> in total. That fills 20ft (33.2 m³) to <strong>37.6%</strong>, 40ft to 18.4% and 40ft HC to 16.3%. Actual weight is 2,560 kg; volumetric weight is 12.49 m³ × 1,000,000 ÷ 6,000 = 2,081 kg, so the air chargeable weight is <strong>2,560 kg</strong>. LCL W/M = max(12.49 m³, 2.56 t) = <strong>12.49 W/M</strong>.</div>
+          <div class="guide-example"><strong>Example 2 — $41,040 of goods, LCL at $95/W/M, 8% duty, 0% VAT (US)</strong><br>Freight is 12.49 W/M × $95 = $1,186.39 and insurance is ($41,040 + $1,186.39) × 110% × 0.3% = $139.35, so <strong>CIF is $42,365.74</strong>. US duty applies to the goods value: $41,040 × 8% = $3,283.20; VAT/GST is 0%; destination charges are $730. <strong>Total landed cost: $46,378.94</strong>, or <strong>$10.74 per unit</strong> across 4,320 units. At a $17.50 selling price the gross margin is 38.7% (markup 63.0%); a 30% margin needs <strong>$15.34</strong> per unit.</div>
+          <div class="guide-example"><strong>Example 3 — the same shipment by air ($4.50/kg)</strong><br>Air freight is 2,560 kg × $4.50 = <strong>$11,520</strong>, about 9.7 times the $1,186.39 LCL cost. Bulky goods are charged on volumetric weight (÷6,000), which pushes the bill even higher — sea LCL or a container is usually cheaper unless the goods are small and urgent.</div>
+
+          <h3>Incoterms 2020 at a glance — who pays for what</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Term</th><th>Seller pays</th><th>Buyer pays</th><th>Mode</th></tr></thead>
+              <tbody>
+<tr><th>EXW (Ex Works)</th><td>Making the goods available at the factory</td><td>Export clearance, inland haulage, main freight, insurance, import clearance, duty, VAT/GST, delivery</td><td>Any mode</td></tr>
+<tr><th>FOB (Free On Board)</th><td>Export clearance + haulage to and loading on the vessel</td><td>Main freight, insurance, import clearance, duty, VAT/GST, on-carriage</td><td>Sea and inland waterway</td></tr>
+<tr><th>CFR (Cost and Freight)</th><td>Export clearance + main freight</td><td>Insurance, import clearance, duty, VAT/GST, on-carriage</td><td>Sea and inland waterway</td></tr>
+<tr><th>CIF (Cost, Insurance and Freight)</th><td>Export clearance + main freight + insurance</td><td>Import clearance, duty, VAT/GST, on-carriage (this calculator's starting point)</td><td>Sea and inland waterway</td></tr>
+<tr><th>DAP (Delivered at Place)</th><td>Export clearance + freight + insurance + delivery to the named place</td><td>Import clearance, duty, VAT/GST</td><td>Any mode</td></tr>
+<tr><th>DDP (Delivered Duty Paid)</th><td>Everything, including import clearance, duty and VAT/GST (this calculator's end point)</td><td>Just receive the goods</td><td>Any mode</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-help">Incoterms 2020 allocate costs and risk between buyer and seller. They do not settle who owns the goods or when payment is due — check your contract and who is named as importer of record.</p>
+
+          <h3>Import cost checklist</h3>
+          <ul>
+            <li><strong>Check where freight ends</strong> — to the loading port (FOB), to the destination terminal, or to your door. Make sure freight and destination charges do not double count the same leg.</li>
+            <li><strong>Confirm the dutiable value</strong> — Korea and Japan assess duty on CIF (goods + freight + insurance); the US generally uses the transaction value of the goods. Toggle "duty base" to compare.</li>
+            <li><strong>Look up the HS code rate</strong> — duty rates vary by material and use. Check the Harmonized System (HS) code on the customs tariff (HTSUS in the US, UNI-PASS in Korea, Japan Customs). A free trade agreement (FTA) certificate of origin can cut the rate to 0%.</li>
+            <li><strong>VAT/GST is not always a cost</strong> — registered businesses usually reclaim import VAT/GST as input tax. Tick "VAT/GST recoverable" to keep it out of the landed cost and inside cash out only. US importers have no federal VAT, only sales tax at sale.</li>
+            <li><strong>Hidden destination fees</strong> — terminal handling, CFS charges, customs brokerage, bonded warehouse storage, exam fees, drayage, port congestion fees and bank charges add up fast.</li>
+            <li><strong>Pick the right FX rate</strong> — customs uses its own published rate on the declaration date, while your bank uses the rate on the payment date. The difference lands in your FX gain or loss.</li>
+          </ul>
+
+          <h3>Common mistakes</h3>
+          <ul>
+            <li>Entering carton size in millimetres or metres — the calculator expects cm (or inches). Typing 520 for a 52 cm box multiplies CBM by 1,000.</li>
+            <li>Swapping "cartons" and "units per carton" — cartons is the number of boxes; units per carton is how many pieces sit in each box.</li>
+            <li>Assuming a 100% fill rate fits — pallets and stacking usually stop you at 80–90% of a container's nominal capacity.</li>
+            <li>Billing air freight on actual weight only — bulky cargo is charged on volumetric weight (÷6,000) when that is higher.</li>
+            <li>Adding recoverable VAT/GST into the cost before checking margin — for a registered business it distorts the real profit.</li>
+            <li>Setting a price on a 0% duty assumption without checking the HS code and FTA eligibility first.</li>
+          </ul>
+          <p class="guide-more">Related calculators: <a href="../../us-stock-tax-calculator/en/">US Stock Capital Gains Tax Calculator</a> · <a href="../../isa-pension-tax-calculator/en/">Retirement &amp; ISA Tax Savings Calculator</a> · <a href="../../loan-interest-calculator/en/">Loan Interest Calculator</a> · <a href="../../compound-growth-calculator/en/">Compound Growth Calculator</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-related">
+        <div class="section-head">
+          <h2 class="section-title" id="h-related">Free tools worth using next</h2>
+        </div>
+        <div class="related-grid related-5">
+          <a class="related-card" href="../../en/">
+            <span class="related-tag">Web Tools Hub</span>
+            <strong>Free web tools hub — calculators &amp; converters</strong>
+            <span class="related-desc">Every free tool in one place, including the CBM &amp; landed cost calculator. No sign-up, no install, new tools added daily.</span>
+            <span class="related-cta">Browse all tools →</span>
+          </a>
+          <a class="related-card" href="../../us-stock-tax-calculator/en/">
+            <span class="related-tag">FX · Tax</span>
+            <strong>US Stock Capital Gains Tax Calculator</strong>
+            <span class="related-desc">Enter trades to see short-term vs long-term tax, loss netting, fees and the 0/15/20% rate with state tax and NIIT.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../isa-pension-tax-calculator/en/">
+            <span class="related-tag">Tax · Savings</span>
+            <strong>Retirement &amp; ISA Tax Savings Calculator</strong>
+            <span class="related-desc">Compare a Traditional 401(k)/IRA, a Roth IRA and a taxable account after tax using 2026 limits.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../loan-interest-calculator/en/">
+            <span class="related-tag">Loan · Interest</span>
+            <strong>Loan Interest Calculator</strong>
+            <span class="related-desc">Compare annuity, equal-principal and bullet repayments, with grace periods and early repayment scenarios.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+          <a class="related-card" href="../../compound-growth-calculator/en/">
+            <span class="related-tag">Compound · Invest</span>
+            <strong>Compound Growth Calculator</strong>
+            <span class="related-desc">Initial amount, monthly contributions and annual return → projected assets, total contributions and profit at 5, 10, 20 and 30 years.</span>
+            <span class="related-cta">Open calculator →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="h-faq">
+        <div class="section-head">
+          <h2 class="section-title" id="h-faq">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I calculate CBM?</summary>
+            <div class="faq-a"><p>CBM (cubic metres) = length × width × height in centimetres ÷ 1,000,000 × cartons. A 52×38×30 cm carton is 59,280 cm³ = 0.05928 m³, so 120 of them take 7.11 m³. Add the CBM of every product line. The calculator sums up to 15 rows for you.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How much fits in a 20ft, 40ft or 40ft HC container?</summary>
+            <div class="faq-a"><p>Nominal capacities are 33.2 m³ for 20ft, 67.7 m³ for 40ft and 76.4 m³ for 40ft HC (high cube). In practice, pallets and stacking usually stop you at 80–90% of that. Above roughly 85% fill it is safer to plan another container or rearrange the load. The calculator shows the containers needed (rounded up) and the space left over.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is volumetric weight and the ÷6,000 divisor?</summary>
+            <div class="faq-a"><p>Air carriers price bulky cargo on volume: 6,000 cm³ (length × width × height) counts as 1 kg. Volumetric weight (kg) = total CBM × 1,000,000 ÷ 6,000. The chargeable weight is the larger of actual weight and volumetric weight. Example: 12.49 m³ gives 2,081 kg volumetric; with 2,560 kg actual, you are charged for 2,560 kg.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is LCL W/M (revenue ton)?</summary>
+            <div class="faq-a"><p>W/M stands for Weight or Measurement: 1 m³ or 1 tonne, whichever is larger, is one W/M. With 12.49 m³ and 2.56 tonnes, W/M is 12.49. At $95/W/M the LCL freight is 12.49 × $95 = $1,186.39.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is landed cost?</summary>
+            <div class="faq-a"><p>Every cost to get the goods to your door: goods (EXW/FOB) + international freight + insurance + import duty + VAT/GST + terminal, brokerage, inland trucking and bank fees. It is the cost base for a DDP price or a domestic selling price. For a VAT-registered business, import VAT/GST is reclaimed as input tax and tracked separately from cost.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between CIF and DDP?</summary>
+            <div class="faq-a"><p>Under CIF (Cost, Insurance and Freight) the seller pays freight and insurance to the destination port; the buyer handles import clearance, duty and VAT/GST. Under DDP (Delivered Duty Paid) the seller covers import clearance, duty and VAT/GST too, so the buyer simply receives the goods. The step table shows where your quote sits: goods (FOB) → CIF → duty → destination charges → landed cost.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is import VAT/GST part of landed cost?</summary>
+            <div class="faq-a"><p>For a registered business, import VAT/GST is usually recovered as an input tax credit, so it is left out of the landed cost and shown in cash out only. Tick &#x27;VAT/GST recoverable&#x27; to do that. Exempt businesses and private buyers cannot reclaim it, so untick the box to add it to cost. US importers have no federal VAT — only sales tax when the goods are sold.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is duty calculated on CIF or on the goods value?</summary>
+            <div class="faq-a"><p>Korea and Japan assess duty on CIF (goods + freight + insurance); the US generally assesses it on the transaction value of the goods only. Switch &#x27;Duty basis&#x27; to compare. Rates depend on the HS code, and a free trade agreement (FTA) certificate of origin can bring the rate down — sometimes to 0%.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Which exchange rate should I use?</summary>
+            <div class="faq-a"><p>Customs applies its own published rate on the declaration date, while your bank applies the rate on the payment date. For a cost sheet, use the customs rate (declaration date) or the actual payment rate; the gap between them ends up as an FX gain or loss.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="h-notes">
+        <h2 id="h-notes">Assumptions and method</h2>
+        <ul>
+          <li>Total CBM = Σ(length × width × height ÷ 1,000,000 × cartons). For imperial input, 1 in = 2.54 cm and 1 lb = 0.45359237 kg.</li>
+          <li>Nominal container capacities: 20ft 33.2 m³, 40ft 67.7 m³, 40ft HC 76.4 m³. Fill = total CBM ÷ capacity; containers needed = ceil(total CBM ÷ capacity). Tare weight, pallets and loading loss are not modelled.</li>
+          <li>Air volumetric weight = total CBM × 1,000,000 ÷ 6,000; air chargeable weight = max(actual kg, volumetric kg). LCL W/M = max(total CBM, total kg ÷ 1,000).</li>
+          <li>Insurance = (goods + freight) × 110% × insurance rate. The 0.3% default is an example only.</li>
+          <li>Duty = dutiable value (CIF or goods) × duty rate; VAT/GST = (CIF + duty) × rate. When VAT/GST is marked recoverable it is excluded from the landed cost and included in cash out only.</li>
+          <li>Destination charges (terminal/CFS, brokerage, trucking, bank) are entered in USD; USD costs are converted to local amounts at the FX rate. Rounding happens at each displayed figure.</li>
+          <li>Gross margin = (price − cost per unit) ÷ price; markup = (price − cost per unit) ÷ cost per unit; price for a target margin = cost per unit ÷ (1 − target margin).</li>
+          <li>Duty rates, VAT/GST rates, FX rates and freight change with the contract and the declaration. This tool is for estimation only and does not provide customs, tax or legal advice.</li>
+          <li>Inputs are stored only in this browser (localStorage) and in the share link; nothing is sent to a server.</li>
+        </ul>
+      </section>
+    <!-- WT-RELATED-TOOLS:BEGIN -->
+    <section class="wt-related-tools" aria-labelledby="wt-related-title">
+      <h2 class="wt-related-title" id="wt-related-title">Guides worth reading next</h2>
+      <ul class="wt-related-list">
+        <li><a class="wt-related-card" href="../../blog/posts/us-stock-tax-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">Short-Term or Long-Term? $4,767 Gain Costs $1,049 at 22% vs $715 at 15%</span><span class="wt-related-desc">Sold some US stocks or ETFs this year? Before you file, it helps to know whether the gain is short-term or long-term…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/irs-2027-401k-limits-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">IRS 2027 401(k) Limit Rises to $25,500: IRA, HSA and Tax Brackets</span><span class="wt-related-desc">The Internal Revenue Service (IRS) published its 2027 retirement-plan numbers on Nov. 12, 2026, and one line stands…</span></a></li>
+        <li><a class="wt-related-card" href="../../blog/posts/travel-osaka-kyoto-winter-en.html"><span class="wt-related-kicker">Guide</span><span class="wt-related-name">Osaka &amp; Kyoto Winter 3 Nights 4 Days: $1,164 DIY vs $823 Tour</span><span class="wt-related-desc">Bottom line: a 3-night, 4-day winter trip to Osaka and Kyoto in January 2027 costs about $1,164 per person from Los…</span></a></li>
+      </ul>
+    </section>
+<!-- WT-RELATED-TOOLS:END -->
+</main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">This calculator is an estimation tool. Actual freight, duty, VAT/GST and exchange rates depend on the HS code, contract terms and the declaration date. Confirm with a customs broker or the customs authority before filing or pricing.</p>
+      <p class="footer-meta">© 2026 Web Tools · no cookies or tracking · every calculation runs in your browser.</p>
+      <nav class="footer-links" aria-label="Site information">
+        <a href="../../about/en/">About</a>
+        <a href="../../privacy/en/">Privacy Policy</a>
+        <a href="../../contact/en/">Contact</a>
+        <a href="../../disclaimer/en/">Disclaimer</a>
+      </nav>
+      <!-- sns-follow -->
+      <nav class="footer-social" aria-label="Follow Hina Insight on Instagram, Threads and YouTube">
+        <span class="footer-social-label">Follow</span>
+        <a href="https://www.instagram.com/hina.insight.kr/" target="_blank" rel="noopener noreferrer">Instagram @hina.insight.kr</a>
+        <a href="https://www.threads.com/@hina.insight.kr" target="_blank" rel="noopener noreferrer">Threads @hina.insight.kr</a>
+        <a href="https://www.youtube.com/channel/UCqks2Mokh5zv0R060r8q3TA" target="_blank" rel="noopener noreferrer">YouTube @히나의하루</a>
+        <a href="https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw" target="_blank" rel="noopener noreferrer">YouTube @히나인사이트</a>
+      </nav>
+      <!-- /sns-follow -->
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=1" defer></script>
+</body>
+</html>
