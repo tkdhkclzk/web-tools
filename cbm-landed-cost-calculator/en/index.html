@@ -138,12 +138,12 @@
             <p class="field-help">e.g. 4,320 units × $9.50 = $41,040. Use the EXW/FOB amount on the supplier's invoice.</p>
           </div>
           <div class="field">
-            <label class="field-label" for="in-fx">FX rate (1 USD = ? USD)</label>
+            <label class="field-label" for="in-fx">FX rate (your currency per 1 USD)</label>
             <div class="input-unit">
               <input id="in-fx" type="number" min="0" step="1" value="1" inputmode="decimal" autocomplete="off">
-              <span class="unit">USD</span>
+              <span class="unit">×</span>
             </div>
-            <div class="chips" id="fx-chips" role="group" aria-label="FX rate (1 USD = ? USD)">
+            <div class="chips" id="fx-chips" role="group" aria-label="FX rate (your currency per 1 USD)">
               <button type="button" class="chip" data-fx="1">$1.00</button>
               <button type="button" class="chip" data-fx="0.92">0.92</button>
               <button type="button" class="chip" data-fx="0.79">0.79</button>
@@ -272,7 +272,7 @@
               <input id="in-price" type="number" min="0" step="0.5" value="17.5" inputmode="decimal" autocomplete="off">
               <span class="unit">$</span>
             </div>
-            <p class="field-help">What you will charge for one unit. Gross margin, markup and gross profit are calculated from this price.</p>
+            <p class="field-help">What you will charge for one unit, excluding VAT/GST (divide a tax-inclusive shelf price first). Gross margin, markup and gross profit are calculated from this price.</p>
           </div>
           <div class="field">
             <label class="field-label" for="in-target">Target margin</label>
@@ -526,7 +526,7 @@
 
     <footer class="site-footer">
       <p class="disclaimer">This calculator is an estimation tool. Actual freight, duty, VAT/GST and exchange rates depend on the HS code, contract terms and the declaration date. Confirm with a customs broker or the customs authority before filing or pricing.</p>
-      <p class="footer-meta">© 2026 Web Tools · no cookies or tracking · every calculation runs in your browser.</p>
+      <p class="footer-meta">© 2026 Web Tools · every calculation runs in your browser.</p>
       <nav class="footer-links" aria-label="Site information">
         <a href="../../about/en/">About</a>
         <a href="../../privacy/en/">Privacy Policy</a>
@@ -546,6 +546,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=1" defer></script>
+  <script src="../app.js?v=2" defer></script>
 </body>
 </html>

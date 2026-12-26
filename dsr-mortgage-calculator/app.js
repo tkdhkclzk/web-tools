@@ -18,7 +18,7 @@
   var DEBT_STEP = { ko: 100000, en: 50, ja: 10000 }[lang];
 
   var DEFAULTS = {
-    ko: { income: 60000000, rate: 4.5, termYears: 30, method: 'annuity', stress: 1.2, dsrLimit: 40 },
+    ko: { income: 60000000, rate: 4.5, termYears: 30, method: 'annuity', stress: 3.0, dsrLimit: 40 },
     en: { income: 90000, rate: 6.5, termYears: 30, method: 'annuity', stress: 0.5, dsrLimit: 36 },
     ja: { income: 6000000, rate: 1.5, termYears: 35, method: 'annuity', stress: 1.0, dsrLimit: 35 }
   }[lang];
@@ -218,7 +218,7 @@
       copyFail: 'コピーに失敗しました。',
       resetDone: '初期値に戻しました。',
       shareTail: '共有リンク',
-      sumTitle: '住宅ローン借入可能額・返済負担率(DSR)シミュレーター',
+      sumTitle: '住宅ローン借入可能額・返済負担率シミュレーター',
       sumIncome: '年収（税込）',
       sumRate: '金利（年）',
       sumStress: 'ストレス金利加算',

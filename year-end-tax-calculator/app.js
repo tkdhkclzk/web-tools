@@ -136,7 +136,7 @@
       resTitle: '예상 절세·환급액', totalUnit: '지방소득세 포함',
       capBadge: '추정 한계세율 ', pensionBadge: '연금 공제율 ', rentBadge: '월세 공제율 ',
       captionPrefix: '카드 소득공제 절세', captionCredits: '세액공제 환급', captionSum: '합계',
-      stCard: '카드 소득공제 절세액', stCardSub: function (c) { return '카드 소득공제 ' + c.cardDedTxt + ' × 한계세율 ' + c.margTxt + '% × 1.1'; },
+      stCard: '카드 소득공제 절세액', stCardSub: function (c) { return '카드 소득공제 ' + c.cardDedTxt + ' 적용 전후 세액 차이 × 1.1 (한계세율 ' + c.margTxt + '%)'; },
       stPension: '연금저축·IRP 세액공제', stPensionSub: function (c) { return '공제대상 ' + c.deductibleTxt + ' × ' + c.pensionPctTxt + '% (국세 ' + c.pensionNatTxt + ' + 지방 ' + c.pensionLocTxt + ')'; },
       stRent: '월세 세액공제', stRentSub: function (c) { return (c.rent > 0 && c.rentEligible) ? ('월세 ' + c.rentBaseTxt + ' × ' + c.rentPctTxt + '%') : (c.rent > 0 ? '총급여 8,000만 초과로 대상 아님' : '월세 입력 없음'); },
       stMed: '의료비 세액공제', stMedSub: function (c) { return '문턱 ' + c.medThresholdTxt + ' 초과 ' + c.medBaseTxt + ' × 15%'; },
@@ -148,7 +148,7 @@
       gaugePension: '연금저축·IRP 세액공제 한도 사용률', gaugePensionVal: function (c) { return c.gaugePensionTxt + '% · ' + c.deductibleTxt + ' / 900만'; },
       gaugeRent: '월세 세액공제 한도 사용률', gaugeRentVal: function (c) { return c.gaugeRentTxt + '% · ' + c.rentBaseTxt + ' / 1,000만'; },
       nThresh: function (c) { return '카드·현금 사용액 합계 ' + c.totalSpendTxt + '가 최저사용금액(총급여 25%) ' + c.thresholdTxt + ' 이하라 카드 소득공제는 0원입니다. 문턱을 넘긴 금액부터 공제가 시작됩니다.'; },
-      nCardLimit: function (c) { return '카드 소득공제는 한도(기본 ' + c.cardBaseLimitTxt + ' + 추가 ' + c.cardExtraLimitTxt + ')에서 잘렸습니다. 한도를 넘긴 사용액은 더 써도 공제가 늘지 않습니다.'; },
+      nCardLimit: function (c) { return '카드 소득공제가 한도에서 잘렸습니다(기본 ' + c.cardBaseLimitTxt + ', 추가 ' + c.cardExtraLimitTxt + '까지). 기본한도를 넘는 금액은 전통시장·대중교통·문화체육 공제분만 추가한도 안에서 인정됩니다.'; },
       nPension: function (c) { return '연금저축·IRP 한도를 넘는 ' + c.pensionExcessTxt + '은 세액공제 대상이 아닙니다. 연금저축은 600만 원, 합산 900만 원까지입니다.'; },
       nRentLimit: '총급여가 8,000만 원을 넘어 월세 세액공제 대상이 아닙니다(입력한 월세는 0원으로 반영).',
       nRentCap: function (c) { return '월세액이 연 1,000만 원 한도를 넘어 ' + c.rentBaseTxt + ' 기준으로 계산했습니다.'; },
@@ -165,7 +165,7 @@
       chartTitle: '카드 소득공제 황금비율 — 같은 사용액, 이렇게 나누면 더 돌려받습니다',
       chartDesc: '신용카드 사용액은 문턱(총급여 25%)을 채우는 데만 쓰고, 문턱을 넘는 금액은 공제율이 높은 전통시장·대중교통(40%)이나 체크카드·현금영수증(30%)으로 채우는 것이 황금비율입니다. 아래 그래프는 같은 총 사용액을 다시 배분했을 때의 공제액을 비교합니다.',
       chartUse: '내 사용 구성', chartGoldMarket: '황금비율 ① 신용카드 문턱 + 전통시장·대중교통', chartGoldCheck: '황금비율 ② 신용카드 문턱 + 체크·현금',
-      chartDed: '카드 소득공제액 비교', chartMe: '내 구성', chartGain: '더 돌려받기', chartLegendCredit: '신용카드 15%', chartLegendDebit: '체크·현금 30%', chartLegendMarket: '전통시장·대중교통 40%', chartLegendCulture: '문화체육 30%',
+      chartDed: '카드 소득공제액 비교', chartMe: '내 구성', chartGain: '공제액 증가', chartLegendCredit: '신용카드 15%', chartLegendDebit: '체크·현금 30%', chartLegendMarket: '전통시장·대중교통 40%', chartLegendCulture: '문화체육 30%',
       chartCap: '한도 ', chartThresholdShort: '문턱 ', chartPer: '총 사용액 ',
       tblHead: '총급여', tblHeadRate: '연금·월세 공제율', tblHeadThresh: '카드 문턱 (25%)', tblHeadLimit: '카드 기본한도', tblHeadTotal: '예상 절세·환급액 (지방세 포함)', tblNow: '현재',
       tblNote: '같은 카드·연금·월세·의료비·교육비 입력값에서 총급여만 바꿔 계산했습니다. 총급여 5,500만 원, 7,000만 원, 8,000만 원 경계에서 공제율과 한도가 달라집니다.',
@@ -189,7 +189,7 @@
       resTitle: 'Estimated tax saved / refund', totalUnit: 'incl. local income tax',
       capBadge: 'Est. marginal rate ', pensionBadge: 'Pension credit ', rentBadge: 'Rent credit ',
       captionPrefix: 'Card deduction saving', captionCredits: 'Tax credits', captionSum: 'Total',
-      stCard: 'Credit-card income deduction saving', stCardSub: function (c) { return 'Deduction ' + c.cardDedTxt + ' × marginal ' + c.margTxt + '% × 1.1'; },
+      stCard: 'Credit-card income deduction saving', stCardSub: function (c) { return 'Tax before vs after the ' + c.cardDedTxt + ' deduction × 1.1 (marginal ' + c.margTxt + '%)'; },
       stPension: 'Pension savings · IRP credit', stPensionSub: function (c) { return 'Eligible ' + c.deductibleTxt + ' × ' + c.pensionPctTxt + '% (national ' + c.pensionNatTxt + ' + local ' + c.pensionLocTxt + ')'; },
       stRent: 'Housing rent tax credit', stRentSub: function (c) { return (c.rent > 0 && c.rentEligible) ? ('Rent ' + c.rentBaseTxt + ' × ' + c.rentPctTxt + '%') : (c.rent > 0 ? 'Not eligible above ₩80M salary' : 'No rent entered'); },
       stMed: 'Medical expense credit', stMedSub: function (c) { return 'Above 3% threshold ' + c.medThresholdTxt + ': ' + c.medBaseTxt + ' × 15%'; },
@@ -201,7 +201,7 @@
       gaugePension: 'Pension credit limit used', gaugePensionVal: function (c) { return c.gaugePensionTxt + '% · ' + c.deductibleTxt + ' / ₩9M'; },
       gaugeRent: 'Rent credit limit used', gaugeRentVal: function (c) { return c.gaugeRentTxt + '% · ' + c.rentBaseTxt + ' / ₩10M'; },
       nThresh: function (c) { return 'Total card and cash spending (' + c.totalSpendTxt + ') is at or below the minimum-use threshold (25% of gross salary = ' + c.thresholdTxt + '), so the card deduction is ₩0. The deduction starts on spending above the threshold.'; },
-      nCardLimit: function (c) { return 'The card deduction is capped at your limit (base ' + c.cardBaseLimitTxt + ' + extra ' + c.cardExtraLimitTxt + '). Spending more beyond the limit does not add deduction.'; },
+      nCardLimit: function (c) { return 'The card deduction is capped (base ' + c.cardBaseLimitTxt + ', plus up to ' + c.cardExtraLimitTxt + ' extra). Above the base limit, only the traditional-market, transit and culture portion counts, within the extra limit.'; },
       nPension: function (c) { return c.pensionExcessTxt + ' above the pension limit is not eligible. The cap is ₩6M for pension savings alone and ₩9M combined with IRP.'; },
       nRentLimit: 'Gross salary is above ₩80M, so the housing rent tax credit is not available (rent counted as ₩0).',
       nRentCap: function (c) { return 'Annual rent is capped at ₩10M, so the credit is calculated on ' + c.rentBaseTxt + '.'; },
@@ -218,7 +218,7 @@
       chartTitle: 'Card deduction golden ratio — same spending, more back',
       chartDesc: 'Use credit-card spending only to clear the threshold (25% of gross salary). Everything above the threshold earns the most on traditional markets and public transit (40%), then debit cards and cash receipts (30%). The chart re-spends the same total and compares the deduction.',
       chartUse: 'Your spending mix', chartGoldMarket: 'Golden ratio ① credit for threshold + traditional market/transit', chartGoldCheck: 'Golden ratio ② credit for threshold + debit/cash',
-      chartDed: 'Card deduction compared', chartMe: 'Your mix', chartGain: 'Extra back', chartLegendCredit: 'Credit card 15%', chartLegendDebit: 'Debit / cash 30%', chartLegendMarket: 'Traditional market · transit 40%', chartLegendCulture: 'Culture & sports 30%',
+      chartDed: 'Card deduction compared', chartMe: 'Your mix', chartGain: 'Extra deduction', chartLegendCredit: 'Credit card 15%', chartLegendDebit: 'Debit / cash 30%', chartLegendMarket: 'Traditional market · transit 40%', chartLegendCulture: 'Culture & sports 30%',
       chartCap: 'Limit ', chartThresholdShort: 'Threshold ', chartPer: 'Total spend ',
       tblHead: 'Gross salary', tblHeadRate: 'Pension · rent credit rate', tblHeadThresh: 'Card threshold (25%)', tblHeadLimit: 'Card base limit', tblHeadTotal: 'Est. tax saved / refund (incl. local)', tblNow: 'Now',
       tblNote: 'Only gross salary is changed; all other inputs stay the same. The credit rates and limits change around gross salary ₩55M, ₩70M and ₩80M.',
@@ -242,7 +242,7 @@
       resTitle: '節税・還付の目安', totalUnit: '住民税（地方所得税）込み',
       capBadge: '推定限界税率 ', pensionBadge: '年金控除率 ', rentBadge: '家賃控除率 ',
       captionPrefix: 'カード所得控除の節税', captionCredits: '税額控除の還付', captionSum: '合計',
-      stCard: 'カード所得控除の節税額', stCardSub: function (c) { return 'カード所得控除 ' + c.cardDedTxt + ' × 限界税率 ' + c.margTxt + '% × 1.1'; },
+      stCard: 'カード所得控除の節税額', stCardSub: function (c) { return 'カード所得控除 ' + c.cardDedTxt + ' の適用前後の税額差 × 1.1（限界税率 ' + c.margTxt + '%）'; },
       stPension: '年金貯蓄・IRP の税額控除', stPensionSub: function (c) { return '控除対象 ' + c.deductibleTxt + ' × ' + c.pensionPctTxt + '%（国税 ' + c.pensionNatTxt + ' ＋ 地方 ' + c.pensionLocTxt + '）'; },
       stRent: '家賃の税額控除', stRentSub: function (c) { return (c.rent > 0 && c.rentEligible) ? ('家賃 ' + c.rentBaseTxt + ' × ' + c.rentPctTxt + '%') : (c.rent > 0 ? '総給与8,000万超で対象外' : '家賃の入力なし'); },
       stMed: '医療費の税額控除', stMedSub: function (c) { return '3%の壁 ' + c.medThresholdTxt + ' 超 ' + c.medBaseTxt + ' × 15%'; },
@@ -254,7 +254,7 @@
       gaugePension: '年金貯蓄・IRP 控除限度の使用率', gaugePensionVal: function (c) { return c.gaugePensionTxt + '% · ' + c.deductibleTxt + ' / 900万'; },
       gaugeRent: '家賃控除限度の使用率', gaugeRentVal: function (c) { return c.gaugeRentTxt + '% · ' + c.rentBaseTxt + ' / 1,000万'; },
       nThresh: function (c) { return 'カード・現金の使用合計 ' + c.totalSpendTxt + ' が最低使用額（総給与の25%）' + c.thresholdTxt + ' 以下のため、カード所得控除は0ウォンです。最低使用額を超えた分から控除されます。'; },
-      nCardLimit: function (c) { return 'カード所得控除は限度（基本 ' + c.cardBaseLimitTxt + ' ＋ 追加 ' + c.cardExtraLimitTxt + '）で止まっています。限度を超えて使っても控除は増えません。'; },
+      nCardLimit: function (c) { return 'カード所得控除が限度で止まっています（基本 ' + c.cardBaseLimitTxt + '、追加 ' + c.cardExtraLimitTxt + ' まで）。基本限度を超える分は、伝統市場・公共交通・文化スポーツの控除分だけが追加限度内で認められます。'; },
       nPension: function (c) { return '控除限度を超える ' + c.pensionExcessTxt + ' は税額控除の対象外です。年金貯蓄は600万ウォン、IRP と合わせて900万ウォンまでです。'; },
       nRentLimit: '総給与が8,000万ウォンを超えるため、家賃の税額控除の対象外です（家賃は0として計算）。',
       nRentCap: function (c) { return '家賃は年間1,000万ウォンが限度のため、' + c.rentBaseTxt + ' で計算しました。'; },
@@ -271,7 +271,7 @@
       chartTitle: 'カード所得控除の黄金比率 — 同じ使用額で、もっと戻る',
       chartDesc: 'クレジットカードは最低使用額（総給与の25%）を埋めるためだけに使い、それを超える分は控除率の高い伝統市場・公共交通（40%）やデビットカード・現金領収書（30%）で払うのが黄金比率です。同じ総額を配分し直したときの控除額を比べます。',
       chartUse: 'いまの使用構成', chartGoldMarket: '黄金比率① クレカで壁＋伝統市場・公共交通', chartGoldCheck: '黄金比率② クレカで壁＋デビット・現金',
-      chartDed: 'カード所得控除額の比較', chartMe: 'いまの構成', chartGain: '増える還付', chartLegendCredit: 'クレジット 15%', chartLegendDebit: 'デビット・現金 30%', chartLegendMarket: '伝統市場・公共交通 40%', chartLegendCulture: '文化・スポーツ 30%',
+      chartDed: 'カード所得控除額の比較', chartMe: 'いまの構成', chartGain: '控除額の増加', chartLegendCredit: 'クレジット 15%', chartLegendDebit: 'デビット・現金 30%', chartLegendMarket: '伝統市場・公共交通 40%', chartLegendCulture: '文化・スポーツ 30%',
       chartCap: '限度 ', chartThresholdShort: '壁 ', chartPer: '総使用額 ',
       tblHead: '総給与', tblHeadRate: '年金・家賃の控除率', tblHeadThresh: 'カードの壁（25%）', tblHeadLimit: 'カード基本限度', tblHeadTotal: '節税・還付の目安（地方税込）', tblNow: '現在',
       tblNote: 'ほかの入力はそのままで総給与だけを変えて計算しました。総給与5,500万・7,000万・8,000万ウォンの境目で控除率と限度が変わります。',
@@ -399,7 +399,7 @@
     return {
       low: low, kids: kids, S: S, D: D, C: C, T: T, total: total, M: M, G: G, sub: sub,
       eligible: eligible, baseLimit: baseLimit, extraLimit: extraLimit, base: base, extra: extra,
-      ded: ded, hitLimit: eligible > (baseLimit + extraLimit)
+      ded: ded, hitLimit: eligible > ded + 0.5
     };
   }
 
@@ -448,8 +448,18 @@
     var outputTax = taxFor(Y, taxable);
 
     var EC = Y.earnedCredit;
-    var earnedCreditRaw = outputTax <= EC.threshold ? outputTax * EC.rateLow : EC.base + (outputTax - EC.threshold) * EC.rateHigh;
     var earnedCap = earnedCreditCap(Y, salary);
+    /* Tax after the earned-income credit, for any taxable-income level.
+       Comparing this with and without the card deduction prices the deduction
+       correctly even when it crosses a bracket boundary, where simply
+       multiplying by the marginal rate would understate the saving. */
+    var netTaxFor = function (taxableIn) {
+      var out = taxFor(Y, taxableIn);
+      var raw = out <= EC.threshold ? out * EC.rateLow : EC.base + (out - EC.threshold) * EC.rateHigh;
+      var earned = Math.min(out, Math.round(raw), Math.round(earnedCap));
+      return out - earned;
+    };
+    var earnedCreditRaw = outputTax <= EC.threshold ? outputTax * EC.rateLow : EC.base + (outputTax - EC.threshold) * EC.rateHigh;
     var earnedCredit = Math.min(outputTax, Math.round(earnedCreditRaw), Math.round(earnedCap));
     var creditRoom = Math.max(0, outputTax - earnedCredit);
 
@@ -498,7 +508,7 @@
     var creditsNat = Math.min(creditsNatRaw, creditRoom);
     var creditsCapped = creditsNatRaw > creditRoom;
 
-    var cardSave = Math.round(card.ded * marginal * (1 + Y.localRate));
+    var cardSave = Math.round(Math.max(0, netTaxFor(taxable + card.ded) - creditRoom) * (1 + Y.localRate));
     var creditsTotal = Math.round(creditsNat * (1 + Y.localRate));
     var total = cardSave + creditsTotal;
 

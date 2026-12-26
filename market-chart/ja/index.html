@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>日・週・月・年のインタラクティブ・チャート — KOSPI・日経225・エヌビディア・ナスダック・金・原油</title>
+  <title>日・週・月・年のインタラクティブ・チャート — KOSPI・日経225・エヌビディア・ナスダック100・金・原油</title>
   <meta name="description" content="KOSPI・サムスン電子・日経225・エヌビディア・ナスダック100・S&amp;P 500・金・WTI原油など19種のチャートを1日・週・月・年・5年・全期間で切替。拡大縮小対応。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/market-chart/ja/">
   <meta property="og:site_name" content="Web Tools">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/og-market-chart-ja.png">
   <meta property="og:image:alt" content="日・週・月・年のインタラクティブ・チャート">
   <meta property="og:image:type" content="image/png">
@@ -48,7 +50,7 @@
   <link rel="stylesheet" href="../styles.css?v=3">
   <script type="module" src="https://widgets.tradingview-widget.com/w/ja/tv-advanced-chart.js" onerror="window.__mcWcError=true"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "日・週・月・年のインタラクティブ・チャート", "url": "https://tkdhkclzk.github.io/web-tools/market-chart/ja/", "description": "KOSPI、サムスン電子、現代自動車、SKハイニックス、LGエナジーソリューション、KODEX 200 ターゲット・ウィークリー・カバードコール、日経平均株価（日経225）、上海総合指数、エヌビディア、トヨタ自動車、テンセント、ナスダック100、S&P 500、QLD、TQQQ、リアルティインカム (O)、金・銀、WTI原油のチャートを1日・1週・1か月・1年・5年・全期間で切り替えて見られる無料インタラクティブチャート。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマ対応。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "@id": "https://tkdhkclzk.github.io/web-tools/market-chart/ja/#webapp", "publisher": {"@type": "Organization", "name": "ヒナインサイト", "url": "https://tkdhkclzk.github.io/web-tools/ja/", "logo": {"@type": "ImageObject", "url": "https://tkdhkclzk.github.io/web-tools/charts/hina-insight-logo.png", "width": 600, "height": 600}, "sameAs": ["https://www.instagram.com/hina.insight.kr/", "https://www.threads.com/@hina.insight.kr", "https://x.com/SiroiHina", "https://www.tiktok.com/@hina.insight.kr", "https://www.pinterest.com/hinainsight/", "https://www.youtube.com/channel/UCKfnYVIzfKZQUA1ejw1Xftw"]}, "isPartOf": {"@type": "WebSite", "@id": "https://tkdhkclzk.github.io/web-tools/ja/#website", "name": "無料ウェブツールハブ", "url": "https://tkdhkclzk.github.io/web-tools/ja/"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "チャートはリアルタイムですか？", "acceptedAnswer": {"@type": "Answer", "text": "TradingViewの無料ウィジェットとYahoo Financeのデータで表示しています。米国株・ETFは遅延相場、指数・商品はOANDA CFDの参考値（Indicative）、韓国（KRX）銘柄は表示の基準日時点の日次データです。発注の前には証券会社のHTSや取引所の公式相場をご確認ください。"}}, {"@type": "Question", "name": "期間の切り替え方は？", "acceptedAnswer": {"@type": "Answer", "text": "チャート上の1日・1週・1か月・1年・5年・全期間ボタンを押すと、同じ銘柄のチャートがその期間に切り替わります。TradingViewウィジェットの銘柄はチャート上部ツールバーの期間・足種ボタンも使えます。"}}, {"@type": "Question", "name": "韓国・日本・中国・米国の銘柄（サムスン電子、日経225、エヌビディアなど）も表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ただしTradingViewの無料ウィジェットは韓国取引所（KRX）のデータやこれらの指数・銘柄を提供していないため、KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコール・日経225・上海総合・エヌビディア・トヨタ・テンセントの11銘柄は、Yahoo Financeの日次データ（基準日 2026-12-22）で描いた内蔵チャートで表示します。期間切替、拡大・縮小、ドラッグ移動、十字カーソルに対応しています。"}}, {"@type": "Question", "name": "ナスダック100・S&P 500・金・銀・原油はどの相場ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TradingViewの無料ウィジェットが提供するOANDA CFDの参考値（Indicative）です。実際の指数・スポット・先物相場とは少し異なる場合があります。投資判断の前には取引所の公式相場をご確認ください。"}}, {"@type": "Question", "name": "銘柄や期間をリンクで共有できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URLの末尾に?symbol=samsung、?symbol=kodex200weekly、?symbol=nikkei225、?symbol=shanghai、?symbol=nvidia、?symbol=toyota、?symbol=tencent、?symbol=o、?symbol=nasdaq、?symbol=goldのように銘柄キーを付けると、その銘柄が選択された状態で開きます。&range=1Mや&range=5Yのように期間も指定できます。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "チャートはリアルタイムですか？", "acceptedAnswer": {"@type": "Answer", "text": "TradingViewの無料ウィジェットとYahoo Financeのデータで表示しています。米国株・ETFは遅延相場、指数・商品はOANDA CFDの参考値（Indicative）、韓国（KRX）銘柄は表示の基準日時点の日次データです。発注の前には証券会社のHTSや取引所の公式相場をご確認ください。"}}, {"@type": "Question", "name": "期間の切り替え方は？", "acceptedAnswer": {"@type": "Answer", "text": "チャート上の1日・1週・1か月・1年・5年・全期間ボタンを押すと、同じ銘柄のチャートがその期間に切り替わります。TradingViewウィジェットの銘柄はチャート上部ツールバーの期間・足種ボタンも使えます。"}}, {"@type": "Question", "name": "韓国・日本・中国・米国の銘柄（サムスン電子、日経225、エヌビディアなど）も表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコール・日経225・上海総合・エヌビディア・トヨタ・テンセントの11銘柄は、Yahoo Financeの日次データ（基準日 2026-12-22）で描いた内蔵チャートで表示します。期間切替、拡大・縮小、ドラッグ移動、十字カーソルに対応しています。"}}, {"@type": "Question", "name": "ナスダック100・S&P 500・金・銀・原油はどの相場ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TradingViewの無料ウィジェットが提供するOANDA CFDの参考値（Indicative）です。実際の指数・スポット・先物相場とは少し異なる場合があります。投資判断の前には取引所の公式相場をご確認ください。"}}, {"@type": "Question", "name": "銘柄や期間をリンクで共有できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。URLの末尾に?symbol=samsung、?symbol=kodex200weekly、?symbol=nikkei225、?symbol=shanghai、?symbol=nvidia、?symbol=toyota、?symbol=tencent、?symbol=o、?symbol=nasdaq、?symbol=goldのように銘柄キーを付けると、その銘柄が選択された状態で開きます。&range=1Mや&range=5Yのように期間も指定できます。"}}]}</script>
 <!-- BREADCRUMB-LD -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "無料ウェブツールハブ", "item": "https://tkdhkclzk.github.io/web-tools/ja/"}, {"@type": "ListItem", "position": 2, "name": "日・週・月・年 インタラクティブ・チャート", "item": "https://tkdhkclzk.github.io/web-tools/market-chart/ja/"}]}</script>
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
@@ -100,7 +102,7 @@
 
     <main>
       <section class="hero">
-        <p class="hero-eyebrow">無料・登録不要・TradingView公式チャート</p>
+        <p class="hero-eyebrow">無料・登録不要・19の指数・銘柄</p>
         <h1>日・週・月・年 インタラクティブ・チャート</h1>
         <p class="hero-sub">KOSPI、サムスン電子、現代自動車、SKハイニックス、日経225、上海総合、エヌビディア、トヨタ、テンセント、ナスダック100、S&amp;P 500、リアルティインカム、金、原油など19の主要指数・銘柄をクリック一つで選び、<strong>1日・1週・1か月・1年・5年・全期間</strong>で切り替えられます。拡大・縮小、十字カーソル、出来高、ライト/ダークテーマも無料です。</p>
       </section>
@@ -228,7 +230,7 @@
           <details class="faq-item">
             <summary>韓国・日本・中国・米国の銘柄（サムスン電子、日経225、エヌビディアなど）も表示されますか？</summary>
             <div class="faq-a">
-              <p>はい。ただしTradingViewの無料ウィジェットは韓国取引所（KRX）のデータやこれらの指数・銘柄を提供していないため、KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコール・日経225・上海総合・エヌビディア・トヨタ・テンセントの11銘柄は、Yahoo Financeの日次データ（基準日 2026-12-22）で描いた内蔵チャートで表示します。期間切替、拡大・縮小、ドラッグ移動、十字カーソルに対応しています。</p>
+              <p>はい。KOSPI・サムスン電子・現代自動車・SKハイニックス・LGエナジーソリューション・KODEX 200 ターゲット・ウィークリー・カバードコール・日経225・上海総合・エヌビディア・トヨタ・テンセントの11銘柄は、Yahoo Financeの日次データ（基準日 2026-12-22）で描いた内蔵チャートで表示します。期間切替、拡大・縮小、ドラッグ移動、十字カーソルに対応しています。</p>
             </div>
           </details>
           <details class="faq-item">
@@ -264,7 +266,7 @@
 
     <footer class="site-footer">
       <p class="disclaimer">公開市況の参考用であり、リアルタイム約定・投資勧誘ではありません。</p>
-      <p class="footer-meta">© 2026 Web Tools · クッキー・トラッキングなし · チャートはTradingViewの無料ウィジェットで表示しています。</p>
+      <p class="footer-meta">© 2026 Web Tools · 登録不要 · チャートはTradingViewウィジェットと内蔵チャートで表示しています。</p>
       <nav class="footer-links" aria-label="サイト情報">
         <a href="../../about/ja/">概要</a>
         <a href="../../privacy/ja/">プライバシーポリシー</a>

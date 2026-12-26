@@ -31,7 +31,7 @@
     GEN_NAT: 0.14, GEN_LOC: 0.014,
     TRANSFER_PCT: 0.10, TRANSFER_CAP: 3000000
   };
-  var U = { TOTAL_LIMIT: 32000, K401_LIMIT: 24500, IRA_LIMIT: 7500 };
+  var U = { TOTAL_LIMIT: 32000, K401_LIMIT: 24500, IRA_LIMIT: 7500, STD_DED_SINGLE: 16100 };
   var JP = { NISA_ANNUAL_CAP: 3600000, NISA_TOTAL_CAP: 18000000, TAX: 0.20315, RES: 0.10, SURTAX: 1.021 };
 
   /* 2026 federal brackets, single filer (IRS Rev. Proc. 2025-32) */
@@ -68,7 +68,7 @@
     en: {
       copied: 'Result copied.', linkCopied: 'Share link copied.', copyFail: 'Copy failed.',
       resetDone: 'Reset to the example values.', shareTail: 'Share link',
-      sumTitle: 'Tax-Advantaged Retirement & ISA Savings Calculator'
+      sumTitle: 'Tax-Advantaged Retirement Savings Calculator'
     },
     ja: {
       copied: '結果をコピーしました。', linkCopied: '共有リンクをコピーしました。', copyFail: 'コピーに失敗しました。',
@@ -193,6 +193,25 @@
     return contrib * (Math.pow(1 + rate, n) - 1) / rate;
   }
 
+  /* Taxable account, year by year: the balance grows at the total return,
+     dividends (divYield of the opening balance) are taxed at the gains rate
+     and the after-tax remainder is reinvested, which steps up the cost basis.
+     Contributions go in at year-end. Taxing (balance - contributions) instead
+     would tax those already-taxed reinvested dividends a second time. */
+  function taxableAccount(contrib, rate, divYield, gainsRate, n) {
+    var balance = 0;
+    var basis = 0;
+    for (var y = 0; y < n; y++) {
+      var dividend = balance * divYield;
+      var reinvested = dividend * (1 - gainsRate);
+      balance = balance * (1 + rate) - dividend * gainsRate + contrib;
+      basis += contrib + reinvested;
+    }
+    var gain = Math.max(0, balance - basis);
+    var tax = gain * gainsRate;
+    return { fv: balance, basis: basis, gain: gain, tax: tax, after: balance - tax };
+  }
+
   /* ---------- KO: calculation ---------- */
 
   function computeKR() {
@@ -286,7 +305,9 @@
 
   function computeEN() {
     var income = Math.max(0, num(state.income));
-    var autoRate = bracketFor(income);
+    /* Bracket thresholds apply to taxable income, so subtract the 2026
+       standard deduction (single filer, Rev. Proc. 2025-32) first. */
+    var autoRate = bracketFor(Math.max(0, income - U.STD_DED_SINGLE));
     var curRate = state.curRate === 'auto' ? autoRate : num(state.curRate);
     var t0 = clamp(curRate, 0, 60) / 100;
     var retRate = clamp(num(state.retRate), 0, 60) / 100;
@@ -312,13 +333,12 @@
     var rothFv = futureValue(roth, r, years);
     var rothAfter = rothFv;
 
-    var drag = divYield * ltcg;
-    var effTaxableRate = Math.max(0, r - drag);
-    var taxableFv = futureValue(invest, effTaxableRate, years);
-    var taxableBasis = invest * years;
-    var taxableGain = Math.max(0, taxableFv - taxableBasis);
-    var taxableTax = taxableGain * ltcg;
-    var taxableAfter = taxableFv - taxableTax;
+    var taxable = taxableAccount(invest, r, divYield, ltcg, years);
+    var taxableFv = taxable.fv;
+    var taxableBasis = taxable.basis;
+    var taxableGain = taxable.gain;
+    var taxableTax = taxable.tax;
+    var taxableAfter = taxable.after;
 
     var best = Math.max(tradAfter, rothAfter, taxableAfter);
     var bestName = best === tradAfter ? 'pre' : (best === rothAfter ? 'roth' : 'taxable');
@@ -418,15 +438,15 @@
     var body = document.getElementById('summary-body');
     var html = '';
 
-    html += '<div class="result-head"><span class="result-title">연간 절세 효과 합계</span><span class="badges">';
+    html += '<div class="result-head"><span class="result-title">절세 효과 합계</span><span class="badges">';
     html += '<span class="badge">공제율 ' + esc(fmtNum(c.ratePct, 1)) + '%</span>';
     html += '<span class="badge">세액공제 한도 900만 원</span>';
     html += '<span class="badge">ISA 비과세 ' + (c.isaType === 'seomin' ? '400만' : '200만') + ' 원</span>';
     html += '</span></div>';
 
     html += '<div class="result-total">' + money(c.total) + '</div>';
-    html += '<p class="result-caption">연금저축·IRP 환급 <b>' + esc(fmtCompact(c.credit)) + '</b> + ISA 절세 <b>' + esc(fmtCompact(c.isaSave)) +
-      '</b> + ISA 만기 전환 추가 환급 <b>' + esc(fmtCompact(c.transferCredit)) + '</b> = 연 <b>' + esc(fmtCompact(c.total)) + '</b></p>';
+    html += '<p class="result-caption">연금저축·IRP 환급(연 1회) <b>' + esc(fmtCompact(c.credit)) + '</b> + ISA 절세(' + c.years + '년 운용 누적) <b>' + esc(fmtCompact(c.isaSave)) +
+      '</b> + ISA 만기 전환 추가 환급(전환한 해 1회) <b>' + esc(fmtCompact(c.transferCredit)) + '</b> = <b>' + esc(fmtCompact(c.total)) + '</b>. 기간이 다른 혜택을 더한 값이라 연 단위 금액은 아닙니다.</p>';
 
     html += '<dl class="stat-grid">';
     html += '<div class="stat"><dt>연금저축·IRP 세액공제 환급</dt><dd class="profit-txt">' + money(c.credit) +
@@ -492,14 +512,14 @@
         ['공제율', esc(fmtNum(c.ratePct, 1)) + '%'],
         ['추가 환급', '<span class="profit-txt">+' + esc(fmtShort(c.transferCredit)) + '</span>']
       ], false);
-      ch += cmpCard('현재 입력 합계', c.total, '연간 절세 효과', [
+      ch += cmpCard('현재 입력 합계', c.total, '기간이 다른 혜택 합산', [
         ['연금저축·IRP 환급', esc(fmtShort(c.credit))],
         ['ISA 절세', esc(fmtShort(c.isaSave))],
         ['전환 추가 환급', esc(fmtShort(c.transferCredit))],
         ['합계', '<span class="profit-txt">' + esc(fmtShort(c.total)) + '</span>']
       ], true);
       ch += '</div>';
-      ch += '<p class="compare-note">세 가지를 함께 활용하면 연간 <b>' + esc(fmtExact(c.total)) + '</b>을 아낍니다. ISA 만기 전환 추가 세액공제는 <b>전환한 해 한 번만</b> 적용되고, 기본 한도 900만 원과 별도로 최대 300만 원까지 늘어납니다.</p>';
+      ch += '<p class="compare-note">세 가지를 함께 활용하면 <b>' + esc(fmtExact(c.total)) + '</b>을 아낍니다. 다만 연금저축·IRP 환급은 해마다, ISA 절세는 ' + c.years + '년 운용 기간 누적, 만기 전환 추가 환급은 전환한 해 한 번만 받는 금액이라 단순 합계로 보세요. 전환 추가 세액공제는 기본 한도 900만 원과 별도로 최대 300만 원까지 늘어납니다. 일반계좌 세금은 순이익 전액이 15.4% 과세 대상(이자·배당 등)이라는 가정입니다.</p>';
       wrap.innerHTML = ch;
     }
 
@@ -633,10 +653,7 @@
         var tFv = futureValue(c.pre, c.returnPct / 100, y);
         var tAfter = tFv * (1 - c.retRate / 100);
         var rAfter = futureValue(c.roth, c.returnPct / 100, y);
-        var effR = Math.max(0, c.returnPct / 100 - (c.divYield / 100) * (c.ltcg / 100));
-        var txFv = futureValue(c.invest, effR, y);
-        var txTax = Math.max(0, txFv - c.invest * y) * (c.ltcg / 100);
-        var txAfter = txFv - txTax;
+        var txAfter = taxableAccount(c.invest, c.returnPct / 100, c.divYield / 100, c.ltcg / 100, y).after;
         var bestVal = Math.max(tAfter, rAfter, txAfter);
         var isCur = y === c.years;
         th += '<tr' + (isCur ? ' class="is-current"' : '') + '><th>' + y + ' yrs' + (isCur ? '<span class="cell-badge">Now</span>' : '') + '</th>';
@@ -694,6 +711,9 @@
       '<div class="gauge-track"><span class="gauge-fill ' + (c.gaugeNisaTotal >= 100 ? 'gauge-profit' : 'gauge-avg') + '" style="width:' + c.gaugeNisaTotal.toFixed(1) + '%"></span><i class="gauge-limit" style="left:100%"></i></div></div>';
     html += '</div>';
 
+    if (c.monthly > 75000) {
+      html += '<div class="notice notice-warn">iDeCo の月額掛金が、どの加入者区分の上限（2026年12月改正後で最大 <b>月75,000円</b>）も超えています。入力値のまま計算していますが、実際の上限は区分により月23,000〜75,000円です。</div>';
+    }
     if (c.nisaOverAnnual) {
       html += '<div class="notice notice-warn">新NISA の年間投資枠は <b>360万円</b>（つみたて投資枠120万円＋成長投資枠240万円）です。超えた分は計算から除き、<b>360万円</b>で計算しました。</div>';
     }
@@ -1029,7 +1049,7 @@
       lines.push('ISA 운용: 납입 ' + fmtExact(c.principal) + ' → 평가 ' + fmtExact(c.fv) + ' (순이익 ' + fmtExact(c.profit) + ')');
       lines.push('ISA 세금: ' + fmtExact(c.isaTax) + ' · 일반계좌 세금: ' + fmtExact(c.genTax) + ' → ISA 절세 ' + fmtExact(c.isaSave));
       lines.push('ISA 만기 전환 ' + fmtExact(c.transfer) + ' → 추가 환급 ' + fmtExact(c.transferCredit));
-      lines.push('연간 절세 효과 합계: ' + fmtExact(c.total));
+      lines.push('절세 효과 합계(연금 환급 연 1회 + ISA ' + c.years + '년 누적 + 전환 1회): ' + fmtExact(c.total));
     } else if (MODE === 'en') {
       lines.push('Bracket: ' + fmtNum(c.curRate, 0) + '% · ' + c.years + ' years · return ' + fmtNum(c.returnPct, 1) + '%');
       lines.push('Annual after-tax budget: ' + fmtExact(c.invest) + ' → pre-tax ' + fmtExact(c.pre));

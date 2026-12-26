@@ -271,7 +271,7 @@
               <input id="in-price" type="number" min="0" step="0.5" value="22000" inputmode="decimal" autocomplete="off">
               <span class="unit">원</span>
             </div>
-            <p class="field-help">제품 하나를 팔 때 받을 가격입니다. 이 가격으로 마진율·마크업·총이익을 계산합니다.</p>
+            <p class="field-help">제품 하나를 팔 때 받을 가격입니다. 부가세를 뺀 공급가액 기준으로 넣으세요(소비자가격이 부가세 포함이면 1.1로 나눈 값). 이 가격으로 마진율·마크업·총이익을 계산합니다.</p>
           </div>
           <div class="field">
             <label class="field-label" for="in-target">목표 마진율</label>
@@ -525,7 +525,7 @@
 
     <footer class="site-footer">
       <p class="disclaimer">이 계산기는 참고용 시뮬레이션이며 실제 운임·관세·부가세·환율은 품목(HS 코드), 계약 조건, 신고일 기준에 따라 달라집니다. 수입 신고와 가격 결정 전에 관세사·관세청 안내를 확인하세요.</p>
-      <p class="footer-meta">© 2026 Web Tools · 쿠키·추적 없음 · 모든 계산은 브라우저에서 실행됩니다.</p>
+      <p class="footer-meta">© 2026 Web Tools · 모든 계산은 브라우저에서 실행됩니다.</p>
       <nav class="footer-links" aria-label="사이트 안내">
         <a href="../about/">소개</a>
         <a href="../privacy/">개인정보처리방침</a>
@@ -545,6 +545,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>

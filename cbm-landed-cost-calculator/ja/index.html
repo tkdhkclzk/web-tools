@@ -271,7 +271,7 @@
               <input id="in-price" type="number" min="0" step="0.5" value="2600" inputmode="decimal" autocomplete="off">
               <span class="unit">円</span>
             </div>
-            <p class="field-help">1個売るときの価格です。この価格から粗利率・値入率・粗利益を計算します。</p>
+            <p class="field-help">1個売るときの価格です。消費税抜きで入れてください（税込価格なら1.1で割った値）。この価格から粗利率・値入率・粗利益を計算します。</p>
           </div>
           <div class="field">
             <label class="field-label" for="in-target">目標粗利率</label>
@@ -525,7 +525,7 @@
 
     <footer class="site-footer">
       <p class="disclaimer">この計算機は参考用のシミュレーションです。実際の運賃・関税・消費税・為替レートは品目（HSコード）、契約条件、申告日基準によって変わります。輸入申告や価格設定の前に、通関業者や税関の案内を確認してください。</p>
-      <p class="footer-meta">© 2026 Web Tools · Cookie・トラッキングなし · すべての計算はブラウザ内で実行されます。</p>
+      <p class="footer-meta">© 2026 Web Tools · すべての計算はブラウザ内で実行されます。</p>
       <nav class="footer-links" aria-label="サイト情報">
         <a href="../../about/ja/">運営者情報</a>
         <a href="../../privacy/ja/">プライバシーポリシー</a>
@@ -545,6 +545,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=1" defer></script>
+  <script src="../app.js?v=2" defer></script>
 </body>
 </html>

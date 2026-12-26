@@ -106,9 +106,9 @@
       },
       freightHelp: {
         amount: function (c) { return '견적서에 적힌 총 운임을 그대로 입력합니다. 현재 운임 ' + usd(c.freightUSD) + '.'; },
-        fcl: function (c) { return c.contLabel + ' ' + fmtM3(c.contCap, 0) + ' 기준 → ' + fmtNum(Math.round(c.fclCount), 0) + '대 필요 × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD); },
-        lcl: function (c) { return 'W/M ' + fmtNum(c.wm, 2) + ' × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (W/M = 부피와 중량 톤 중 큰 값)'; },
-        air: function (c) { return '항공 청구중량 ' + fmtNum(Math.round(c.chargeableKg), 0) + ' kg × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD); }
+        fcl: function (c) { return c.contLabel + ' ' + fmtM3(c.contCap, 0) + ' 기준 → ' + fmtNum(Math.round(c.fclCount), 0) + '대 필요 × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (부피 기준 · 컨테이너 중량 제한은 별도 확인)'; },
+        lcl: function (c) { return 'W/M ' + fmtNum(c.wm, 2) + ' × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (W/M = 부피와 중량 톤 중 큰 값 · 실제 청구는 최소 1 W/M과 올림 단위가 적용될 수 있음)'; },
+        air: function (c) { return '항공 청구중량 ' + fmtNum(Math.round(c.chargeableKg), 0) + ' kg × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (부피중량 ÷6,000 기준 · 항공사에 따라 ÷5,000)'; }
       },
       sum: {
         title: '총 착지도 원가', badgeCbm: '총', badgeUnits: '총', ea: '개', badgeFill: '20ft 적재율',
@@ -165,7 +165,7 @@
       resetDone: 'Reset to the example values.', shareTail: 'Share link',
       sumTitle: 'CBM, Container Load & Landed Cost Calculator',
       namePh: 'Product (optional)', removeRow: 'Remove row', addRow: '+ Add carton row', maxRows: 'Up to 15 rows.',
-      lLbl: 'Length', wLbl: 'Width', hLbl: 'Height', qtyLbl: 'Cartons', kgLbl: 'kg / carton', unitsLbl: 'Units / carton',
+      lLbl: 'Length', wLbl: 'Width', hLbl: 'Height', qtyLbl: 'Cartons', kgLbl: 'Weight / carton', unitsLbl: 'Units / carton',
       unitCm: 'cm', unitIn: 'in', unitKg: 'kg', unitLb: 'lb', unitEa: 'pcs',
       cbmPer: 'Per carton', rowCbm: 'Row CBM', rowKg: 'Row weight',
       freightRateLabel: {
@@ -174,9 +174,9 @@
       },
       freightHelp: {
         amount: function (c) { return 'Type the total freight from your quote. Current freight: ' + usd(c.freightUSD) + '.'; },
-        fcl: function (c) { return c.contLabel + ' at ' + fmtM3(c.contCap, 0) + ' → ' + fmtNum(Math.round(c.fclCount), 0) + ' container(s) × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD); },
-        lcl: function (c) { return 'W/M ' + fmtNum(c.wm, 2) + ' × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (W/M = the larger of CBM and tonnes)'; },
-        air: function (c) { return 'Air chargeable weight ' + fmtNum(Math.round(c.chargeableKg), 0) + ' kg × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD); }
+        fcl: function (c) { return c.contLabel + ' at ' + fmtM3(c.contCap, 0) + ' → ' + fmtNum(Math.round(c.fclCount), 0) + ' container(s) × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (by volume — check the container weight limit separately)'; },
+        lcl: function (c) { return 'W/M ' + fmtNum(c.wm, 2) + ' × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (W/M = the larger of CBM and tonnes; carriers often bill a 1 W/M minimum and round up)'; },
+        air: function (c) { return 'Air chargeable weight ' + fmtNum(Math.round(c.chargeableKg), 0) + ' kg × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + ' (volumetric ÷6,000; some carriers use ÷5,000)'; }
       },
       sum: {
         title: 'Total landed cost', badgeCbm: 'Total', badgeUnits: 'Total', ea: 'pcs', badgeFill: '20ft fill',
@@ -242,9 +242,9 @@
       },
       freightHelp: {
         amount: function (c) { return '見積書の運賃総額をそのまま入力します。現在の運賃 ' + usd(c.freightUSD) + '。'; },
-        fcl: function (c) { return c.contLabel + ' ' + fmtM3(c.contCap, 0) + ' 基準 → ' + fmtNum(Math.round(c.fclCount), 0) + '本必要 × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD); },
-        lcl: function (c) { return 'W/M ' + fmtNum(c.wm, 2) + ' × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + '（W/M は容積と重量トンの大きい方）'; },
-        air: function (c) { return '航空請求重量 ' + fmtNum(Math.round(c.chargeableKg), 0) + ' kg × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD); }
+        fcl: function (c) { return c.contLabel + ' ' + fmtM3(c.contCap, 0) + ' 基準 → ' + fmtNum(Math.round(c.fclCount), 0) + '本必要 × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + '（容積基準・コンテナの重量制限は別途確認）'; },
+        lcl: function (c) { return 'W/M ' + fmtNum(c.wm, 2) + ' × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + '（W/M は容積と重量トンの大きい方・実際は最低1 W/Mや切り上げ単位が適用される場合あり）'; },
+        air: function (c) { return '航空請求重量 ' + fmtNum(Math.round(c.chargeableKg), 0) + ' kg × ' + usd(c.freightRate) + ' = ' + usd(c.freightUSD) + '（容積重量 ÷6,000 基準・航空会社により ÷5,000）'; }
       },
       sum: {
         title: '総着地原価', badgeCbm: '合計', badgeUnits: '合計', ea: '個', badgeFill: '20ft 積載率',
@@ -367,8 +367,8 @@
         if (man >= 10000) { eok += 1; man = 0; }
         return sign + eok + '억' + (man ? ' ' + fmtNum(man, 0) + '만 원' : ' 원');
       }
-      if (a >= 1000000) return sign + fmtNum(a / 10000, 0) + '만 원';
-      if (a >= 10000) return sign + fmtNum(a / 10000, 1) + '만 원';
+      if (a >= 1000000) return sign + fmtNum(a / 10000, 1) + '만 원';
+      if (a >= 10000) return sign + fmtNum(a / 10000, 0) + '만 원';
       return sign + fmtNum(a, 0) + '원';
     }
     if (a >= 100000000) {
@@ -469,7 +469,7 @@
       var need = totalCbm > 0 ? Math.ceil(totalCbm / cf.cbm - 1e-9) : 0;
       cont.push({
         key: cf.key, label: cf.label, cap: cf.cbm,
-        fill: totalCbm / cf.cbm * 100, need: need, spare: cf.cbm - totalCbm
+        fill: totalCbm / cf.cbm * 100, need: need, spare: need * cf.cbm - totalCbm
       });
     }
 

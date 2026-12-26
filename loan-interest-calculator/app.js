@@ -123,7 +123,7 @@
     },
     en: {
       item: 'Item',
-      method: { annuity: 'Annuity', equal: 'Equal principal', bullet: 'Bullet' },
+      method: { annuity: 'Fixed payment', equal: 'Equal principal', bullet: 'Interest-only' },
       tag: { annuity: 'Same payment every month', equal: 'Equal principal each month', bullet: 'Interest only until maturity' },
       first: 'First payment',
       avg: 'Average monthly payment',

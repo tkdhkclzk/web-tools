@@ -109,6 +109,8 @@
       caption: '총 양도차익 <b>{net}</b> − 기본공제 <b>{ded}</b> = 과세표준 <b>{taxable}</b> × <b>22%</b>',
       captionLoss: '손익통산 결과 순손실 <b>{loss}</b> — 낼 세금이 없습니다.',
       captionZero: '매수·매도 금액을 입력하면 손익통산과 예상 양도소득세를 계산합니다.',
+      captionFlat: '손익통산 결과 양도차익이 0원이라 낼 세금이 없습니다.',
+      noticeFlat: '이익과 손실이 정확히 상계돼 손익통산 양도차익이 0원입니다. 예상 세금은 0원입니다.',
       noticeZero: '아직 입력된 거래가 없습니다. 종목별 매수·매도 금액(또는 단가×수량)을 입력하면 손익통산과 22% 양도소득세를 바로 계산합니다.',
       statProceeds: '총 매도금액 (원환산)',
       statProceedsSub: '총 매수금액 {cost} · 수수료 {fee}',
@@ -203,6 +205,8 @@
       caption: 'Net capital gain <b>{net}</b> × <b>{rate}%</b> combined (federal {fed}% + state {st}%{niit})',
       captionLoss: 'Net capital loss of <b>{loss}</b> — no tax owed this year.',
       captionZero: 'Enter your trades to see the estimated tax owed.',
+      captionFlat: 'Gains and losses net to exactly $0 — no tax owed.',
+      noticeFlat: 'Your gains and losses offset each other exactly, so the net capital gain is $0 and the estimated tax is $0.',
       noticeZero: 'No trades entered yet. Add your cost basis and proceeds (or price × shares) to see the net capital gain and estimated tax.',
       statProceeds: 'Total sale proceeds',
       statProceedsSub: 'Cost basis {cost} · fees {fee}',
@@ -293,6 +297,8 @@
       caption: '譲渡益 <b>{net}</b> × <b>20.315%</b>（所得税15%＋復興特別所得税0.315%＋住民税5%）',
       captionLoss: '損益通算の結果、譲渡損失 <b>{loss}</b> — 税金はかかりません。',
       captionZero: '金額を入力すると税額の目安を計算します。',
+      captionFlat: '損益通算後の譲渡益が0円のため、税金はかかりません。',
+      noticeFlat: '利益と損失がちょうど相殺され、損益通算後の譲渡益は0円です。税額の目安は0円です。',
       noticeZero: 'まだ取引が入力されていません。銘柄ごとの買付・売却金額（または単価×数量）を入力すると、損益通算と譲渡所得税20.315%の目安を計算します。',
       statProceeds: '売却代金合計（円換算）',
       statProceedsSub: '取得価額 {cost}・手数料 {fee}',
@@ -415,7 +421,7 @@
     var a = Math.round(v);
     if (CUR === 'KRW') return fmtNum(a, 0) + '원';
     if (CUR === 'JPY') return fmtNum(a, 0) + '円';
-    return '$' + fmtNum(a, 0);
+    return (a < 0 ? '-$' : '$') + fmtNum(Math.abs(a), 0);
   }
 
   function fmtCompact(v) {
@@ -533,13 +539,19 @@
 
     if (MODE === 'kr') {
       var ded = Math.max(0, num(state.deduction));
+      /* National 20% and local 2% are each rounded to the won, then added —
+         the same rule for the headline tax and every comparison scenario. */
+      var krTax = function (base) {
+        var b = Math.max(0, base);
+        return Math.round(b * KR_NAT) + Math.round(b * KR_LOC);
+      };
       taxable = Math.max(0, netGain - ded);
       var nat = Math.round(taxable * KR_NAT);
       var loc = Math.round(taxable * KR_LOC);
       tax = nat + loc;
-      var taxNoNet = Math.round(Math.max(0, gains - ded) * KR_RATE);
-      var taxNoDed = netGain > 0 ? Math.round(netGain * KR_RATE) : 0;
-      var taxAfter = Math.round(Math.max(0, netGain - ded - extra) * KR_RATE);
+      var taxNoNet = krTax(gains - ded);
+      var taxNoDed = krTax(netGain);
+      var taxAfter = krTax(netGain - ded - extra);
       c.ded = ded;
       c.nat = nat; c.loc = loc; c.tax = tax;
       c.taxNoNet = taxNoNet; c.taxNoDed = taxNoDed; c.taxAfter = taxAfter;
@@ -563,20 +575,26 @@
       var stRate = fed + sr + niit;
       var ltRate = lt + sr + niit;
       taxable = Math.max(0, netGain);
-      tax = Math.round(taxable * totalRate / 100);
+      /* Round each component (federal / state / NIIT) and add them, so the
+         headline tax always equals the breakdown shown under it. */
+      var usTax = function (base, fedRate) {
+        var b = Math.max(0, base);
+        return Math.round(b * fedRate / 100) + Math.round(b * sr / 100) + Math.round(b * niit / 100);
+      };
+      tax = usTax(taxable, curFed);
       c.stateRate = sr; c.niitRate = niit; c.fedRate = curFed;
       c.curRate = curFed; c.totalRate = totalRate;
       c.stRate = stRate; c.ltRate = ltRate;
       c.taxFed = Math.round(taxable * curFed / 100);
       c.taxState = Math.round(taxable * sr / 100);
       c.taxNiit = Math.round(taxable * niit / 100);
-      c.taxST = Math.round(taxable * stRate / 100);
-      c.taxLT = Math.round(taxable * ltRate / 100);
+      c.taxST = usTax(taxable, fed);
+      c.taxLT = usTax(taxable, lt);
       c.tax = tax;
       c.otherRate = state.holding === 'long' ? stRate : ltRate;
       c.otherTax = state.holding === 'long' ? c.taxST : c.taxLT;
-      c.taxNoNet = Math.round(Math.max(0, gains) * totalRate / 100);
-      c.taxAfter = Math.round(Math.max(0, netGain - extra) * totalRate / 100);
+      c.taxNoNet = usTax(gains, curFed);
+      c.taxAfter = usTax(netGain - extra, curFed);
       c.savedNet = Math.max(0, c.taxNoNet - tax);
       c.savedExtra = Math.max(0, tax - c.taxAfter);
       c.afterTax = netGain - tax;
@@ -629,8 +647,10 @@
 
     html += '<div class="result-total">' + money(c.tax) + '</div>';
 
-    if (c.netGain === 0) {
+    if (c.active === 0) {
       html += '<p class="result-caption">' + esc(T.captionZero) + '</p>';
+    } else if (c.netGain === 0) {
+      html += '<p class="result-caption">' + esc(T.captionFlat) + '</p>';
     } else if (c.netGain < 0) {
       html += '<p class="result-caption">' + tf(T.captionLoss, { loss: esc(fmtCompact(c.losses)) }) + '</p>';
     } else if (MODE === 'kr') {
@@ -720,8 +740,10 @@
     html += '</div>';
 
     /* notice */
-    if (c.netGain === 0) {
+    if (c.active === 0) {
       html += '<div class="notice notice-info">' + esc(T.noticeZero) + '</div>';
+    } else if (c.netGain === 0) {
+      html += '<div class="notice notice-ok">' + esc(T.noticeFlat) + '</div>';
     } else if (c.netGain < 0) {
       html += '<div class="notice notice-warn">' + tf(T.noticeLoss, { loss: esc(fmtCompact(Math.abs(c.netGain))) }) + '</div>';
     } else if (MODE === 'kr' && c.taxable <= 0) {

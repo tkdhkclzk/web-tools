@@ -175,9 +175,9 @@
       summaryTargetNA: function (target) { return '• Target monthly dividend: ' + target + ' → enter a yield above 0% to calculate the investment needed.'; },
       summaryDisclaimer: '※ Reference simulation only. Actual dividends, yields and taxes may change. Not investment advice.',
       presetText: {
-        samsung: { name: 'Samsung Electronics (005930)', ref: '~10.3%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~10.3% based on a forward 12-month dividend estimate (public data as of Dec 2026; subject to change). Korean withholding and FX are not modelled.' },
-        hyundai: { name: 'Hyundai Motor (005380)', ref: '~3.2%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~3.2% based on the minimum DPS of KRW 10,000 and the current share price. Korean withholding and FX are not modelled.' },
-        skhynix: { name: 'SK hynix (000660)', ref: '~3.5%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~3.5% based on a simple conversion of the FY2026 dividend plan (estimate). Korean withholding and FX are not modelled.' },
+        samsung: { name: 'Samsung Electronics (005930)', ref: '~10.3%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~10.3% based on a forward 12-month dividend estimate (public data as of Dec 2026; subject to change). Tax is shown at the 15% qualified rate as a rough estimate; Korean withholding and FX are not modelled separately.' },
+        hyundai: { name: 'Hyundai Motor (005380)', ref: '~3.2%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~3.2% based on the minimum DPS of KRW 10,000 and the current share price. Tax is shown at the 15% qualified rate as a rough estimate; Korean withholding and FX are not modelled separately.' },
+        skhynix: { name: 'SK hynix (000660)', ref: '~3.5%', meta: 'Korean stock · ref. yield', desc: 'Reference yield ~3.5% based on a simple conversion of the FY2026 dividend plan (estimate). Tax is shown at the 15% qualified rate as a rough estimate; Korean withholding and FX are not modelled separately.' },
         kodex: { name: 'KODEX 200 Target Weekly Covered Call (498400)', ref: '~23%', meta: 'Covered call · 15% taxable share', desc: 'Reference distribution yield ~23% for a Korean target covered-call ETF. The 15% taxable share is an editable default assumption.' },
         spy: { name: 'S&P 500 ETF (SPY/VOO ref.)', ref: '~1.3%', meta: 'US ETF · qualified 15%', desc: 'Reference dividend yield ~1.2–1.3% for a US S&P 500 ETF.' },
         qld: { name: 'Nasdaq 100 / QLD ref.', ref: 'Low yield', meta: 'Growth · editable', desc: 'Growth / low-yield ETF reference preset. The actual distribution yield may not be 0%, so edit it as needed.' },
@@ -393,7 +393,7 @@
   }
 
   function sanitizeState(s) {
-    var fallbackKey = LANG === 'en' ? 'spy' : 'samsung';
+    var fallbackKey = LANG === 'en' ? 'spy' : (LANG === 'ja' ? 'custom' : 'samsung');
     var selected = s && typeof s.selected === 'string' && (s.selected === 'custom' || PRESET_MAP[s.selected]) ? s.selected : fallbackKey;
     var preset = PRESET_MAP[selected] || PRESET_MAP[fallbackKey];
     var taxMode = s && (s.taxMode === 'domestic' || s.taxMode === 'foreign' || s.taxMode === 'covered' || s.taxMode === 'exempt') ? s.taxMode : preset.taxMode;
@@ -406,7 +406,7 @@
       taxMode: taxMode,
       coveredPct: s && s.coveredPct !== undefined ? clamp(num(s.coveredPct), 0, 100) : 15,
       frequency: frequency,
-      targetMonthlyMan: s && s.targetMonthlyMan !== undefined ? Math.max(0, num(s.targetMonthlyMan)) : (LANG === 'en' ? 1000 : 100)
+      targetMonthlyMan: s && s.targetMonthlyMan !== undefined ? Math.max(0, num(s.targetMonthlyMan)) : (LANG === 'en' ? 1000 : (LANG === 'ja' ? 10 : 100))
     };
   }
 
@@ -640,17 +640,25 @@
     $('payout-note').textContent = frequency.note;
 
     $('taxable-annual').textContent = exactWon(c.taxableAnnual);
-    $('fin-ratio').textContent = fmtPct(c.finRatio * 100, 1) + '%';
+    /* The KRW 20M comprehensive-taxation gauge is Korea-only; EN/JA pages
+       omit those elements, so every lookup below is guarded. */
+    var finRatioEl = $('fin-ratio');
+    if (finRatioEl) finRatioEl.textContent = fmtPct(c.finRatio * 100, 1) + '%';
 
     var ratioPct = clamp(c.finRatio * 100, 0, 100);
     var fill = $('gauge-fill');
-    fill.style.width = (c.taxableAnnual > 0 ? Math.max(ratioPct, 1.5) : 0) + '%';
-    fill.className = 'gauge-fill ' +
-      (c.finRatio > 1 ? 'is-over' : c.finRatio >= 0.9 ? 'is-danger' : c.finRatio >= 0.6 ? 'is-warn' : 'is-ok');
-    $('fin-gauge').setAttribute('aria-valuenow', String(Math.round(ratioPct)));
+    if (fill) {
+      fill.style.width = (c.taxableAnnual > 0 ? Math.max(ratioPct, 1.5) : 0) + '%';
+      fill.className = 'gauge-fill ' +
+        (c.finRatio > 1 ? 'is-over' : c.finRatio >= 0.9 ? 'is-danger' : c.finRatio >= 0.6 ? 'is-warn' : 'is-ok');
+    }
+    var finGauge = $('fin-gauge');
+    if (finGauge) finGauge.setAttribute('aria-valuenow', String(Math.round(ratioPct)));
 
     var statusEl = $('tax-status');
-    if (c.taxableAnnual <= 0.5) {
+    if (!statusEl) {
+      /* no threshold status outside KO */
+    } else if (c.taxableAnnual <= 0.5) {
       statusEl.textContent = D.taxZero;
       statusEl.className = 'tax-status';
     } else if (c.finExcess > 0.5) {

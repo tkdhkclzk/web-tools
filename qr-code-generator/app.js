@@ -16,7 +16,7 @@
       noLib: 'QR 엔진을 불러오지 못했습니다. 페이지를 새로고침해 주세요.',
       meta: function (ver, n, size, bytes) { return 'QR 버전 ' + ver + ' · ' + n + '×' + n + ' 모듈 · ' + size + 'px · ' + bytes + '바이트'; },
       warnContrast: '색 대비가 낮습니다. 밝은 배경에 어두운 코드를 쓰면 인식률이 높아집니다.',
-      warnInvert: '배경이 글자색보다 어둡습니다. 일부 스캐너는 반전된 QR을 읽지 못합니다.',
+      warnInvert: '배경이 코드 색보다 어둡습니다. 일부 스캐너는 반전된 QR을 읽지 못합니다.',
       warnTransparent: '투명 배경 PNG·SVG는 어두운 화면에서 보이지 않을 수 있습니다. 인쇄에는 흰 배경을 권장합니다.',
       pngDone: 'PNG 파일을 저장했습니다.',
       svgDone: 'SVG 파일을 저장했습니다.',

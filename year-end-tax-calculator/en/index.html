@@ -285,7 +285,7 @@
             <p class="field-help">Rate 15%. From 2026 arts and sports academy fees for a child under 9 or in grade 2 or below count within the ₩3M cap, and the income test for a university child is abolished. Graduate school for a dependant is excluded.</p>
           </div>
           <div class="field">
-            <label class="field-label" for="in-education">Education spending (per year)</label>
+            <label class="field-label" for="in-education">Education spending (per year, per child)</label>
             <div class="input-unit">
               <input id="in-education" type="number" min="0" step="100000" value="3000000" inputmode="numeric" autocomplete="off">
               <span class="unit">KRW</span>
@@ -401,7 +401,7 @@
           <p class="guide-lead">The year-end settlement your employer files in <strong>January–February 2027</strong> trues up the tax on your <strong>2026 (January–December) income</strong> — the "2026 tax year". Korea's amendments promulgated on 22 December 2026 (rent credit cap ₩14M, abolition of the 40% public-transit deduction, abolition of the birth/adoption credit, etc.) apply from <strong>2027 income</strong> (filed early 2028), so they are not included here. This calculator follows the 2026 rules in force.</p>
           <ol class="guide-steps">
             <li><strong>Card income deduction</strong> — when total card and cash spending exceeds 25% of gross salary (the minimum-use threshold), the excess counts at 15% for credit cards, 30% for debit cards and cash receipts, 30% for culture &amp; sports (gross salary ≤ ₩70M only) and 40% for traditional markets and public transit. A base limit and an extra limit then cap the deduction. The threshold is consumed first by credit-card spending (the lowest rate).</li>
-            <li><strong>Card saving</strong> = card deduction × estimated marginal tax rate × 1.1 (including the 10% local income tax). An income deduction lowers taxable income, so it saves tax at your bracket.</li>
+            <li><strong>Card saving</strong> = the drop in tax (computed tax minus the earned-income credit) from applying the card deduction, × 1.1 for the 10% local income tax. If the deduction crosses a bracket boundary, each part is priced at its own rate.</li>
             <li><strong>Pension savings · IRP credit</strong> = [min(pension savings, ₩6M) + min(IRP, ₩9M − pension savings eligible)] × 16.5% (gross salary ≤ ₩55M) or 13.2% (above). This is a tax credit: 15% / 12% national income tax plus 1.5% / 1.2% local income tax.</li>
             <li><strong>Housing rent credit</strong> = min(annual rent, ₩10M) × 17% (gross salary ≤ ₩55M) or 15% (₩55M–₩80M). No credit above ₩80M gross salary.</li>
             <li><strong>Medical expense credit</strong> = (medical spending − 3% of gross salary) × 15%. General dependants are capped at ₩7M a year; your own expenses and those of children under 6, people 65+ and disabled dependants have no cap. Fertility treatment is 30% and premature/congenital conditions 20%.</li>
@@ -410,7 +410,7 @@
             <li><strong>Credit room</strong> — tax credits cannot exceed the year's computed tax less the earned-income tax credit. If the total is larger, only the room is applied.</li>
           </ol>
 
-          <div class="guide-example"><strong>Example 1 — gross salary ₩50M; credit card ₩15M, debit ₩5M, traditional market ₩1M, transit ₩1M, culture ₩0.5M</strong><br>The threshold is ₩12.5M (25%) and credit-card spending of ₩15M covers it all, so the threshold is subtracted entirely at the 15% rate. Gross deduction = 15M×15% + 5M×30% + 1M×40% + 1M×40% + 0.5M×30% = ₩4.3M, minus ₩12.5M×15% = ₩1.875M → <strong>₩2.425M</strong>. With no children the base limit is ₩3M, so the full amount counts. At a 15% marginal rate that saves about <strong>₩400,000</strong>.</div>
+          <div class="guide-example"><strong>Example 1 — gross salary ₩50M; credit card ₩15M, debit ₩5M, traditional market ₩1M, transit ₩1M, culture ₩0.5M</strong><br>The threshold is ₩12.5M (25%) and credit-card spending of ₩15M covers it all, so the threshold is subtracted entirely at the 15% rate. Gross deduction = 15M×15% + 5M×30% + 1M×40% + 1M×40% + 0.5M×30% = ₩4.7M, minus ₩12.5M×15% = ₩1.875M → <strong>₩2.825M</strong>. With no children the base limit is ₩3M, so the full amount counts. Inside the 15% marginal bracket that saves about <strong>₩466,000</strong> including local tax.</div>
           <div class="guide-example"><strong>Example 2 — pension savings ₩6M + IRP ₩3M, gross salary ₩48M</strong><br>The full ₩9M is eligible. ₩9M × 16.5% = <strong>₩1,485,000</strong> (national ₩1.35M + local ₩135K). At a gross salary of ₩60M (13.2%), it is ₩9M × 13.2% = <strong>₩1,188,000</strong>.</div>
           <div class="guide-example"><strong>Example 3 — annual rent ₩8.4M (₩700K a month), gross salary ₩50M</strong><br>Gross salary is ₩55M or less, so 17% applies. ₩8.4M × 17% = ₩1.428M national + ₩142,800 local = <strong>about ₩1,571,000</strong>. Filling the cap of ₩10M gives up to ₩1.87M. Between ₩55M and ₩80M the rate is 15% (up to ₩1.65M).</div>
 
@@ -595,7 +595,7 @@
           <li>Card income deduction follows Restriction of Special Taxation Act §126-2(2): the minimum-use threshold is 25% of gross salary, subtracted in the order credit card → debit/cash receipts (+ culture &amp; sports) → traditional market/transit, then capped by the base limit (with the child add-on) and the extra limit (₩3M if gross salary ≤ ₩70M, ₩2M above). Above ₩70M salary, culture and sports spending is added to credit-card spending at 15%.</li>
           <li>Estimated taxable income = gross salary − work-income deduction (Income Tax Act §47) − basic deduction (₩1.5M for self + ₩1.5M per child counted for the child credit or born in 2026) − National Pension (capped at a ₩6.59M monthly base, employee 4.75%) − health, long-term care and employment insurance (4.0674% + 0.9% of salary) − card income deduction. The bracket of this estimated taxable income is used as the marginal rate.</li>
           <li>Marginal rate brackets (2026): 6% up to ₩14M · 15% up to ₩50M · 24% up to ₩88M · 35% up to ₩150M · 38% up to ₩300M · 40% up to ₩500M · 42% up to ₩1B · 45% above.</li>
-          <li>Card deduction saving = card deduction × marginal rate × 1.1 (10% local income tax). Tax credits are multiplied by 1.1: pension savings and IRP 15% / 12% (+1.5% / 1.2% local), rent 17% / 15%, medical, education and donations 15% (donations 30% above ₩10M).</li>
+          <li>Card deduction saving = the drop in tax from applying the deduction × 1.1 (10% local income tax). Tax credits are multiplied by 1.1: pension savings and IRP 15% / 12% (+1.5% / 1.2% local), rent 17% / 15%, medical, education and donations 15% (donations 30% above ₩10M).</li>
           <li>Tax credits are capped at estimated computed tax less the earned-income tax credit (55% up to ₩1.3M of computed tax; above that ₩715K + 30% of the excess, capped by salary at ₩740K down to ₩200K). The standard tax credit (₩130K), protection insurance premiums, housing fund deductions, donation category income limits and the 30% / 20% preferential medical rates are simplified or omitted.</li>
           <li>Medical expenses = (medical spending − 3% of gross salary); general dependants capped at ₩7M, self and exempt categories uncapped. In practice the 3% floor is first subtracted from general dependants' expenses, then from uncapped expenses if needed.</li>
           <li>Donations assume qualifying donation receipts: 15% up to ₩10M, 30% above. The 30%-of-earned-income cap (separate for religious bodies) is not applied.</li>
@@ -618,7 +618,7 @@
 
     <footer class="site-footer">
       <p class="disclaimer">This calculator is an estimation only. Actual tax and refunds depend on the final tax due, tax already withheld, dependant and deduction eligibility, and law changes. Check the National Tax Service Hometax and your employer's year-end settlement for the confirmed amount.</p>
-      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · All calculations run in your browser.</p>
+      <p class="footer-meta">© 2026 Web Tools · All calculations run in your browser.</p>
       <nav class="footer-links" aria-label="Site information">
         <a href="../../about/en/">About</a>
         <a href="../../privacy/en/">Privacy</a>
@@ -638,6 +638,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=3" defer></script>
+  <script src="../app.js?v=4" defer></script>
 </body>
 </html>

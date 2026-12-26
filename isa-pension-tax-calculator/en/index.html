@@ -123,7 +123,7 @@
               <button type="button" class="chip" data-income="150000">$150K</button>
               <button type="button" class="chip" data-income="200000">$200K</button>
             </div>
-            <p class="field-help">Used to pick your 2026 federal marginal bracket for a single filer when the rate below is set to Auto. Filing jointly? Pick your bracket manually.</p>
+            <p class="field-help">Used to pick your 2026 federal marginal bracket for a single filer when the rate below is set to Auto: the $16,100 standard deduction is subtracted first, since brackets apply to taxable income. Filing jointly or itemising? Pick your bracket manually.</p>
           </div>
 
           <div class="field">
@@ -272,10 +272,10 @@
           <ol class="guide-steps">
           <li><strong>Same take-home pay</strong> — pre-tax contribution = after-tax amount ÷ (1 − current bracket). At 24%: $10,000 → $13,158.</li>
           <li><strong>Future value</strong> = C × ((1 + r)<sup>n</sup> − 1) ÷ r, with the annual contribution at the end of each year.</li>
-          <li><strong>After-tax at retirement</strong> — pre-tax: balance × (1 − retirement rate); Roth: balance (qualified withdrawals are tax-free); taxable: balance − (balance − contributions) × long-term gains rate, with yearly dividend tax reducing the return.</li>
+          <li><strong>After-tax at retirement</strong> — pre-tax: balance × (1 − retirement rate); Roth: balance (qualified withdrawals are tax-free); taxable: balance − (balance − cost basis) × long-term gains rate. Dividends are taxed each year and the after-tax remainder is reinvested, which adds to the cost basis.</li>
           <li><strong>Advantage</strong> = best after-tax value − taxable after-tax value.</li>
           </ol>
-          <div class="guide-example"><strong>Example 1 — $10,000 a year for 20 years at 7%, 22% bracket now and in retirement</strong><br>Pre-tax: $12,821 a year grows to $525,583; withdraw at 22% → <strong>$409,955</strong>. Roth: $10,000 a year grows to <strong>$409,955</strong>, tax-free. Taxable: with a 1.5% dividend yield taxed at 15% each year the balance reaches $400,022; selling leaves $30,003 of capital gains tax → <strong>$370,019</strong>. The tax-advantaged accounts add about <strong>$39,936</strong> over the taxable account. When today's and retirement rates match, pre-tax and Roth tie.</div>
+          <div class="guide-example"><strong>Example 1 — $10,000 a year for 20 years at 7%, 22% bracket now and in retirement</strong><br>Pre-tax: $12,821 a year grows to $525,583; withdraw at 22% → <strong>$409,955</strong>. Roth: $10,000 a year grows to <strong>$409,955</strong>, tax-free. Taxable: with a 1.5% dividend yield taxed at 15% each year the balance reaches about $400,026. The cost basis is about $237,643 ($200,000 of contributions plus reinvested after-tax dividends), so selling leaves about $24,357 of capital gains tax → <strong>about $375,669</strong>. The tax-advantaged accounts add about <strong>$34,286</strong> over the taxable account. When today's and retirement rates match, pre-tax and Roth tie.</div>
           <div class="guide-example"><strong>Example 2 — same, but a 24% bracket today and 22% in retirement</strong><br>The pre-tax contribution rises to $13,158 a year (same $10,000 take-home pay). Balance at 7%: $539,414; after 22% tax on withdrawal: <strong>$420,743</strong>, versus <strong>$409,955</strong> for Roth — pre-tax comes out <strong>$10,788</strong> ahead. That gap is the whole argument for filling the pre-tax account while you are in a higher bracket than you expect later.</div>
 
           <h3>Traditional 401(k)/IRA vs Roth IRA vs taxable brokerage</h3>
@@ -429,7 +429,7 @@
 
     <footer class="site-footer">
       <p class="disclaimer">This calculator is an estimation only and is not tax or investment advice. Actual results depend on your full return, filing status, state rules and future law changes. Confirm with the IRS or a tax professional before acting.</p>
-      <p class="footer-meta">© 2026 Web Tools · No cookies or tracking · All calculations run in your browser.</p>
+      <p class="footer-meta">© 2026 Web Tools · All calculations run in your browser.</p>
       <nav class="footer-links" aria-label="Site information">
         <a href="../../about/en/">About</a>
         <a href="../../privacy/en/">Privacy Policy</a>
@@ -449,6 +449,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=2" defer></script>
+  <script src="../app.js?v=3" defer></script>
 </body>
 </html>

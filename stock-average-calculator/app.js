@@ -277,8 +277,8 @@
 
   /* Currency-specific general example presets (not personal data). */
   var PRESETS = {
-    KRW: { rows: [[70000, 10], [60000, 20]], buyFee: 0.015, sellFee: 0.18, currentPrice: 64000, tqty: 10, tavg: 70000, tadd: 60000, ttgt: 65000 },
-    USD: { rows: [[185, 10], [165, 15]], buyFee: 0, sellFee: 0.02, currentPrice: 170, tqty: 10, tavg: 185, tadd: 165, ttgt: 175 },
+    KRW: { rows: [[70000, 10], [60000, 20]], buyFee: 0.015, sellFee: 0.215, currentPrice: 64000, tqty: 10, tavg: 70000, tadd: 60000, ttgt: 65000 },
+    USD: { rows: [[185, 10], [165, 15]], buyFee: 0, sellFee: 0, currentPrice: 170, tqty: 10, tavg: 185, tadd: 165, ttgt: 175 },
     JPY: { rows: [[3200, 100], [2800, 200]], buyFee: 0, sellFee: 0, currentPrice: 2900, tqty: 100, tavg: 3200, tadd: 2800, ttgt: 3000 },
     CNY: { rows: [[12.5, 1000], [10.8, 2000]], buyFee: 0.025, sellFee: 0.08, currentPrice: 11.2, tqty: 1000, tavg: 12.5, tadd: 10.8, ttgt: 11.65 }
   };
