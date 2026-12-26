@@ -8,4 +8,32 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
+# AI search & answer-engine crawlers — explicitly allowed (2026-12-26)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://tkdhkclzk.github.io/web-tools/sitemap.xml
