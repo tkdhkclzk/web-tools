@@ -18,7 +18,7 @@
       'us-stock-tax-calculator': ['Tax', '税金'],
       'isa-pension-tax-calculator': ['Tax & Pension', '税金・年金'],
       'year-end-tax-calculator': ['Tax', '税金'],
-      'card-deduction-calculator': ['Tax', '税金'],
+      'card-deduction-limit-calculator': ['Tax', '税金'],
       'pdf-merge-compress': ['Documents', 'ドキュメント'],
       'image-compressor': ['Images', '画像'],
       'qr-code-generator': ['Utilities', 'ユーティリティ'],
