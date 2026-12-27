@@ -6,8 +6,16 @@
     <atom:link rel="self" type="application/rss+xml" href="https://tkdhkclzk.github.io/web-tools/blog/ja/feed.xml"/>
     <description>KOSPI、サムスン電子、SKハイニックス、ナスダック、金、銀、原油、エヌビディアなどの市場・株分析と無料の投資計算ツールを毎日やさしく解説します。</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0900</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>住宅ローン借り換えの損益分岐点｜金利差0.5％でも諸費用70万円なら回収に約84か月かかる理由</title>
+      <link>https://tkdhkclzk.github.io/web-tools/blog/posts/mortgage-refinance-breakeven-2026-ja.html</link>
+      <guid isPermaLink="true">https://tkdhkclzk.github.io/web-tools/blog/posts/mortgage-refinance-breakeven-2026-ja.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+      <category>住宅ローン</category>
+      <description>残高3,000万円・残り25年の例を元利均等返済で計算し、諸費用込みの総額と回収期間を比べました。</description>
+    </item>
     <item>
       <title>DDP・DAP・CIFの違い、輸入消費税10%を逃すと54万円の損</title>
       <link>https://tkdhkclzk.github.io/web-tools/blog/posts/incoterms-ddp-dap-cif-ja.html</link>

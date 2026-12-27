@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans",sans-serif}.t{font-size:50px;font-weight:700;fill:#0f172a}.s{font-size:34px;fill:#475569}.l{font-size:36px;fill:#334155}.v{font-size:40px;font-weight:700}.f{font-size:30px;fill:#64748b}</style>
+<text x="75" y="100" class="t">2026년 카드 소득공제 기본한도, 자녀 수로 얼마나 늘까</text>
+<text x="75" y="155" class="s">총급여 7,000만 원 이하 기준 · 조세특례제한법 제126조의2</text>
+<text x="442" y="300" text-anchor="end" class="l">자녀 없음</text>
+<rect x="470" y="258" width="660" height="72" rx="8" fill="#94a3b8"/>
+<text x="1150" y="308" class="v" fill="#475569">300만 원</text>
+<text x="442" y="430" text-anchor="end" class="l">자녀 1명</text>
+<rect x="470" y="388" width="770" height="72" rx="8" fill="#2563eb"/>
+<text x="1260" y="438" class="v" fill="#2563eb">350만 원</text>
+<text x="442" y="560" text-anchor="end" class="l">자녀 2명 이상</text>
+<rect x="470" y="518" width="880" height="72" rx="8" fill="#0ea5e9"/>
+<text x="1370" y="568" class="v" fill="#0284c7">400만 원</text>
+<text x="75" y="700" class="s">총급여 7,000만 원 초과는 250만 · 275만 · 300만 원, 추가한도는 300만 원(초과 200만 원)</text>
+<text x="75" y="800" class="f">히나 인사이트 · 2026년 귀속 기준 · 2026-12-27</text>
+</svg>

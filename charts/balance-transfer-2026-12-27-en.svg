@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans",sans-serif}.t{font-size:48px;font-weight:700;fill:#0f172a}.s{font-size:32px;fill:#475569}.l{font-size:36px;fill:#334155}.v{font-size:40px;font-weight:700}.f{font-size:30px;fill:#64748b}</style>
+<text x="75" y="100" class="t">$6,000 at 22.36% APR: stay vs 0% transfer</text>
+<text x="75" y="155" class="s">$350/month · 12 months at 0%, then 22.36% · fee added to balance</text>
+<text x="442" y="300" text-anchor="end" class="l">Stay at 22.36%</text>
+<rect x="470" y="258" width="780" height="72" rx="8" fill="#94a3b8"/>
+<text x="1270" y="308" class="v" fill="#475569">$1,295.89</text>
+<text x="442" y="430" text-anchor="end" class="l">Transfer, 3% fee</text>
+<rect x="470" y="388" width="188" height="72" rx="8" fill="#2563eb"/>
+<text x="678" y="438" class="v" fill="#2563eb">$311.86</text>
+<text x="442" y="560" text-anchor="end" class="l">Transfer, 5% fee</text>
+<rect x="470" y="518" width="270" height="72" rx="8" fill="#0ea5e9"/>
+<text x="760" y="568" class="v" fill="#0284c7">$448.42</text>
+<text x="75" y="700" class="s">Total cost = interest + fee. Our calculation, as of Dec 27, 2026.</text>
+<text x="75" y="800" class="f">Hina Insight · Example only, not financial advice</text>
+</svg>

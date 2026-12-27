@@ -6,8 +6,16 @@
     <atom:link rel="self" type="application/rss+xml" href="https://tkdhkclzk.github.io/web-tools/blog/en/feed.xml"/>
     <description>Clear daily analysis of KOSPI, Samsung Electronics, SK hynix, Nasdaq, gold, silver, oil, NVIDIA and more — plus free investing calculators.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0900</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>0% APR Balance Transfer: When a 3% or 5% Fee Still Beats 22.36% Interest</title>
+      <link>https://tkdhkclzk.github.io/web-tools/blog/posts/balance-transfer-fee-2026-en.html</link>
+      <guid isPermaLink="true">https://tkdhkclzk.github.io/web-tools/blog/posts/balance-transfer-fee-2026-en.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 -0500</pubDate>
+      <category>Money Tips</category>
+      <description>A $6,000 balance at 22.36% APR costs $1,295.89 in interest at $350 a month. A 3% fee transfer costs $311.86 total.</description>
+    </item>
     <item>
       <title>$3,525 ACL Surgery vs $4,180 Premiums: Pet Insurance Worth It?</title>
       <link>https://tkdhkclzk.github.io/web-tools/blog/posts/pet-surgery-cost-vs-insurance-en.html</link>

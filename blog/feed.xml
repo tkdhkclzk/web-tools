@@ -6,8 +6,16 @@
     <atom:link rel="self" type="application/rss+xml" href="https://tkdhkclzk.github.io/web-tools/blog/feed.xml"/>
     <description>코스피·삼성전자·SK하이닉스·나스닥·금·은·유가·엔비디아 등 시장·주식 분석과 무료 투자 계산기 이야기를 3개 언어로 매일 쉽게 정리합니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0900</lastBuildDate>
     <ttl>60</ttl>
+    <item>
+      <title>12월 31일 전에 확인할 연말정산 3가지 — 혼인신고 50만·카드 한도 400만·자녀세액공제 9세</title>
+      <link>https://tkdhkclzk.github.io/web-tools/blog/posts/year-end-tax-deadline-2026-ko.html</link>
+      <guid isPermaLink="true">https://tkdhkclzk.github.io/web-tools/blog/posts/year-end-tax-deadline-2026-ko.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+      <category>절세·세금</category>
+      <description>혼인세액공제 마감, 자녀 수로 늘어난 카드 한도, 자녀세액공제 나이 기준을 공식 출처로 확인했어요.</description>
+    </item>
     <item>
       <title>넷플릭스 7,000원·유튜브 14,900원, 카드·통신사 결합 최저가</title>
       <link>https://tkdhkclzk.github.io/web-tools/blog/posts/ott-subscription-bundle-2026-ko.html</link>

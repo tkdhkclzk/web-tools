@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#ffffff"/>
+<style>text{font-family:"Noto Sans",sans-serif}.t{font-size:48px;font-weight:700;fill:#0f172a}.s{font-size:32px;fill:#475569}.l{font-size:36px;fill:#334155}.v{font-size:40px;font-weight:700}.f{font-size:30px;fill:#64748b}</style>
+<text x="75" y="100" class="t">Korea 2026 card deduction base limit by children</text>
+<text x="75" y="155" class="s">Gross salary ₩70,000,000 or less · Restriction of Special Taxation Act Art. 126-2</text>
+<text x="442" y="300" text-anchor="end" class="l">No child</text>
+<rect x="470" y="258" width="600" height="72" rx="8" fill="#94a3b8"/>
+<text x="1090" y="308" class="v" fill="#475569">₩3,000,000</text>
+<text x="442" y="430" text-anchor="end" class="l">1 child</text>
+<rect x="470" y="388" width="700" height="72" rx="8" fill="#2563eb"/>
+<text x="1190" y="438" class="v" fill="#2563eb">₩3,500,000</text>
+<text x="442" y="560" text-anchor="end" class="l">2+ children</text>
+<rect x="470" y="518" width="800" height="72" rx="8" fill="#0ea5e9"/>
+<text x="1290" y="568" class="v" fill="#0284c7">₩4,000,000</text>
+<text x="75" y="700" class="s">Over ₩70,000,000: ₩2.5M · ₩2.75M · ₩3M, extra limit ₩3M (₩2M above)</text>
+<text x="75" y="800" class="f">Hina Insight · 2026 income · 2026-12-27</text>
+</svg>
