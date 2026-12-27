@@ -24,3 +24,4 @@ html:not([data-theme="light"]) .hina-chip{background:rgba(37,99,235,.18);border-
 html[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]){color-scheme:dark}}
 body.hina-page .topbar a[href*="toolkits"],body.hina-page header.top a[href*="toolkits"]{display:none!important}
+body.hina-page main>.badge,body.hina-page .hero>.badge,body.hina-page .hero>.eyebrow,body.hina-page main>.eyebrow{display:none!important}
