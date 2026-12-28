@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loan Refinance Break-Even Calculator — Net Saving After Fees and Months to Recover | Web Tools</title>
+<meta name="description" content="Enter your balance, current APR and months left, plus the refinance APR, new term and fees. See monthly saving, total interest saved, net saving after fees and the break-even month.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Loan Refinance Break-Even Calculator — Net Saving After Fees and Months to Recover">
+<meta property="og:description" content="Enter your balance, current APR and months left, plus the refinance APR, new term and fees. See monthly saving, total interest saved, net saving after fees and the break-even month.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/en/">
+<meta property="og:site_name" content="Web Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/refinance-breakeven-2026-12-28-en.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/en/">
+<link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/">
+<link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/en/">
+<link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/">
+<script>(function(){try{var t=localStorage.getItem('web-tools:theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Loan Refinance Break-Even Calculator — Net Saving After Fees and Months to Recover", "url": "https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/en/", "description": "Enter your balance, current APR and months left, plus the refinance APR, new term and fees. See monthly saving, total interest saved, net saving after fees and the break-even month.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How big a rate drop do I need?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on balance and months left. On $20,000 with 48 months left, dropping from 10.5% to 7.0% saves $1,591 gross — $1,291 after $300 in fees, breaking even in about 9.1 months. Run your own numbers above."}}, {"@type": "Question", "name": "Why can extending the term lose money?", "acceptedAnswer": {"@type": "Answer", "text": "The payment falls, but you pay interest for more months. In the example, 7.5% over 72 months looks $166/month cheaper yet costs $619 more in total after fees."}}, {"@type": "Question", "name": "Where do I find the fees?", "acceptedAnswer": {"@type": "Answer", "text": "Ask your current lender for a payoff quote and check the contract for a prepayment penalty. Ask the new lender for title, lien and origination fees in writing."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V76NEQD7BP');</script>
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<a class="brand" href="./"><span class="brand-text"><span class="brand-name">Refinance Break-Even Calculator</span><span class="brand-tagline">Web Tools · Free web tools</span></span></a>
+<div class="header-actions"><nav class="lang-switch" aria-label="Language"><a href="../" lang="ko" hreflang="ko">KO</a><a href="./" class="is-active" aria-current="page" lang="en" hreflang="en">EN</a><a href="../ja/" lang="ja" hreflang="ja">JA</a></nav>
+<a class="hub-link" href="../../">← Hub</a>
+<button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle theme">◐</button></div>
+</header>
+<main>
+<section class="hero"><p class="hero-eyebrow">Free · No sign-up · As of Dec 28, 2026</p><h1>Refinance Break-Even Calculator — What You Keep After Fees</h1><p class="hero-sub">A lower rate is not automatically a win. Check <strong>what is left after fees</strong> and <strong>how many months until the fees pay for themselves</strong>.</p></section>
+<div class="layout">
+<form class="card" id="calc-form" novalidate><h2 class="card-heading">Enter your current loan and the offer</h2><div class="field"><div class="field-head"><label class="field-label" for="in-balance">Loan balance</label></div><div class="input-unit"><input id="in-balance" type="number" min="0" step="1" value="20000" inputmode="decimal" autocomplete="off"><span class="unit">$</span></div><p class="field-help">What you still owe today.</p></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-old-rate">Current APR (%)</label></div><div class="input-unit"><input id="in-old-rate" type="number" min="0" step="0.1" value="10.5" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-old-months">Months left</label></div><div class="input-unit"><input id="in-old-months" type="number" min="0" step="1" value="48" inputmode="decimal" autocomplete="off"><span class="unit">mo</span></div></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-new-rate">New APR (%)</label></div><div class="input-unit"><input id="in-new-rate" type="number" min="0" step="0.1" value="7.0" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div><p class="field-help">The refinance rate you were offered.</p></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-new-months">New term (months)</label></div><div class="input-unit"><input id="in-new-months" type="number" min="0" step="1" value="48" inputmode="decimal" autocomplete="off"><span class="unit">mo</span></div><p class="field-help">A longer term cuts the payment but can raise total interest.</p></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-fees">Total fees</label></div><div class="input-unit"><input id="in-fees" type="number" min="0" step="1" value="300" inputmode="decimal" autocomplete="off"><span class="unit">$</span></div><p class="field-help">Prepayment penalty plus title/lender fees. Check your payoff quote and contract.</p></div>
+</form>
+<section class="card result-card"><h2 class="card-heading">Result</h2><div id="out-main"></div><p class="result-hint" id="out-note"></p><p class="result-hint">Your inputs stay in this browser and are never sent to a server.</p></section>
+</div>
+<section class="section"><div class="card guide-card"><h2>How it works</h2><p class='guide-lead'>Assumes a standard amortizing loan. Monthly payment = balance × monthly rate ÷ (1 − (1+monthly rate)^−months), monthly rate = APR ÷ 12.</p><ol class='guide-steps'><li>Compute interest still to pay on the current loan.</li><li>Compute interest on the new loan and take the difference.</li><li>Subtract fees to get the <strong>net saving</strong>.</li><li>Fees ÷ monthly saving = <strong>break-even months</strong>. It should land well inside the remaining term.</li></ol><p>The CFPB warns that a longer term may mean cheaper monthly payments but more interest over the life of the loan, and that a prepayment penalty depends on your contract. Compare total cost, not just the payment.</p><p>Related: <a href='../../blog/posts/auto-loan-refinance-breakeven-2026-en.html'>Auto loan refinance deep dive</a></p><p>Official source: <a href='https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-cant-make-my-car-payments-en-849/'>CFPB — refinancing and longer terms</a> · As of Dec 28, 2026. Educational estimate only; actual rates, fees and approval depend on the lender and your contract.</p></div></section>
+<section class="section"><div class="card guide-card"><h2>Frequently asked questions</h2><h3>How big a rate drop do I need?</h3><p>It depends on balance and months left. On $20,000 with 48 months left, dropping from 10.5% to 7.0% saves $1,591 gross — $1,291 after $300 in fees, breaking even in about 9.1 months. Run your own numbers above.</p><h3>Why can extending the term lose money?</h3><p>The payment falls, but you pay interest for more months. In the example, 7.5% over 72 months looks $166/month cheaper yet costs $619 more in total after fees.</p><h3>Where do I find the fees?</h3><p>Ask your current lender for a payoff quote and check the contract for a prepayment penalty. Ask the new lender for title, lien and origination fees in writing.</p></div></section>
+</main>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

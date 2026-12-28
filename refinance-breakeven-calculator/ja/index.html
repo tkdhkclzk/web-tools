@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>借り換え損益分岐点計算機 — 手数料を引いて得か、回収は何か月か | Web Tools</title>
+<meta name="description" content="借入残高・現在の金利・残り期間と、借り換え後の金利・期間・手数料を入れると、毎月の削減額、利息削減総額、手数料差引後の得と回収期間を計算します。">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="借り換え損益分岐点計算機 — 手数料を引いて得か、回収は何か月か">
+<meta property="og:description" content="借入残高・現在の金利・残り期間と、借り換え後の金利・期間・手数料を入れると、毎月の削減額、利息削減総額、手数料差引後の得と回収期間を計算します。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/ja/">
+<meta property="og:site_name" content="Web Tools">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://tkdhkclzk.github.io/web-tools/charts/refinance-breakeven-2026-12-28-ja.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/ja/">
+<link rel="alternate" hreflang="ko" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/">
+<link rel="alternate" hreflang="en" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/en/">
+<link rel="alternate" hreflang="ja" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/">
+<script>(function(){try{var t=localStorage.getItem('web-tools:theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "借り換え損益分岐点計算機 — 手数料を引いて得か、回収は何か月か", "url": "https://tkdhkclzk.github.io/web-tools/refinance-breakeven-calculator/ja/", "description": "借入残高・現在の金利・残り期間と、借り換え後の金利・期間・手数料を入れると、毎月の削減額、利息削減総額、手数料差引後の得と回収期間を計算します。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "金利差はどれくらい必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "残高と残り期間によります。残高100万円・残り36か月で14.5％から8％に下げると利息は111,046円減ります。上の計算機に自分の数字を入れてみてください。"}}, {"@type": "Question", "name": "期間を延ばすと損になるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "月額は減っても利息を払う期間が長くなり、総額が増えるためです。例では12％・60か月に延ばすと月12,177円安く見えても総額は95,512円損になります。"}}, {"@type": "Question", "name": "手数料はどこで確認できますか？", "acceptedAnswer": {"@type": "Answer", "text": "現在の契約書や借入先の案内で、繰上返済手数料・保証料・事務手数料を確認してください。"}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468813451237270" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V76NEQD7BP');</script>
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<a class="brand" href="./"><span class="brand-text"><span class="brand-name">借り換え損益分岐点計算機</span><span class="brand-tagline">Web Tools · 無料ウェブツール</span></span></a>
+<div class="header-actions"><nav class="lang-switch" aria-label="Language"><a href="../" lang="ko" hreflang="ko">KO</a><a href="../en/" lang="en" hreflang="en">EN</a><a href="./" class="is-active" aria-current="page" lang="ja" hreflang="ja">JA</a></nav>
+<a class="hub-link" href="../../">← ハブ</a>
+<button type="button" class="theme-toggle" id="btn-theme" aria-label="Toggle theme">◐</button></div>
+</header>
+<main>
+<section class="hero"><p class="hero-eyebrow">無料 · 登録不要 · 基準日 2026年12月28日</p><h1>借り換え損益分岐点計算機 — 手数料を引いた得と回収期間</h1><p class="hero-sub">金利が下がれば必ず得、ではありません。<strong>手数料を引いても残るか</strong>、<strong>何か月で手数料を回収できるか</strong>を一度に計算します。</p></section>
+<div class="layout">
+<form class="card" id="calc-form" novalidate><h2 class="card-heading">現在の借入と借り換え条件を入力</h2><div class="field"><div class="field-head"><label class="field-label" for="in-balance">借入残高</label></div><div class="input-unit"><input id="in-balance" type="number" min="0" step="1" value="1000000" inputmode="decimal" autocomplete="off"><span class="unit">円</span></div><p class="field-help">今返すべき元金の残高です。</p></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-old-rate">現在の金利（年 %）</label></div><div class="input-unit"><input id="in-old-rate" type="number" min="0" step="0.1" value="14.5" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-old-months">残り期間（か月）</label></div><div class="input-unit"><input id="in-old-months" type="number" min="0" step="1" value="36" inputmode="decimal" autocomplete="off"><span class="unit">か月</span></div></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-new-rate">借り換え後の金利（年 %）</label></div><div class="input-unit"><input id="in-new-rate" type="number" min="0" step="0.1" value="8.0" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div><p class="field-help">借り換え後に適用される金利です。</p></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-new-months">新しい期間（か月）</label></div><div class="input-unit"><input id="in-new-months" type="number" min="0" step="1" value="36" inputmode="decimal" autocomplete="off"><span class="unit">か月</span></div><p class="field-help">残り期間より長くすると月額は減っても利息総額が増えることがあります。</p></div>
+<div class="field"><div class="field-head"><label class="field-label" for="in-fees">手数料・諸費用の合計</label></div><div class="input-unit"><input id="in-fees" type="number" min="0" step="1" value="0" inputmode="decimal" autocomplete="off"><span class="unit">円</span></div><p class="field-help">繰上返済手数料や保証料など。契約書で確認してください。</p></div>
+</form>
+<section class="card result-card"><h2 class="card-heading">計算結果</h2><div id="out-main"></div><p class="result-hint" id="out-note"></p><p class="result-hint">入力値はこのブラウザ内にのみ保存され、サーバーへ送信されません。</p></section>
+</div>
+<section class="section"><div class="card guide-card"><h2>計算の仕組み</h2><p class='guide-lead'>元利均等返済を仮定します。毎月の返済額 = 残高 × 月利 ÷ (1 − (1+月利)^−か月数)、月利 = 年金利 ÷ 12。</p><ol class='guide-steps'><li>現在の金利・残り期間で残りの利息総額を求めます。</li><li>新しい金利・期間で利息総額を求め、差を出します。</li><li>利息削減総額から手数料を引いたものが<strong>手数料差引後の得</strong>です。</li><li>手数料 ÷ 毎月の削減額 = <strong>回収期間（か月）</strong>。残り期間より短いことが前提です。</li></ol><p>貸金業者からの借入には総量規制があり、借入残高が年収の3分の1を超えると新規借入はできません（銀行からの借入は対象外）。借り換え先が貸金業者の場合はこの点も確認してください（金融庁）。</p><p>関連記事: <a href='../../blog/posts/card-loan-refinance-breakeven-2026-ja.html'>カードローン借り換えの深掘り計算</a></p><p>公式出典: <a href='https://www.fsa.go.jp/policy/kashikin/kihon.html'>金融庁「貸金業法のキホン」</a> · 基準日 2026年12月28日。一般的な情報提供であり、実際の金利・手数料・審査結果は契約により異なります。</p></div></section>
+<section class="section"><div class="card guide-card"><h2>よくある質問</h2><h3>金利差はどれくらい必要ですか？</h3><p>残高と残り期間によります。残高100万円・残り36か月で14.5％から8％に下げると利息は111,046円減ります。上の計算機に自分の数字を入れてみてください。</p><h3>期間を延ばすと損になるのはなぜですか？</h3><p>月額は減っても利息を払う期間が長くなり、総額が増えるためです。例では12％・60か月に延ばすと月12,177円安く見えても総額は95,512円損になります。</p><h3>手数料はどこで確認できますか？</h3><p>現在の契約書や借入先の案内で、繰上返済手数料・保証料・事務手数料を確認してください。</p></div></section>
+</main>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
