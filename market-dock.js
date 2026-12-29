@@ -62,6 +62,11 @@
     + '@keyframes mktCandleDance{from{transform:translateY(1.4px) scaleY(.78)}to{transform:translateY(-1.4px) scaleY(1.14)}}'
     + '@keyframes mktDotPulse{from{transform:scale(.72);opacity:.62}to{transform:scale(1.28);opacity:1}}'
     + 'body.has-mkt-dock{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}'
+    /* Desktop only: move the dock from the bottom-right corner into the
+       empty right margin below the header, so first-time PC visitors see
+       it without scrolling. Below 1440px the side margin is narrower
+       than the dock, so tablets/phones keep the original bottom dock. */
+    + '@media (min-width:1440px){.mkt-dock{top:184px;right:16px;bottom:auto}.mkt-dock-show{top:198px;bottom:auto}body.has-mkt-dock{padding-bottom:0!important}}'
     + '@media (prefers-reduced-motion:reduce){.mkt-bar,.mkt-trend,.mkt-candle,.mkt-live-dot{animation:none}.mkt-dock,.mkt-dock-show,.mkt-dock-btn{transition:none}}';
 
   var style = document.createElement('style');
