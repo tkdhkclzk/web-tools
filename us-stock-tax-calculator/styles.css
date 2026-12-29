@@ -1959,3 +1959,20 @@ tr.is-prepay-row { background: var(--accent-soft); }
   .site-footer .footer-social a { padding: 4px 9px; }
 }
 /* sns-follow-css end */
+
+/* KO/JA hero width: match EN full-width line fill (no balanced right gap) */
+html[lang="ko"] .page, html[lang="ja"] .page {
+  box-sizing: border-box;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 4vw, 28px);
+  padding-right: clamp(16px, 4vw, 28px);
+}
+html[lang="ko"] .hero h1, html[lang="ja"] .hero h1,
+html[lang="ko"] .hero-sub, html[lang="ja"] .hero-sub {
+  text-wrap: wrap;
+}
+@media (max-width: 620px) {
+  html[lang="ko"] .hero-sub, html[lang="ja"] .hero-sub { max-width: none; }
+}
