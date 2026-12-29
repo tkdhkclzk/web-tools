@@ -1,56 +1,112 @@
 /* Hina Insight — shared floating "시장 Markets / 실시간 차트" dock for web-tools pages.
-   Same look as the pill buttons on tkdhkclzk.github.io (yellow market pill + red live-chart pill with ECG wave). */
+   Unified with the home page: deep navy + gold premium rounded pills,
+   animated bar/trend + candle/live-dot icons, left hide arrow. */
 (function () {
   'use strict';
   if (document.querySelector('.mkt-dock') || document.getElementById('mkt-dock-css')) return;
-
   var lang = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase().slice(0, 2);
   var isEn = lang === 'en';
   var isJa = lang === 'ja';
-
   var MARKET_URL = (isEn || isJa)
     ? 'https://tkdhkclzk.github.io/markets-en.html'
     : 'https://tkdhkclzk.github.io/markets.html';
   var LIVE_URL = 'https://tkdhkclzk.github.io/market-live.html';
-
-  var labelMarket = isEn ? 'Markets' : (isJa ? '市場 Markets' : '시장 Markets');
-  var labelLive = isEn ? 'Live Chart' : (isJa ? 'リアルタイムチャート' : '실시간 차트');
+  var marketStrong = isEn ? 'Markets' : (isJa ? '市場' : '시장');
+  var liveStrong = isEn ? 'Live Chart' : (isJa ? 'リアルタイム' : '실시간 차트');
   var ariaLabel = isEn ? 'Market briefing and live chart'
     : (isJa ? '市場ブリーフィングとリアルタイムチャート' : '시장 브리핑 · 실시간 차트 바로가기');
+  var hideLabel = isEn ? 'Hide market buttons' : (isJa ? '市場ボタンを隠す' : '시장 버튼 숨기기');
+  var showLabel = isEn ? 'Show market buttons' : (isJa ? '市場ボタンを開く' : '시장 버튼 열기');
 
   var css = ''
-    + '.mkt-dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic",sans-serif}'
-    + '.mkt-dock-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}'
-    + '.mkt-dock-btn:hover{transform:translateY(-1px);filter:brightness(1.04);text-decoration:none}'
-    + '.mkt-dock-btn:active{transform:translateY(0)}'
-    + '.mkt-dock-btn:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:2px}'
-    + '.mkt-dock-market{background:#ffb800;color:#111;box-shadow:0 6px 22px rgba(255,184,0,.45)}'
-    + '.mkt-dock-live{background:#e11d48;color:#fff;box-shadow:0 6px 22px rgba(225,29,72,.38)}'
-    + '.mkt-dock-emoji{font-size:15px;line-height:1}'
-    + '.mkt-dock .live-ecg{display:inline-block;width:1.25em;height:1em;vertical-align:-0.14em;margin-right:0.1em;overflow:visible}'
-    + '.mkt-dock .ecg-track{stroke:currentColor;opacity:.32;stroke-width:1.8;fill:none}'
-    + '.mkt-dock .ecg-line{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:26 42;animation:mktEcgSweep 1.35s linear infinite}'
-    + '@keyframes mktEcgSweep{from{stroke-dashoffset:68}to{stroke-dashoffset:0}}'
-    + '@media(prefers-reduced-motion:reduce){.mkt-dock .ecg-line{animation:none;stroke-dasharray:none}}'
-    + 'body.has-mkt-dock{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}'
-    + '@media(max-width:420px){.mkt-dock-btn{padding:9px 14px;font-size:13px}.mkt-dock{gap:7px;right:max(12px,env(safe-area-inset-right))}}';
+    + '.mkt-dock{position:fixed;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;width:max-content;max-width:100vw;display:flex;flex-direction:column;gap:6px;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s ease;will-change:transform;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic",sans-serif}'
+    + '.mkt-dock.mkt-hidden{transform:translateX(calc(100% + 28px));opacity:0;pointer-events:none}'
+    + '.mkt-dock-btn{position:relative;display:flex;align-items:center;gap:7px;height:43px;padding:6px 14px 6px 8px;overflow:hidden;border:1px solid rgba(232,190,106,.82);border-radius:999px;color:#fff;text-decoration:none;white-space:nowrap;background:radial-gradient(120% 170% at 12% 0%,rgba(255,214,128,.24),transparent 46%),linear-gradient(145deg,#1a2942 0%,#0b1424 52%,#050a14 100%);box-shadow:0 10px 24px rgba(2,8,20,.38),0 0 0 1px rgba(255,255,255,.05),0 0 18px rgba(232,190,106,.18),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -8px 14px rgba(0,0,0,.34);backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease}'
+    + '.mkt-dock-btn::after{content:"";position:absolute;inset:1px 10px auto;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,0));pointer-events:none}'
+    + '.mkt-dock-btn:active{transform:translateY(2px) scale(.985);box-shadow:0 5px 16px rgba(2,8,20,.36),0 0 14px rgba(232,190,106,.16),inset 0 1px 0 rgba(255,255,255,.22)}'
+    + '.mkt-dock-btn:hover{text-decoration:none}'
+    + '.mkt-dock-icon{position:relative;z-index:1;flex:0 0 29px;width:29px;height:29px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(240,199,111,.72);border-radius:7px;background:linear-gradient(145deg,rgba(255,214,128,.16),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 10px rgba(240,199,111,.12)}'
+    + '.mkt-dock-live .mkt-dock-icon{border-color:rgba(74,222,168,.62);background:linear-gradient(145deg,rgba(74,222,168,.15),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 10px rgba(74,222,168,.14)}'
+    + '.mkt-dock-text{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;line-height:1.05;letter-spacing:-.02em}'
+    + '.mkt-dock-text strong{font-size:14.5px;font-weight:850}'
+    + '.mkt-dock-text small{font-size:8px;font-weight:750;letter-spacing:.13em;color:rgba(255,255,255,.62)}'
+    + '.mkt-dock-hide{position:absolute;left:-10px;top:50%;transform:translateY(-50%);z-index:2;width:21px;height:21px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(240,199,111,.8);border-radius:50%;background:linear-gradient(145deg,#1b2a44,#070e1b);color:#f2c96f;box-shadow:0 5px 14px rgba(2,8,20,.34),inset 0 1px 0 rgba(255,255,255,.24);cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.mkt-dock-show{position:fixed;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9999;width:18px;height:46px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(240,199,111,.8);border-right:0;border-radius:13px 0 0 13px;background:linear-gradient(145deg,#1b2a44,#070e1b);color:#f2c96f;box-shadow:-5px 8px 20px rgba(2,8,20,.3),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;opacity:0;pointer-events:none;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease;-webkit-tap-highlight-color:transparent}'
+    + '.mkt-dock-show.mkt-visible{opacity:1;pointer-events:auto;transform:translateX(0)}'
+    + '.mkt-dock-hide:focus-visible,.mkt-dock-show:focus-visible,.mkt-dock-btn:focus-visible{outline:2px solid #f2c96f;outline-offset:2px}'
+    + '.mkt-anim-icon{overflow:visible}'
+    + '.mkt-bar{transform-box:fill-box;transform-origin:center bottom;animation:mktBarDance 1.05s ease-in-out infinite alternate}'
+    + '.mkt-bar-2{animation-delay:.18s}.mkt-bar-3{animation-delay:.36s}'
+    + '.mkt-trend{stroke-dasharray:7 5;animation:mktTrendFlow .75s linear infinite;filter:drop-shadow(0 0 3px rgba(255,224,150,.95))}'
+    + '.mkt-candle{transform-box:fill-box;transform-origin:center;animation:mktCandleDance .92s ease-in-out infinite alternate}'
+    + '.mkt-candle-2{animation-delay:.16s}.mkt-candle-3{animation-delay:.32s}'
+    + '.mkt-live-dot{transform-box:fill-box;transform-origin:center;animation:mktDotPulse .85s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(74,222,168,.95))}'
+    + '@keyframes mktBarDance{from{transform:scaleY(.48)}to{transform:scaleY(1.14)}}'
+    + '@keyframes mktTrendFlow{to{stroke-dashoffset:-12}}'
+    + '@keyframes mktCandleDance{from{transform:translateY(1.4px) scaleY(.78)}to{transform:translateY(-1.4px) scaleY(1.14)}}'
+    + '@keyframes mktDotPulse{from{transform:scale(.72);opacity:.62}to{transform:scale(1.28);opacity:1}}'
+    + 'body.has-mkt-dock{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}'
+    + '@media (prefers-reduced-motion:reduce){.mkt-bar,.mkt-trend,.mkt-candle,.mkt-live-dot{animation:none}.mkt-dock,.mkt-dock-show,.mkt-dock-btn{transition:none}}';
 
   var style = document.createElement('style');
   style.id = 'mkt-dock-css';
   style.textContent = css;
   document.head.appendChild(style);
 
+  var marketIcon = '<svg class="mkt-anim-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+    + '<rect class="mkt-bar mkt-bar-1" x="3.5" y="14" width="3.2" height="6.5" rx="1" fill="#d9a441"/>'
+    + '<rect class="mkt-bar mkt-bar-2" x="9.2" y="11" width="3.2" height="9.5" rx="1" fill="#f2c96f"/>'
+    + '<rect class="mkt-bar mkt-bar-3" x="14.9" y="8" width="3.2" height="12.5" rx="1" fill="#ffe0a1"/>'
+    + '<path class="mkt-trend" d="M2.8 13.2 8.2 9.2l3.6 2.2 6.8-6.2" stroke="#fff3cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M14.8 4.8h4.1v4.1" stroke="#fff3cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var liveIcon = '<svg class="mkt-anim-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+    + '<g class="mkt-candle mkt-candle-1"><path d="M5 4v16" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="8" width="4" height="8" rx="1" fill="#34d399"/></g>'
+    + '<g class="mkt-candle mkt-candle-2"><path d="M11.5 3v17" stroke="#fb7185" stroke-width="1.5" stroke-linecap="round"/><rect x="9.5" y="6.5" width="4" height="9" rx="1" fill="#f43f5e"/></g>'
+    + '<g class="mkt-candle mkt-candle-3"><path d="M18 5v15" stroke="#a7f3d0" stroke-width="1.5" stroke-linecap="round"/><rect x="16" y="9" width="4" height="7" rx="1" fill="#10b981"/></g>'
+    + '<circle class="mkt-live-dot" cx="20.6" cy="4" r="2" fill="#4ade80"/></svg>';
+
   var dock = document.createElement('nav');
   dock.className = 'mkt-dock';
   dock.setAttribute('aria-label', ariaLabel);
   dock.innerHTML = ''
-    + '<a class="mkt-dock-btn mkt-dock-market" href="' + MARKET_URL + '">'
-    +   '<span class="mkt-dock-emoji" aria-hidden="true">📈</span><span>' + labelMarket + '</span>'
-    + '</a>'
-    + '<a class="mkt-dock-btn mkt-dock-live" href="' + LIVE_URL + '">'
-    +   '<svg class="live-ecg" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path class="ecg-track" d="M1 8 H5 L8 2 L12 14 L15.5 5 L18 8 H23"/><path class="ecg-line" d="M1 8 H5 L8 2 L12 14 L15.5 5 L18 8 H23"/></svg>'
-    +   '<span>' + labelLive + '</span>'
-    + '</a>';
+    + '<button class="mkt-dock-hide" type="button" aria-label="' + hideLabel + '" aria-expanded="true">'
+    + '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
+    + '<a class="mkt-dock-btn" href="' + MARKET_URL + '"><span class="mkt-dock-icon">' + marketIcon + '</span>'
+    + '<span class="mkt-dock-text"><strong>' + marketStrong + '</strong><small>MARKETS</small></span></a>'
+    + '<a class="mkt-dock-btn mkt-dock-live" href="' + LIVE_URL + '"><span class="mkt-dock-icon">' + liveIcon + '</span>'
+    + '<span class="mkt-dock-text"><strong>' + liveStrong + '</strong><small>LIVE CHART</small></span></a>';
   document.body.appendChild(dock);
+
+  var show = document.createElement('button');
+  show.className = 'mkt-dock-show';
+  show.type = 'button';
+  show.setAttribute('aria-label', showLabel);
+  show.setAttribute('aria-expanded', 'false');
+  show.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+  document.body.appendChild(show);
   document.body.classList.add('has-mkt-dock');
+
+  var hide = dock.querySelector('.mkt-dock-hide');
+  function hideDock() {
+    dock.classList.add('mkt-hidden');
+    show.classList.add('mkt-visible');
+    hide.setAttribute('aria-expanded', 'false');
+    show.setAttribute('aria-expanded', 'false');
+  }
+  function showDock() {
+    dock.classList.remove('mkt-hidden');
+    show.classList.remove('mkt-visible');
+    hide.setAttribute('aria-expanded', 'true');
+    show.setAttribute('aria-expanded', 'true');
+  }
+  hide.addEventListener('click', hideDock);
+  show.addEventListener('click', showDock);
+  var startX = null;
+  dock.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  dock.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (dx > 42) hideDock();
+  }, { passive: true });
 })();
