@@ -4,26 +4,19 @@
 (function () {
   'use strict';
   if (document.querySelector('.mkt-dock') || document.getElementById('mkt-dock-css')) return;
-  /* Language: ?lang= > user's KO/EN/JA tab choice (localStorage) >
-     explicit English/Japanese page > browser language > English.
-     First-time visitors see the dock in a language they can read. */
+  /* Language follows the CURRENT PAGE, not a stored choice: a Korean page
+     always shows the Korean dock even if the visitor just viewed the live
+     chart in English/Japanese. Browser language is only a fallback for
+     pages with no usable lang attribute. */
   function okLang(v) { return v === 'ko' || v === 'en' || v === 'ja'; }
-  var pageLang = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase().slice(0, 2);
-  var queryLang = null;
-  try { queryLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  var storedLang = null;
-  try { storedLang = localStorage.getItem('hina-market-lang'); } catch (e) {}
-  var lang = okLang(queryLang) ? queryLang : (okLang(storedLang) ? storedLang : null);
-  if (okLang(queryLang)) { try { localStorage.setItem('hina-market-lang', queryLang); } catch (e) {} }
+  var pageLang = (document.documentElement.getAttribute('lang') || '').toLowerCase().slice(0, 2);
+  var lang = okLang(pageLang) ? pageLang : null;
   if (!lang) {
-    if (pageLang === 'en' || pageLang === 'ja') lang = pageLang;
-    else {
-      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-      lang = 'en';
-      for (var i = 0; i < langs.length; i++) {
-        var p = String(langs[i]).toLowerCase().slice(0, 2);
-        if (okLang(p)) { lang = p; break; }
-      }
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    lang = 'en';
+    for (var i = 0; i < langs.length; i++) {
+      var p = String(langs[i]).toLowerCase().slice(0, 2);
+      if (okLang(p)) { lang = p; break; }
     }
   }
   var isEn = lang === 'en';
@@ -110,9 +103,9 @@
   document.body.classList.add('has-mkt-dock');
 
 
-  /* Keep the dock in the language chosen on the market/live pages, even when
-     this page is restored from the back/forward cache (pageshow) or the
-     choice changes in another tab (storage). */
+  /* Keep the dock in THIS page's language, even when the page is restored
+     from the back/forward cache (pageshow) after viewing market/live in
+     another language, or that choice changes in another tab (storage). */
   function labelsFor(l) {
     if (l === 'en') return { m: 'Markets', ms: 'MORNING BRIEF', l: 'Live Chart', ls: 'REAL-TIME',
       mu: 'https://tkdhkclzk.github.io/markets-en.html?lang=en',
@@ -148,14 +141,10 @@
     if (hideBtn) hideBtn.setAttribute('aria-label', t.hide);
     show.setAttribute('aria-label', t.show);
   }
-  function syncFromStorage() {
-    var v = null;
-    try { v = localStorage.getItem('hina-market-lang'); } catch (e) {}
-    if (okLang(v)) applyLang(v);
-  }
-  window.addEventListener('pageshow', syncFromStorage);
+  function syncToPageLang() { applyLang(lang); }
+  window.addEventListener('pageshow', syncToPageLang);
   window.addEventListener('storage', function (e) {
-    if (e.key === 'hina-market-lang') applyLang(e.newValue);
+    if (e.key === 'hina-market-lang') applyLang(lang);
   });
 
   var hide = dock.querySelector('.mkt-dock-hide');
