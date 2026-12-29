@@ -4,19 +4,41 @@
 (function () {
   'use strict';
   if (document.querySelector('.mkt-dock') || document.getElementById('mkt-dock-css')) return;
-  var lang = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase().slice(0, 2);
+  /* Language: ?lang= > user's KO/EN/JA tab choice (localStorage) >
+     explicit English/Japanese page > browser language > English.
+     First-time visitors see the dock in a language they can read. */
+  function okLang(v) { return v === 'ko' || v === 'en' || v === 'ja'; }
+  var pageLang = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase().slice(0, 2);
+  var queryLang = null;
+  try { queryLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  var storedLang = null;
+  try { storedLang = localStorage.getItem('hina-market-lang'); } catch (e) {}
+  var lang = okLang(queryLang) ? queryLang : (okLang(storedLang) ? storedLang : null);
+  if (!lang) {
+    if (pageLang === 'en' || pageLang === 'ja') lang = pageLang;
+    else {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      lang = 'en';
+      for (var i = 0; i < langs.length; i++) {
+        var p = String(langs[i]).toLowerCase().slice(0, 2);
+        if (okLang(p)) { lang = p; break; }
+      }
+    }
+  }
   var isEn = lang === 'en';
   var isJa = lang === 'ja';
-  var MARKET_URL = (isEn || isJa)
-    ? 'https://tkdhkclzk.github.io/markets-en.html'
-    : 'https://tkdhkclzk.github.io/markets.html';
-  var LIVE_URL = 'https://tkdhkclzk.github.io/market-live.html';
-  var marketStrong = isEn ? 'Markets' : (isJa ? '市場' : '시장');
-  var liveStrong = isEn ? 'Live Chart' : (isJa ? 'リアルタイム' : '실시간 차트');
+  var MARKET_URL = isEn ? 'https://tkdhkclzk.github.io/markets-en.html?lang=en'
+    : isJa ? 'https://tkdhkclzk.github.io/markets-ja.html?lang=ja'
+    : 'https://tkdhkclzk.github.io/markets.html?lang=ko';
+  var LIVE_URL = 'https://tkdhkclzk.github.io/market-live.html?lang=' + lang;
+  var marketStrong = isEn ? 'Markets' : (isJa ? 'マーケット' : '시장');
+  var marketSmall = isEn ? 'MORNING BRIEF' : 'MARKETS';
+  var liveStrong = isEn ? 'Live Chart' : (isJa ? 'リアルタイムチャート' : '실시간 차트');
+  var liveSmall = isEn ? 'REAL-TIME' : 'LIVE CHART';
   var ariaLabel = isEn ? 'Market briefing and live chart'
-    : (isJa ? '市場ブリーフィングとリアルタイムチャート' : '시장 브리핑 · 실시간 차트 바로가기');
-  var hideLabel = isEn ? 'Hide market buttons' : (isJa ? '市場ボタンを隠す' : '시장 버튼 숨기기');
-  var showLabel = isEn ? 'Show market buttons' : (isJa ? '市場ボタンを開く' : '시장 버튼 열기');
+    : (isJa ? 'マーケットブリーフィングとリアルタイムチャート' : '시장 브리핑 · 실시간 차트 바로가기');
+  var hideLabel = isEn ? 'Hide market buttons' : (isJa ? 'マーケットボタンを隠す' : '시장 버튼 숨기기');
+  var showLabel = isEn ? 'Show market buttons' : (isJa ? 'マーケットボタンを開く' : '시장 버튼 열기');
 
   var css = ''
     + '.mkt-dock{position:fixed;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;width:max-content;max-width:100vw;display:flex;flex-direction:column;gap:6px;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s ease;will-change:transform;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic",sans-serif}'
@@ -72,9 +94,9 @@
     + '<button class="mkt-dock-hide" type="button" aria-label="' + hideLabel + '" aria-expanded="true">'
     + '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
     + '<a class="mkt-dock-btn" href="' + MARKET_URL + '"><span class="mkt-dock-icon">' + marketIcon + '</span>'
-    + '<span class="mkt-dock-text"><strong>' + marketStrong + '</strong><small>MARKETS</small></span></a>'
+    + '<span class="mkt-dock-text"><strong>' + marketStrong + '</strong><small>' + marketSmall + '</small></span></a>'
     + '<a class="mkt-dock-btn mkt-dock-live" href="' + LIVE_URL + '"><span class="mkt-dock-icon">' + liveIcon + '</span>'
-    + '<span class="mkt-dock-text"><strong>' + liveStrong + '</strong><small>LIVE CHART</small></span></a>';
+    + '<span class="mkt-dock-text"><strong>' + liveStrong + '</strong><small>' + liveSmall + '</small></span></a>';
   document.body.appendChild(dock);
 
   var show = document.createElement('button');
