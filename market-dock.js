@@ -14,6 +14,7 @@
   var storedLang = null;
   try { storedLang = localStorage.getItem('hina-market-lang'); } catch (e) {}
   var lang = okLang(queryLang) ? queryLang : (okLang(storedLang) ? storedLang : null);
+  if (okLang(queryLang)) { try { localStorage.setItem('hina-market-lang', queryLang); } catch (e) {} }
   if (!lang) {
     if (pageLang === 'en' || pageLang === 'ja') lang = pageLang;
     else {
@@ -107,6 +108,55 @@
   show.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
   document.body.appendChild(show);
   document.body.classList.add('has-mkt-dock');
+
+
+  /* Keep the dock in the language chosen on the market/live pages, even when
+     this page is restored from the back/forward cache (pageshow) or the
+     choice changes in another tab (storage). */
+  function labelsFor(l) {
+    if (l === 'en') return { m: 'Markets', ms: 'MORNING BRIEF', l: 'Live Chart', ls: 'REAL-TIME',
+      mu: 'https://tkdhkclzk.github.io/markets-en.html?lang=en',
+      lu: 'https://tkdhkclzk.github.io/market-live.html?lang=en',
+      aria: 'Market briefing and live chart', hide: 'Hide market buttons', show: 'Show market buttons' };
+    if (l === 'ja') return { m: 'マーケット', ms: 'MARKETS', l: 'リアルタイムチャート', ls: 'LIVE CHART',
+      mu: 'https://tkdhkclzk.github.io/markets-ja.html?lang=ja',
+      lu: 'https://tkdhkclzk.github.io/market-live.html?lang=ja',
+      aria: 'マーケットブリーフィングとリアルタイムチャート', hide: 'マーケットボタンを隠す', show: 'マーケットボタンを開く' };
+    return { m: '시장', ms: 'MARKETS', l: '실시간 차트', ls: 'LIVE CHART',
+      mu: 'https://tkdhkclzk.github.io/markets.html?lang=ko',
+      lu: 'https://tkdhkclzk.github.io/market-live.html?lang=ko',
+      aria: '시장 브리핑 · 실시간 차트 바로가기', hide: '시장 버튼 숨기기', show: '시장 버튼 열기' };
+  }
+  function applyLang(l) {
+    if (!okLang(l)) return;
+    var t = labelsFor(l);
+    var btns = dock.querySelectorAll('.mkt-dock-btn');
+    dock.setAttribute('aria-label', t.aria);
+    if (btns[0]) {
+      btns[0].setAttribute('href', t.mu);
+      var a = btns[0].querySelector('strong'), b = btns[0].querySelector('small');
+      if (a) a.textContent = t.m;
+      if (b) b.textContent = t.ms;
+    }
+    if (btns[1]) {
+      btns[1].setAttribute('href', t.lu);
+      var c = btns[1].querySelector('strong'), d = btns[1].querySelector('small');
+      if (c) c.textContent = t.l;
+      if (d) d.textContent = t.ls;
+    }
+    var hideBtn = dock.querySelector('.mkt-dock-hide');
+    if (hideBtn) hideBtn.setAttribute('aria-label', t.hide);
+    show.setAttribute('aria-label', t.show);
+  }
+  function syncFromStorage() {
+    var v = null;
+    try { v = localStorage.getItem('hina-market-lang'); } catch (e) {}
+    if (okLang(v)) applyLang(v);
+  }
+  window.addEventListener('pageshow', syncFromStorage);
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'hina-market-lang') applyLang(e.newValue);
+  });
 
   var hide = dock.querySelector('.mkt-dock-hide');
   function hideDock() {
