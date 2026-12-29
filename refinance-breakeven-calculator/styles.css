@@ -1301,7 +1301,10 @@ label.opt-row {
 }
 
 @media (max-width: 620px) {
-  .site-header { padding: 14px 0; flex-wrap: wrap; }
+  /* KO/JA/EN 공통: 영어판처럼 제목 줄 아래에 언어·허브·테마 버튼 줄 */
+  .site-header { padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .brand { width: 100%; }
+  .header-actions { justify-content: flex-start; }
   .brand-tagline { display: none; }
   .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
   .hub-link { padding: 7px 9px; }
