@@ -70,6 +70,56 @@
   var emptyEl = document.getElementById('empty-state');
   var state = { filter: 'all', query: '' };
 
+  /* ---------- Category chip counts: always derived from the actual cards ---------- */
+  function syncChipCounts() {
+    var counts = {};
+    var labels = {};
+    cards.forEach(function (card) {
+      var cat = card.getAttribute('data-cat');
+      if (!cat) return;
+      counts[cat] = (counts[cat] || 0) + 1;
+      if (!labels[cat]) {
+        var badge = card.querySelector('.badge-cat');
+        labels[cat] = badge ? badge.textContent.trim() : cat;
+      }
+    });
+
+    var chipBox = document.querySelector('.filter-chips');
+    var known = {};
+    chips.forEach(function (chip) {
+      var f = chip.getAttribute('data-filter');
+      if (f) known[f] = true;
+    });
+
+    // A new post in a category that has no button yet gets one, so total always equals the sum.
+    if (chipBox) {
+      Object.keys(counts).forEach(function (cat) {
+        if (known[cat]) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-chip';
+        btn.setAttribute('data-filter', cat);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.appendChild(document.createTextNode((labels[cat] || cat) + ' '));
+        var sp = document.createElement('span');
+        sp.className = 'chip-count';
+        sp.textContent = '0';
+        btn.appendChild(sp);
+        chipBox.appendChild(btn);
+        chips.push(btn);
+      });
+    }
+
+    chips.forEach(function (chip) {
+      var f = chip.getAttribute('data-filter') || 'all';
+      var n = f === 'all' ? cards.length : (counts[f] || 0);
+      var num = chip.querySelector('.chip-count');
+      if (num) num.textContent = String(n);
+      if (f !== 'all') chip.hidden = n === 0;
+    });
+  }
+  syncChipCounts();
+
   function apply() {
     var q = state.query.trim().toLowerCase();
     var visible = 0;
