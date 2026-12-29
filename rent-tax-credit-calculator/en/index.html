@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent Tax Calculator 2026 — Federal Rent Deduction, Home Office & State Credit | Hina Insight</title>
+<meta name="description" content="Enter your rent, work type, home office size, and state to see your 2026 federal rent deduction ($0), the self-employed home office simplified deduction (up to $1,500), California's renter's credit, and your standard deduction.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">Free · No sign-up · Tax year 2026 (U.S. federal + state guidance)</p>
+<h1>Rent Tax Calculator 2026</h1>
+<p>There is <strong>no federal deduction or credit for rent</strong> on the home you live in. But if you are <strong>self-employed</strong> with a home office, or your <strong>state offers a renter's credit</strong>, part of your housing cost can still reduce your tax.</p>
+<p>Enter your rent, work type, office size, and state to see all three numbers at once.</p>
+
+<div class="card">
+<h2>Enter your details</h2>
+<p class="muted">Tax year 2026 · IRS simplified home office method · California FTB renter's credit</p>
+<label for="rent">Annual rent paid ($)</label>
+<input id="rent" type="number" inputmode="numeric" value="21600" min="0">
+<p class="muted">Example: $1,800/month × 12 = $21,600. Federal rent deduction is $0 at any rent level — this field shows the contrast.</p>
+<label for="work">Work type</label>
+<select id="work">
+<option value="employee">W-2 employee (including working from home)</option>
+<option value="self" selected>Self-employed / freelance / gig (Schedule C)</option>
+</select>
+<label for="sqft">Home office size (sq ft, used regularly and exclusively for business)</label>
+<input id="sqft" type="number" inputmode="numeric" value="150" min="0">
+<p class="muted">Simplified method: $5 per sq ft, up to 300 sq ft = $1,500 maximum. Employees cannot claim this.</p>
+<label for="filing">Filing status</label>
+<select id="filing">
+<option value="single" selected>Single</option>
+<option value="mfj">Married filing jointly</option>
+<option value="hoh">Head of household</option>
+<option value="mfs">Married filing separately</option>
+</select>
+<label for="state">State</label>
+<select id="state">
+<option value="CA" selected>California</option>
+<option value="other">Another state</option>
+<option value="none">Prefer not to say</option>
+</select>
+<label for="caagi">California adjusted gross income ($, California only)</label>
+<input id="caagi" type="number" inputmode="numeric" value="45000" min="0">
+<p class="muted">2026 CA renter's credit limits: $55,830 (single / married filing separately), $111,660 (joint / head of household). You must also have paid rent on a California principal residence for at least half the year.</p>
+<button id="calc" type="button">Calculate</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">Your inputs are calculated in this browser only and are not sent to a server.</p>
+</div>
+
+<h2>How this is calculated</h2>
+<p>Reference date: <strong>December 29, 2026</strong>.</p>
+<ol>
+<li><strong>Federal rent deduction</strong> = $0. Personal rent is not deductible or creditable on the federal return.</li>
+<li><strong>Home office (simplified)</strong> = $5 × min(office sq ft, 300), only if self-employed and the space is used regularly and exclusively as your principal place of business. Maximum $1,500.</li>
+<li><strong>California renter's credit</strong> = $60 (single / married filing separately) or $120 (joint / head of household), if California AGI is at or below the 2026 limit and rent was paid for at least half the year. Nonrefundable.</li>
+<li><strong>2026 standard deduction</strong> = $16,100 single, $32,200 married filing jointly, $24,150 head of household.</li>
+</ol>
+<p><strong>Worked example — $21,600 rent, self-employed, 150 sq ft office, single, California AGI $45,000</strong></p>
+<p>Federal rent deduction is <strong>$0</strong>. Home office: 150 × $5 = <strong>$750</strong>. California credit: <strong>$60</strong> (AGI under the $55,830 limit). Standard deduction: <strong>$16,100</strong>.</p>
+<p>If the office were 350 sq ft, the simplified deduction would cap at 300 × $5 = <strong>$1,500</strong>. The regular method (business share of actual rent and utilities, Form 8829) has no such cap and may be larger when rent is high.</p>
+
+<h3>2026 standard deduction at a glance</h3>
+<div class="wrap"><table>
+<tr><th>Filing status</th><th>2026 standard deduction</th></tr>
+<tr><td>Single or married filing separately</td><td><strong>$16,100</strong></td></tr>
+<tr><td>Married filing jointly</td><td><strong>$32,200</strong></td></tr>
+<tr><td>Head of household</td><td><strong>$24,150</strong></td></tr>
+</table></div>
+
+<h2>Who qualifies for what</h2>
+<ul>
+<li><strong>Federal rent deduction:</strong> nobody — personal rent is not deductible, itemized or not.</li>
+<li><strong>Home office:</strong> self-employed only; regular and exclusive business use; principal place of business (or client-meeting place / separate structure). W-2 employees are not eligible.</li>
+<li><strong>California renter's credit:</strong> rent paid on a California principal residence for at least half the year, property not tax-exempt, California AGI within the year's limit.</li>
+<li><strong>Other states:</strong> several offer their own renter's credit or deduction with different amounts and limits — check your state tax agency.</li>
+</ul>
+
+<h3>Official sources</h3>
+<ul>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction" target="_blank" rel="noopener">IRS — Simplified option for home office deduction</a></li>
+<li><a href="https://www.irs.gov/newsroom/heres-what-taxpayers-need-to-know-about-the-home-office-deduction" target="_blank" rel="noopener">IRS — What taxpayers need to know about the home office deduction</a></li>
+<li><a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers" target="_blank" rel="noopener">IRS — Standard deduction increases, tax year 2026</a></li>
+<li><a href="https://www.ftb.ca.gov/file/personal/credits/nonrefundable-renters-credit.html" target="_blank" rel="noopener">California FTB — Nonrefundable renter's credit</a></li>
+<li><a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" target="_blank" rel="noopener">California FTB — Tax News October 2026 (2026 income limits)</a></li>
+</ul>
+<p class="muted">This calculator is a general-information estimate, not tax advice. Confirm eligibility, current-year limits, and state rules with the IRS and your state tax agency before filing.</p>
+
+<div class="faq">
+<h2 style="margin-top:56px">Frequently asked questions</h2>
+<h3>Why is my federal rent deduction $0?</h3>
+<p>Rent on your personal home is a personal living expense. Federal law provides no general deduction or credit for it, regardless of how much rent you pay or whether you itemize.</p>
+<h3>I work from home as an employee. Can I claim the home office?</h3>
+<p>No. Employees are not eligible for the home office deduction on their personal federal return, even if working from home is required.</p>
+<h3>Why does my home office deduction stop at $1,500?</h3>
+<p>The simplified method pays $5 per square foot for at most 300 sq ft: 300 × $5 = $1,500. A larger office or high rent may do better under the regular method using actual expenses.</p>
+<h3>Does California's credit grow with my rent?</h3>
+<p>No. It is a flat $60 or $120 by filing status, subject to the income limit and the requirement that you paid rent for at least half the year. It is nonrefundable, so it cannot reduce California tax below zero.</p>
+</div>
+<p><a href="../../blog/posts/rent-tax-credit-2026-en.html">Read the full guide: what U.S. renters can actually claim →</a></p>
+</main>
+<script>
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const STD={single:16100,mfs:16100,mfj:32200,hoh:24150};
+function calc(){
+ const rent=Math.max(0,+document.getElementById('rent').value||0);
+ const self=document.getElementById('work').value==='self';
+ const sqft=Math.max(0,+document.getElementById('sqft').value||0);
+ const filing=document.getElementById('filing').value;
+ const state=document.getElementById('state').value;
+ const caagi=Math.max(0,+document.getElementById('caagi').value||0);
+ const counted=Math.min(sqft,300);
+ const home=self?counted*5:0;
+ let stateHtml='';
+ if(state==='CA'){
+   const joint=(filing==='mfj'||filing==='hoh');
+   const credit=joint?120:60;
+   const limit=joint?111660:55830;
+   stateHtml = caagi<=limit
+     ? '<p>California renter\u2019s credit: <strong>'+fmt(credit)+'</strong> (nonrefundable; assumes rent paid on a CA principal residence for at least half the year).</p>'
+     : '<p>California renter\u2019s credit: <strong>$0</strong> — California AGI '+fmt(caagi)+' is above the 2026 limit of '+fmt(limit)+' for your filing status.</p>';
+ } else if(state==='other'){
+   stateHtml='<p>State renter\u2019s credit: <strong>check your state</strong> — several states offer one, with their own amounts and income limits.</p>';
+ } else {
+   stateHtml='<p>State renter\u2019s credit: select California or check your state tax agency for a renter\u2019s credit.</p>';
+ }
+ document.getElementById('out').innerHTML =
+   '<p>Federal rent deduction on '+fmt(rent)+' of rent:</p><p class="big">$0</p>'
+   + (self
+      ? '<p>Home office deduction (simplified): <strong>'+fmt(home)+'</strong> = '+counted+' sq ft counted × $5'+(sqft>300?' (capped at 300 sq ft)':'')+'.</p>'
+      : '<p>Home office deduction: <strong>$0</strong> — W-2 employees are not eligible, even when working from home.</p>')
+   + stateHtml
+   + '<p>Your 2026 standard deduction: <strong>'+fmt(STD[filing])+'</strong>.</p>'
+   + '<p class="muted">Estimate only. The home office space must be used regularly and exclusively for business; the regular method may beat the simplified amount.</p>';
+}
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>

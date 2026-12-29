@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住宅手当の税金計算機 — 現金手当の手残りと借上社宅の非課税条件 | Hina Insight</title>
+<meta name="description" content="月額家賃と住宅手当、所得税率を入力すると、現金の住宅手当にかかる税金（所得税＋住民税10％の単純推定）と手残りを計算します。借上社宅で非課税になる条件も案内します。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">無料・登録不要・日本向け</p>
+<h1>住宅手当の税金計算機</h1>
+<p>日本の会社員は、自分で払う家賃そのものを所得控除できません。現金の住宅手当は<strong>原則として給与所得</strong>として課税されます。</p>
+<p>家賃と住宅手当、所得税率を入れると、税金の目安と手残りをその場で計算します。</p>
+
+<div class="card">
+<h2>家賃と住宅手当を入力してください</h2>
+<p class="muted">税金は「所得税の限界税率＋住民税所得割10％」による単純推定です</p>
+<label for="rent">家賃（月額・円）</label>
+<input id="rent" type="number" inputmode="numeric" value="80000" min="0">
+<label for="allowance">住宅手当（月額・円）</label>
+<input id="allowance" type="number" inputmode="numeric" value="30000" min="0">
+<p class="muted">現金で受け取る住宅手当の月額です。手当がない場合は0にしてください。</p>
+<label for="rate">所得税率（課税所得の区分）</label>
+<select id="rate">
+<option value="0.05">5％（課税所得195万円以下）</option>
+<option value="0.10" selected>10％（課税所得195万円超〜330万円以下）</option>
+<option value="0.20">20％（課税所得330万円超〜695万円以下）</option>
+<option value="0.23">23％（課税所得695万円超〜900万円以下）</option>
+<option value="0.33">33％（課税所得900万円超〜1,800万円以下）</option>
+<option value="0.40">40％（課税所得1,800万円超〜4,000万円以下）</option>
+<option value="0.45">45％（課税所得4,000万円超）</option>
+</select>
+<p class="muted">年収ではなく、控除後の課税所得で決まる税率です。分からない場合は10％か20％で試してみてください。</p>
+<label for="form">受け取り方</label>
+<select id="form">
+<option value="cash" selected>現金の住宅手当（自分で契約）</option>
+<option value="shataku">会社契約の借上社宅を検討中</option>
+</select>
+<button id="calc" type="button">税金の目安を計算する</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">入力値はこのブラウザの中だけで計算され、サーバーへ送信されません。</p>
+</div>
+
+<h2>計算のしかた</h2>
+<p>基準日は<strong>2026年12月29日</strong>です。</p>
+<ol>
+<li><strong>住宅手当の年額</strong>＝月額住宅手当×12か月</li>
+<li><strong>税金の目安（年額）</strong>＝年額×（所得税率＋住民税10％）</li>
+<li><strong>手残り（年額）</strong>＝年額−税金の目安</li>
+<li><strong>自己負担家賃（月額）</strong>＝家賃−（手残り÷12か月）</li>
+</ol>
+<p><strong>計算例 — 家賃8万円、住宅手当3万円、所得税率10％</strong></p>
+<p>住宅手当は年36万円です。税率は所得税10％＋住民税10％＝20％なので、税金は36万円×20％＝<strong>7万2,000円</strong>、手残りは<strong>28万8,000円</strong>（月2万4,000円）という推定になります。</p>
+<p>自己負担は月8万円−2万4,000円＝<strong>5万6,000円</strong>です。手当の額面3万円と、手元に残る2万4,000円の差が税負担です。</p>
+<p class="muted">※単純推定です。復興特別所得税、社会保険料の増減、給与所得控除の変化、課税所得の区分をまたぐ場合の税率変化は含めていません。</p>
+
+<h3>所得税率の早見表</h3>
+<div class="wrap"><table>
+<tr><th>課税所得の区分</th><th>所得税率＋住民税10％</th></tr>
+<tr><td>195万円以下</td><td><strong>5％＋10％＝15％</strong></td></tr>
+<tr><td>195万円超〜330万円以下</td><td><strong>10％＋10％＝20％</strong></td></tr>
+<tr><td>330万円超〜695万円以下</td><td><strong>20％＋10％＝30％</strong></td></tr>
+<tr><td>695万円超〜900万円以下</td><td><strong>23％＋10％＝33％</strong></td></tr>
+</table></div>
+
+<h2>借上社宅なら非課税になる場合があります</h2>
+<p>会社が物件を借りて社員に貸す借上社宅では、本人が払う家賃が「賃貸料相当額」の<strong>50％以上</strong>であれば、差額は給与として課税されません（国税庁 No.2597）。</p>
+<p>賃貸料相当額は実際の家賃ではなく、固定資産税の課税標準額などから計算する金額です。そのため、現金手当で課税されている分が、社宅形式では課税されない可能性があります。</p>
+<p>ただし節税額は賃貸料相当額と本人負担額が分からないと確定できません。この計算機では、現金手当の税負担を「避けられる可能性のある負担の上限の目安」として表示します。</p>
+
+<h3>公式出典</h3>
+<ul>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2508.htm" target="_blank" rel="noopener">国税庁 No.2508 給与所得となるもの</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2597.htm" target="_blank" rel="noopener">国税庁 No.2597 使用人に社宅や寮などを貸したとき</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener">国税庁 No.2260 所得税の税率</a></li>
+<li><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html" target="_blank" rel="noopener">総務省 個人住民税（所得割10％）</a></li>
+</ul>
+<p class="muted">※この計算機は参考用の単純推定です。実際の税額は課税所得、各種控除、社会保険料、会社の規程により変わります。個別の判断は勤務先や税理士に確認してください。</p>
+
+<div class="faq">
+<h2 style="margin-top:56px">よくある質問</h2>
+<h3>家賃そのものは控除できますか？</h3>
+<p>会社員が自分で契約した自宅家賃を所得控除する制度はありません。年末調整に領収書を出しても家賃は控除対象になりません。</p>
+<h3>住宅手当に非課税枠はありますか？</h3>
+<p>ありません。現金の住宅手当は原則として全額が給与所得です（国税庁 No.2508）。通勤手当のような非課税枠とは扱いが違います。</p>
+<h3>借上社宅の50％は家賃の半分ですか？</h3>
+<p>違います。固定資産税の課税標準額などから計算する「賃貸料相当額」の50％です。賃貸料相当額が月1万円なら、本人が5,000円以上負担すれば差額は非課税になります（国税庁 No.2597の具体例）。</p>
+<h3>自分の所得税率が分かりません</h3>
+<p>源泉徴収票や年末調整の書類で課税所得の目安を確認し、早見表の区分に当てはめてください。分からない場合は10％と20％の両方で計算し、幅として見てください。</p>
+</div>
+<p><a href="../../blog/posts/rent-tax-credit-2026-ja.html">現金手当と借上社宅の境目を詳しく読む →</a></p>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){
+ const rent=Math.max(0,+document.getElementById('rent').value||0);
+ const allowance=Math.max(0,+document.getElementById('allowance').value||0);
+ const rate=+document.getElementById('rate').value||0;
+ const form=document.getElementById('form').value;
+ const annual=allowance*12;
+ const totalRate=rate+0.10;
+ const tax=annual*totalRate;
+ const net=annual-tax;
+ const netMonthly=net/12;
+ const selfPay=rent-netMonthly;
+ const cover=rent>0?Math.round(allowance/rent*100):0;
+ let html='';
+ if(allowance===0){
+  html='<p class="big">住宅手当は0円です</p><p>現金手当がない場合、この計算での追加の税負担はありません。家賃そのものは所得控除できません。会社に借上社宅制度があるか確認してみてください。</p>';
+ }else{
+  html='<p>住宅手当は年<strong>'+fmt(annual)+'</strong>、税率は所得税'+Math.round(rate*100)+'％＋住民税10％＝<strong>'+Math.round(totalRate*100)+'％</strong>です（単純推定）。</p>'
+  +'<p>税金の目安（年額）</p><p class="big">約'+fmt(tax)+'</p>'
+  +'<p>手残りは年<strong>'+fmt(net)+'</strong>（月'+fmt(netMonthly)+'）で、自己負担家賃は月<strong>'+fmt(selfPay)+'</strong>という推定です。手当は家賃の約'+cover+'％を額面でまかなっています。</p>';
+  if(form==='shataku'){
+   html+='<p><strong>借上社宅を検討中の方へ：</strong>会社契約の社宅で、本人の負担が賃貸料相当額の50％以上なら差額は非課税になり得ます。その場合、上記の年約'+fmt(tax)+'は避けられる可能性のある税負担の上限の目安です。実際の節税額は賃貸料相当額と本人負担額、会社の規程で決まります。</p>';
+  }else{
+   html+='<p class="muted">現金手当は原則課税です。会社に借上社宅制度があれば、受け取り方を変えることで税負担が下がる可能性があります。</p>';
+  }
+ }
+ document.getElementById('out').innerHTML=html;
+}
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>
