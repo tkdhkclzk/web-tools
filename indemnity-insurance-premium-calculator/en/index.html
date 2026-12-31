@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACA Premium Increase Calculator — What +13% Does to Your 2027 Bill | Hina Insight</title>
+<meta name="description" content="Enter your current monthly ACA Marketplace premium and an increase rate (13% pre-filled, the 2027 national average before tax credits) to estimate your 2027 monthly and yearly cost.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">Free · No sign-up · As of December 31, 2026</p>
+<h1>ACA Premium Increase Calculator</h1>
+<p>The average benchmark silver premium rises from <strong>$625 a month (2026)</strong> to <strong>$703 a month (2027)</strong> before tax credits — about <strong>+12.5–13%</strong> (KFF, age 40 national average).</p>
+<p>Enter your current premium to estimate what that increase does to your own bill.</p>
+
+<div class="card">
+<h2>Enter your current premium</h2>
+<p class="muted">This is a simulation using an average increase. Your actual 2027 premium and tax credit come from your exchange application.</p>
+<label for="premium">Current monthly premium ($)</label>
+<input id="premium" type="number" inputmode="decimal" value="500" min="0">
+<label for="rate">Increase rate (%)</label>
+<input id="rate" type="number" inputmode="decimal" value="13" min="0" step="0.1">
+<p class="muted">13% is the national average before tax credits. HealthCare.gov states average about +11%; state exchanges about +16%.</p>
+<button id="calc" type="button">Estimate my 2027 premium</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">Your inputs are calculated only in this browser and are not sent to a server.</p>
+</div>
+
+<h2>How this is calculated</h2>
+<p>As of <strong>December 31, 2026</strong>:</p>
+<ol>
+<li><strong>2027 monthly premium</strong> = current premium × (1 + increase rate)</li>
+<li><strong>Monthly increase</strong> = 2027 premium − current premium</li>
+<li><strong>Yearly increase</strong> = monthly increase × 12</li>
+</ol>
+<p><strong>Example — $500 a month at +13%</strong></p>
+<p>$500 × 1.13 = <strong>$565 a month</strong>. That is +$65 a month, or <strong>+$780 a year</strong>, in this simulation.</p>
+<p class="muted">The benchmark itself went $625 → $703 (+$78/mo, +$936/yr, about +12.5%). Your net bill after a premium tax credit can move very differently.</p>
+
+<h3>Quick reference at +13%</h3>
+<div class="wrap"><table>
+<tr><th>Premium now</th><th>After +13% (simulation)</th></tr>
+<tr><td>$400 a month</td><td><strong>$452</strong> · +$52/mo, +$624/yr</td></tr>
+<tr><td>$500 a month</td><td><strong>$565</strong> · +$65/mo, +$780/yr</td></tr>
+<tr><td>$625 a month</td><td><strong>$706</strong> · +$81/mo, +$975/yr</td></tr>
+<tr><td>$800 a month</td><td><strong>$904</strong> · +$104/mo, +$1,248/yr</td></tr>
+</table></div>
+
+<h2 style="margin-top:56px">Frequently asked questions</h2>
+<div class="faq">
+<h3>Is 13% my exact increase?</h3>
+<p>No. It is a national average before tax credits (KFF, age 40). HealthCare.gov states average about +11% and state exchanges about +16%.</p>
+<h3>Does this include my tax credit?</h3>
+<p>No. This estimates the sticker price. Enhanced subsidies expired at the end of 2025; for 2027 the premium tax credit generally covers households at 100–400% of the federal poverty level, with an expected contribution of 2.15–10.22% of income.</p>
+<h3>When does open enrollment end?</h3>
+<p>January 31, 2027. The deadline for January 1 coverage was December 22, 2026 (extended), so January enrollment generally starts coverage later.</p>
+</div>
+<p><a href="../../blog/posts/aca-premium-increase-2027-en.html">Read the full 2027 ACA premium guide →</a></p>
+<p class="muted">Sources: KFF 2027 benchmark premium averages; CMS / HealthCare.gov open enrollment information. See also <a href="https://americafirsthealthcare.com/health-insurance/premium-increase-2027" target="_blank" rel="noopener">2027 premium increase overview</a> and <a href="https://thcnn.com/guides/aca-open-enrollment-2027/" target="_blank" rel="noopener">ACA open enrollment 2027 guide</a>. General information only, not insurance or tax advice.</p>
+</main>
+<script>
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){
+ const premium=Math.max(0,+document.getElementById('premium').value||0);
+ const rate=Math.max(0,+document.getElementById('rate').value||0)/100;
+ const after=premium*(1+rate);
+ const diff=after-premium;
+ document.getElementById('out').innerHTML=
+  '<p class="big">'+fmt(after)+' / month</p>'
+  +'<p>Estimated 2027 premium. That is <strong>'+fmt(diff)+' more per month</strong> and <strong>'+fmt(diff*12)+' more per year</strong> than '+fmt(premium)+' a month ('+fmt(premium*12)+' → '+fmt(after*12)+' a year).</p>'
+  +'<p class="muted">Simulation before tax credits. Your actual premium and credit are set by your exchange application.</p>';
+}
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>

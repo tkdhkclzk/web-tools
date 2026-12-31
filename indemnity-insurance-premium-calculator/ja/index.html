@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>協会けんぽ・子ども子育て支援金 本人負担計算機 — 2027年度9.9%据え置きと支援金0.29%見込み | ヒナ・インサイト</title>
+<meta name="description" content="標準報酬月額を入れると、協会けんぽ健康保険料9.9%（労使折半）と子ども・子育て支援金0.23%→0.29%見込み（労使折半）の本人負担を2026年度と2027年度見込みで比べられます。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">無料 · 登録不要 · 2026年12月31日時点</p>
+<h1>協会けんぽ・支援金 本人負担計算機</h1>
+<p>2027年度の協会けんぽ平均保険料率は<strong>9.9%据え置き</strong>の見通しです（2026年12月21日運営委員会、労使折半）。</p>
+<p>一方、子ども・子育て支援金は<strong>0.23%から0.29%へ</strong>上がる見込みです（こども家庭庁2026年12月25日資料、開始月は未確認）。標準報酬月額を入れると、本人負担の変化を計算します。</p>
+
+<div class="card">
+<h2>標準報酬月額を入力</h2>
+<p class="muted">平均保険料率9.9%で計算します。実際の料率は都道府県ごとに決まり、2027年度分は2027年1月決定予定です。</p>
+<label for="salary">標準報酬月額（円）</label>
+<input id="salary" type="number" inputmode="numeric" value="300000" min="0">
+<button id="calc" type="button">本人負担を計算する</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">入力値はこのブラウザの中だけで計算され、サーバーへ送信されません。</p>
+</div>
+
+<h2>計算方法</h2>
+<p>基準日は<strong>2026年12月31日</strong>です。いずれも労使折半のため、本人負担は料率の半分です。</p>
+<ol>
+<li><strong>健康保険料（本人）</strong> ＝ 標準報酬月額 × 9.9% ÷ 2（2026年度・2027年度とも据え置き）</li>
+<li><strong>支援金（本人）2026年度</strong> ＝ 標準報酬月額 × 0.23% ÷ 2</li>
+<li><strong>支援金（本人）2027年度見込み</strong> ＝ 標準報酬月額 × 0.29% ÷ 2</li>
+<li><strong>増える分</strong> ＝ 標準報酬月額 × 0.06% ÷ 2</li>
+</ol>
+<p><strong>計算例 — 標準報酬月額30万円</strong></p>
+<p>健康保険料は月14,850円のまま。支援金は月345円から<strong>435円（見込み）</strong>になり、合計は15,195円から<strong>15,285円</strong>へ、月+90円・年+1,080円の見込みです。</p>
+<p class="muted">支援金0.29%は見込みの数字で、開始月は未確認です。都道府県別料率により実際の健康保険料は前後します。</p>
+
+<h3>標準報酬月額別の早見表（見込み）</h3>
+<div class="wrap"><table>
+<tr><th>標準報酬月額</th><th>本人負担の増加</th></tr>
+<tr><td>20万円</td><td><strong>月+60円</strong> · 年+720円</td></tr>
+<tr><td>30万円</td><td><strong>月+90円</strong> · 年+1,080円</td></tr>
+<tr><td>40万円</td><td><strong>月+120円</strong> · 年+1,440円</td></tr>
+<tr><td>50万円</td><td><strong>月+150円</strong> · 年+1,800円</td></tr>
+</table></div>
+
+<h2 style="margin-top:56px">よくある質問</h2>
+<div class="faq">
+<h3>9.9%据え置きなら引かれる額は変わりませんか？</h3>
+<p>健康保険料は変わりませんが、支援金が0.23%から0.29%へ上がる見込みのため合計は少し増えます。</p>
+<h3>支援金0.29%はいつからですか？</h3>
+<p>見込みの数字で、開始月はまだ確認できていません。正式な案内を確認してください。</p>
+<h3>都道府県で保険料は違いますか？</h3>
+<p>はい。料率は都道府県ごとに決まり、2027年度分は2027年1月決定予定で、支部により上下があります。この計算機は平均9.9%を使っています。</p>
+</div>
+<p><a href="../../blog/posts/kyokai-kenpo-2027-ja.html">協会けんぽ2027年度の詳しい解説を読む →</a></p>
+<p class="muted">出典：協会けんぽ運営委員会（2026年12月21日）、こども家庭庁資料（2026年12月25日）、<a href="https://www.tokyo-np.co.jp/article/536363?rct=national" target="_blank" rel="noopener">東京新聞の報道</a>。実際の保険料は協会けんぽと勤務先の案内が基準です。</p>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function calc(){
+ const s=Math.max(0,+document.getElementById('salary').value||0);
+ const health=s*0.099/2;
+ const levyNow=s*0.0023/2;
+ const levyNext=s*0.0029/2;
+ const totalNow=health+levyNow;
+ const totalNext=health+levyNext;
+ const diff=totalNext-totalNow;
+ document.getElementById('out').innerHTML=
+  '<p class="big">'+fmt(totalNow)+' → '+fmt(totalNext)+' / 月</p>'
+  +'<p>本人負担の合計見込みです。<strong>月+'+fmt(diff)+'</strong>、<strong>年+'+fmt(diff*12)+'</strong>の増加見込みです。</p>'
+  +'<p class="muted">内訳：健康保険料 '+fmt(health)+'（9.9%折半・据え置き）＋支援金 '+fmt(levyNow)+' → '+fmt(levyNext)+'（0.23%→0.29%見込み・折半）。支援金の開始月は未確認です。</p>';
+}
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>
