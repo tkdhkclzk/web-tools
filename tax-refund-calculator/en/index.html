@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Tax Refund Estimator — Estimate Your Refund or Amount Owed | Hina Insight</title>
+<meta name="description" content="Enter filing status, income, withholding, deductions and credits to estimate your 2027 federal tax refund (tax year 2026) or amount owed, using IRS standard deductions and brackets. Average refund last season was $3,275. As of January 1, 2027.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px;margin-top:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">Free · No sign-up · As of January 1, 2027</p>
+<h1>2027 Tax Refund Estimator</h1>
+<p>The average federal refund last filing season was <strong>$3,275</strong> (IRS, 2026 season).</p>
+<p>Enter your income, withholding and deductions to estimate your own refund for tax year 2026 — or the amount you may owe.</p>
+
+<div class="card">
+<h2>Enter your numbers</h2>
+<p class="muted">Uses tax year 2026 standard deductions and ordinary-income brackets (IRS Rev. Proc. 2025-32). Capital gains, other taxes and state tax are not included.</p>
+<label for="status">Filing status</label>
+<select id="status">
+<option value="single">Single</option>
+<option value="mfj" selected>Married filing jointly</option>
+<option value="hoh">Head of household</option>
+</select>
+<label for="income">Total income for 2026 ($)</label>
+<input id="income" type="number" inputmode="decimal" value="100000" min="0">
+<label for="withholding">Federal tax withheld + estimated payments ($)</label>
+<input id="withholding" type="number" inputmode="decimal" value="11000" min="0">
+<label for="deductions">Deductions ($)</label>
+<input id="deductions" type="number" inputmode="decimal" value="32200" min="0">
+<p class="muted" id="stdnote">Standard deduction for 2026: $16,100 single · $32,200 married filing jointly · $24,150 head of household. Replace it if you itemize.</p>
+<label for="credits">Tax credits ($)</label>
+<input id="credits" type="number" inputmode="decimal" value="0" min="0">
+<button id="calc" type="button">Estimate my refund</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">Your inputs are calculated only in this browser and are not sent to a server.</p>
+</div>
+
+<h2>How this is calculated</h2>
+<p>As of <strong>January 1, 2027</strong>, for tax year 2026:</p>
+<ol>
+<li><strong>Taxable income</strong> = total income − deductions (standard deduction pre-filled by filing status).</li>
+<li><strong>Tax</strong> = 2026 ordinary-income brackets applied slice by slice (10%, 12%, 22%, 24%, 32%, 35%, 37%).</li>
+<li><strong>Tax after credits</strong> = tax − credits, not below zero in this estimate.</li>
+<li><strong>Refund</strong> = withholding and payments − tax after credits. A negative result is the amount you may owe.</li>
+</ol>
+<p><strong>Example — married filing jointly, $100,000 income, $11,000 withheld</strong></p>
+<p>Taxable income is $100,000 − $32,200 = <strong>$67,800</strong>. Tax is <strong>$7,640</strong>, so the estimated refund is $11,000 − $7,640 = <strong>$3,360</strong>.</p>
+<p><strong>Example — single, $60,000 income, $6,500 withheld</strong></p>
+<p>Taxable income is $60,000 − $16,100 = <strong>$43,900</strong>. Tax is <strong>$5,020</strong>, so the estimated refund is <strong>$1,480</strong>.</p>
+
+<h3>When will it arrive?</h3>
+<div class="wrap"><table>
+<tr><th>How you file</th><th>IRS timing</th></tr>
+<tr><td>E-file + direct deposit, no issues</td><td>Most refunds in <strong>fewer than 21 days</strong></td></tr>
+<tr><td>Paper return / mailed payment</td><td><strong>6 weeks or longer</strong></td></tr>
+<tr><td>Claiming EITC or Additional Child Tax Credit</td><td>By law, <strong>not before mid-February</strong></td></tr>
+</table></div>
+<p class="muted">The filing and payment deadline for 2026 returns is April 15, 2027. As of January 1, 2027, the IRS had not announced the 2027 filing season opening date.</p>
+
+<h2 style="margin-top:56px">Frequently asked questions</h2>
+<div class="faq">
+<h3>Is this my exact refund?</h3>
+<p>No. It is an estimate using the standard deduction (or your deductions), ordinary-income brackets and the credits you enter. Capital gains rates, phase-outs, other taxes and state tax can change the result.</p>
+<h3>What if the result is negative?</h3>
+<p>That is the estimated amount you owe — your withholding and payments were less than your tax. It is generally due by April 15, 2027.</p>
+<h3>How does my estimate compare with the average?</h3>
+<p>The IRS average refund in the 2026 filing season was $3,275, on 90.4 million refunds totaling $296.1 billion (through April 17, 2026).</p>
+</div>
+
+<p><strong>Read the full guide:</strong> <a href="../../blog/posts/tax-refund-estimator-2027-en.html">2027 tax refund estimator — average refund $3,275, when will yours arrive? →</a></p>
+<p class="muted">Official sources: IRS filing season statistics for week ending April 17, 2026; IRS refund timing guidance; IRS Rev. Proc. 2025-32 (tax year 2026 standard deductions and brackets). Estimates only. General information, not tax advice.</p>
+<nav aria-label="More articles &amp; markets" style="margin:36px 0 8px">
+<h2 style="margin-top:0">More articles &amp; markets</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<a href="https://tkdhkclzk.github.io/web-tools/blog/en/" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">More finance articles →</a>
+<a href="https://tkdhkclzk.github.io/market-live.html?lang=en" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">Live chart →</a>
+<a href="https://tkdhkclzk.github.io/markets-en.html?lang=en" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">Today's markets →</a>
+<a href="https://hina-invest1.blogspot.com/" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">View blog →</a>
+</div>
+</nav>
+</main>
+<script>
+const fmt=n=>'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const STD={single:16100,mfj:32200,hoh:24150};
+const BRACKETS={
+ single:[12400,50400,105700,201775,256225,640600],
+ mfj:[24800,100800,211400,403550,512450,768700],
+ hoh:[17700,67450,105700,201750,256200,640600]
+};
+const RATES=[0.10,0.12,0.22,0.24,0.32,0.35,0.37];
+function taxOn(taxable,status){
+ const caps=BRACKETS[status];let prev=0,tax=0;
+ for(let i=0;i<RATES.length;i++){
+  const cap=i<caps.length?caps[i]:Infinity;
+  tax+=Math.max(0,Math.min(taxable,cap)-prev)*RATES[i];
+  prev=cap;
+ }
+ return tax;
+}
+function calc(){
+ const status=document.getElementById('status').value;
+ const income=Math.max(0,+document.getElementById('income').value||0);
+ const withholding=Math.max(0,+document.getElementById('withholding').value||0);
+ const deductions=Math.max(0,+document.getElementById('deductions').value||0);
+ const credits=Math.max(0,+document.getElementById('credits').value||0);
+ const taxable=Math.max(0,income-deductions);
+ const tax=Math.max(0,taxOn(taxable,status)-credits);
+ const diff=withholding-tax;
+ const head=diff>=0
+  ?'<p>Estimated refund: <span class="big">'+fmt(diff)+'</span></p>'
+  :'<p>Estimated amount owed: <span class="big">'+fmt(diff)+'</span></p>';
+ document.getElementById('out').innerHTML=head
+  +'<p>Taxable income <strong>'+fmt(taxable)+'</strong> · estimated tax after credits <strong>'+fmt(tax)+'</strong> · withheld and paid <strong>'+fmt(withholding)+'</strong>.</p>'
+  +'<p class="muted">For comparison, the IRS average refund in the 2026 filing season was $3,275. E-file with direct deposit: most refunds in fewer than 21 days; EITC/ACTC refunds cannot be issued before mid-February.</p>';
+}
+document.getElementById('status').addEventListener('change',function(){
+ document.getElementById('deductions').value=STD[this.value];calc();
+});
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>
