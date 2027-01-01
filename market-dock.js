@@ -175,4 +175,26 @@
     startX = null;
     if (dx > 42) hideDock();
   }, { passive: true });
+
+  /* Bottom nav: add a Blog button next to the existing three buttons
+     (other finance posts / live chart / today's market). Language follows
+     the current page. Clones the last button so the design stays identical. */
+  (function addBlogButton() {
+    var blogUrl = isEn ? 'https://hina-invest1.blogspot.com'
+      : isJa ? 'https://hina-invest2.blogspot.com'
+      : 'https://tkdhlckzk.blogspot.com';
+    var blogLabel = isEn ? 'Blog \u2192' : (isJa ? '\u30d6\u30ed\u30b0 \u2192' : '\ube14\ub85c\uadf8 \ubcf4\uae30 \u2192');
+    var links = document.querySelectorAll('a[href*="markets"]');
+    for (var i = 0; i < links.length; i++) {
+      var grid = links[i].parentElement;
+      if (!grid || grid.querySelector('a[href*="blogspot.com"]')) continue;
+      if (grid.children.length < 3) continue;
+      var btn = links[i].cloneNode(false);
+      btn.setAttribute('href', blogUrl);
+      btn.textContent = blogLabel;
+      grid.appendChild(btn);
+      grid.style.gridTemplateColumns = window.matchMedia('(max-width: 640px)').matches
+        ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)';
+    }
+  })();
 })();
