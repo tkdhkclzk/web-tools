@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動車税・軽自動車税 計算機 — 排気量で年額と軽自動車10,800円との差を比較（2027年1月1日時点） | Hina Insight</title>
+<meta name="description" content="排気量と初回新規登録の時期、13年超の重課を選ぶだけで、日本の自動車税（旧・種別割）の年額を計算します。1.0L以下25,000円、2.0L以下36,000円、軽自動車10,800円との差も表示します。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">無料 · 登録不要 · 2027年1月1日時点</p>
+<h1>自動車税・軽自動車税 計算機 — 排気量で年額を比較</h1>
+<p>日本の自動車税は<strong>4月1日時点の所有者</strong>に課税され、納期は<strong>5月中</strong>です。</p>
+<p>排気量と登録時期、重課の有無を選ぶだけで、年額と軽自動車<strong>10,800円</strong>との差をすぐに計算します。</p>
+
+<div class="card">
+<h2>排気量などを選んでください</h2>
+<p class="muted">自家用乗用車の標準税率です。グリーン化特例の軽減・減免は含みません。</p>
+<label for="cc">車種・総排気量</label>
+<select id="cc">
+<option value="kei">軽自動車（自家用・乗用）</option>
+<option value="ev">電気自動車（普通車）</option>
+<option value="0">普通車 1.0L以下</option>
+<option value="1">普通車 1.0L超〜1.5L以下</option>
+<option value="2" selected>普通車 1.5L超〜2.0L以下</option>
+<option value="3">普通車 2.0L超〜2.5L以下</option>
+<option value="4">普通車 2.5L超〜3.0L以下</option>
+<option value="5">普通車 3.0L超〜3.5L以下</option>
+<option value="6">普通車 3.5L超〜4.0L以下</option>
+<option value="7">普通車 4.0L超〜4.5L以下</option>
+<option value="8">普通車 4.5L超〜6.0L以下</option>
+<option value="9">普通車 6.0L超</option>
+</select>
+<label for="reg">初回新規登録（軽自動車は最初の新規検査）の時期</label>
+<select id="reg">
+<option value="new" selected>2019年10月1日以後（軽自動車は2015年4月1日以後）</option>
+<option value="old">2019年9月30日以前（軽自動車は2015年3月31日以前）</option>
+</select>
+<label for="heavy">重課の対象ですか？</label>
+<select id="heavy">
+<option value="no" selected>対象ではない（通常の税額）</option>
+<option value="yes">対象（ガソリン・LPG 13年超／ディーゼル 11年超／軽自動車 13年超）</option>
+</select>
+<button id="calc" type="button">年額を計算する</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">入力内容はこのブラウザ内でのみ計算され、サーバーへ送信されません。電気自動車・ガソリンハイブリッド車などは重課の対象外です。</p>
+</div>
+
+<h2>計算方法</h2>
+<p><strong>2027年1月1日時点</strong>の標準税率で計算します。2026年4月1日から「自動車税種別割」は「自動車税」、「軽自動車税種別割」は「軽自動車税」に名称が変わりましたが、税率は変わっていません。</p>
+<ol>
+<li><strong>普通車</strong>は総排気量の区分で年額が決まります。2019年10月以後登録は引き下げ後の税率、それ以前は旧税率です。</li>
+<li><strong>軽自動車</strong>（自家用・乗用）は年10,800円、2015年3月以前の車は7,200円です。</li>
+<li><strong>重課</strong>は普通車が概ね15％、軽自動車が概ね20％の上乗せです。重課後の税額表で表示します。</li>
+<li>軽自動車との差は、計算した年額から10,800円を引いた金額です。</li>
+</ol>
+<p><strong>計算例 — 1.5L超2.0L以下、2019年10月以後登録</strong></p>
+<p>年額は <strong>36,000円</strong> です。軽自動車10,800円との差は年 <strong>25,200円</strong>、10年では <strong>252,000円</strong> になります。</p>
+<p>毎月の積み立てに直すと月 <strong>3,000円</strong> です。軽自動車なら月900円です。</p>
+<p class="muted">普通車には年度途中の月割がありますが、軽自動車には月割がありません。実際の税額は納税通知書が基準です。</p>
+
+<h3>排気量別 早見表（2019年10月以後登録・自家用乗用車）</h3>
+<div class="wrap"><table>
+<tr><th>総排気量</th><th>年額（軽自動車との差）</th></tr>
+<tr><td>軽自動車（自家用・乗用）</td><td><strong>10,800円</strong></td></tr>
+<tr><td>電気自動車・1.0L以下</td><td><strong>25,000円</strong>（年 +14,200円）</td></tr>
+<tr><td>1.0L超〜1.5L以下</td><td><strong>30,500円</strong>（年 +19,700円）</td></tr>
+<tr><td>1.5L超〜2.0L以下</td><td><strong>36,000円</strong>（年 +25,200円）</td></tr>
+<tr><td>2.0L超〜2.5L以下</td><td><strong>43,500円</strong>（年 +32,700円）</td></tr>
+<tr><td>2.5L超〜3.0L以下</td><td><strong>50,000円</strong>（年 +39,200円）</td></tr>
+<tr><td>3.0L超〜3.5L以下</td><td><strong>57,000円</strong>（年 +46,200円）</td></tr>
+</table></div>
+
+<h2 style="margin-top:56px">よくある質問</h2>
+<div class="faq">
+<h3>自動車税はいつ払いますか？</h3>
+<p>4月1日時点の所有者に課税され、納期は5月中です。具体的な期限は都道府県の条例で定められるため、納税通知書で確認してください。軽自動車税の期限は市区町村の条例で決まります。</p>
+<h3>中古車で買った場合、税率はどう決まりますか？</h3>
+<p>自分が買った日ではなく、その車が初めて登録された日で決まります。2019年10月1日以後なら引き下げ後の税率、それ以前なら旧税率です。</p>
+<h3>13年を超えると必ず上がりますか？</h3>
+<p>ガソリン車・LPG車は13年超、ディーゼル車は11年超で概ね15％重課されます。電気自動車やガソリンハイブリッド車などは対象外です。軽自動車は13年超で10,800円から12,900円になります。</p>
+<h3>計算結果と通知書の金額が違う場合は？</h3>
+<p>グリーン化特例の軽減、減免、月割、自治体の条例などにより変わることがあります。納税通知書と自治体の案内が最終的な基準です。</p>
+</div>
+<p><a href="../../blog/posts/car-tax-japan-ja.html">自動車税2027年5月納付の詳しい解説を読む →</a></p>
+<p class="muted">出典：総務省「自動車関係税制のあり方に関する検討会」資料（<a href="https://www.soumu.go.jp/main_content/001030561.pdf" target="_blank" rel="noopener">自動車税・軽自動車税の税率表</a>）、徳島県「<a href="https://www.pref.tokushima.lg.jp/jigyoshanokata/kurashi/zeikin/7311757" target="_blank" rel="noopener">自動車税環境性能割の廃止及び自動車税種別割の名称変更について</a>」（2026年4月1日）、広島県「自動車税 県税のしおり」令和8年度版（重課後の税額）。この計算機は試算用であり、実際の税額は納税通知書が基準です。</p>
+<nav aria-label="他の記事・市場も見る" style="margin:36px 0 8px">
+<h2 style="margin-top:0">他の記事・市場も見る</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<a href="https://tkdhkclzk.github.io/web-tools/blog/ja/" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">他の金融記事を見る →</a>
+<a href="https://tkdhkclzk.github.io/market-live.html?lang=ja" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">リアルタイムチャート →</a>
+<a href="https://tkdhkclzk.github.io/markets-ja.html?lang=ja" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">今日の市場タブ →</a>
+<a href="https://hina-invest2.blogspot.com" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">ブログを見る →</a>
+</div>
+</nav>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+// [2019年10月以後, 2019年9月以前, 重課後]
+const table=[[25000,29500,33900],[30500,34500,39600],[36000,39500,45400],[43500,45000,51700],[50000,51000,58600],[57000,58000,66700],[65500,66500,76400],[75500,76500,87900],[87000,88000,101200],[110000,111000,127600]];
+const labels=['1.0L以下','1.0L超〜1.5L以下','1.5L超〜2.0L以下','2.0L超〜2.5L以下','2.5L超〜3.0L以下','3.0L超〜3.5L以下','3.5L超〜4.0L以下','4.0L超〜4.5L以下','4.5L超〜6.0L以下','6.0L超'];
+function calc(){
+ const cc=document.getElementById('cc').value;
+ const reg=document.getElementById('reg').value;
+ const heavy=document.getElementById('heavy').value==='yes';
+ let amount,label,note='';
+ if(cc==='kei'){
+  label='軽自動車（自家用・乗用）';
+  amount=heavy?12900:(reg==='new'?10800:7200);
+  note=heavy?'13年超の重課後の金額です。':'市区町村に納める軽自動車税です。月割はありません。';
+ }else if(cc==='ev'){
+  label='電気自動車（普通車）';
+  amount=reg==='new'?25000:29500;
+  note='電気自動車は1.0L以下と同じ区分で、重課の対象外です。';
+ }else{
+  const i=+cc; label='普通車 '+labels[i];
+  amount=heavy?table[i][2]:(reg==='new'?table[i][0]:table[i][1]);
+  note=heavy?'重課後の金額です。都道府県に納める自動車税です。':'都道府県に納める自動車税です。';
+ }
+ const diff=amount-10800;
+ let diffText;
+ if(cc==='kei'&&amount===10800){diffText='軽自動車の標準額そのものです。普通車2.0L以下36,000円と比べると、年 <strong>25,200円</strong> 安くなります。';}
+ else if(diff>0){diffText='軽自動車10,800円との差は年 <strong>'+fmt(diff)+'</strong>、10年では <strong>'+fmt(diff*10)+'</strong> です。';}
+ else if(diff<0){diffText='軽自動車10,800円より年 <strong>'+fmt(-diff)+'</strong> 安い金額です。';}
+ else{diffText='軽自動車10,800円と同じ金額です。';}
+ document.getElementById('out').innerHTML=
+  '<p>'+label+'の年額です。</p>'
+  +'<p class="big">年 '+fmt(amount)+'</p>'
+  +'<p>'+diffText+'</p>'
+  +'<p>毎月の積み立てに直すと月 <strong>'+fmt(amount/12)+'</strong> です。4月1日時点の所有者に課税され、納期は5月中です。</p>'
+  +'<p class="muted">'+note+'グリーン化特例の軽減・減免は含みません。実際の税額は納税通知書が基準です。</p>';
+}
+document.getElementById('calc').addEventListener('click',calc);
+document.getElementById('cc').addEventListener('change',calc);
+document.getElementById('reg').addEventListener('change',calc);
+document.getElementById('heavy').addEventListener('change',calc);
+calc();
+</script><script src="../../market-dock.js?v=20270101blog" defer></script>
+</body></html>
