@@ -176,6 +176,34 @@
     if (dx > 42) hideDock();
   }, { passive: true });
 
+
+  /* Top home button: back to the main page from any tool/post page.
+     Language follows the current page. Inserted as the first element
+     in <body> so it sits at the very top-left, above page content. */
+  (function addHomeButton() {
+    if (document.querySelector('.hina-home-btn')) return;
+    var homeUrl = 'https://tkdhkclzk.github.io/?lang=' + lang;
+    var homeLabel = isEn ? '\u2190 Hina Insight Home'
+      : (isJa ? '\u2190 \u30d2\u30ca\u30a4\u30f3\u30b5\u30a4\u30c8 \u30db\u30fc\u30e0'
+      : '\u2190 \ud788\ub098 \uc778\uc0ac\uc774\ud2b8 \ud648');
+    var bar = document.createElement('div');
+    bar.className = 'hina-home-bar';
+    bar.innerHTML = '<a class="hina-home-btn" href="' + homeUrl + '">' + homeLabel + '</a>';
+    var css2 = '.hina-home-bar{margin:0!important;padding:10px 16px!important;box-sizing:border-box!important;position:relative;z-index:9998;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic",sans-serif}'
+      + '.hina-home-btn{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:8px 14px!important;box-sizing:border-box!important;border:1px solid rgba(232,190,106,.82);border-radius:999px;color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap;background:linear-gradient(145deg,#1a2942 0%,#0b1424 52%,#050a14 100%);box-shadow:0 6px 16px rgba(2,8,20,.28),inset 0 1px 0 rgba(255,255,255,.25);-webkit-tap-highlight-color:transparent}'
+      + '.hina-home-btn:active{transform:translateY(1px)}'
+      + '.hina-home-btn:focus-visible{outline:2px solid #f2c96f;outline-offset:2px}';
+    var st = document.createElement('style');
+    st.id = 'hina-home-css';
+    st.textContent = css2;
+    document.head.appendChild(st);
+    if (document.body.firstChild) {
+      document.body.insertBefore(bar, document.body.firstChild);
+    } else {
+      document.body.appendChild(bar);
+    }
+  })();
+
   /* Bottom nav: add a Blog button next to the existing three buttons
      (other finance posts / live chart / today's market). Language follows
      the current page. Clones the last button so the design stays identical. */
