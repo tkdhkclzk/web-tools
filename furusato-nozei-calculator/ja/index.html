@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふるさと納税 上限額計算機 — 年収と家族構成で実質負担2,000円の上限を試算（2027年1月1日時点） | Hina Insight</title>
+<meta name="description" content="給与収入と家族構成を入力するだけで、総務省の目安表に基づくふるさと納税の上限額を試算します。年収500万円・独身又は共働きなら61,000円。ワンストップ特例は2027年1月10日必着、実質負担2,000円の仕組みも解説します。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:#f8fafc;color:#1f2937;line-height:1.75;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:28px;line-height:1.35}h2{margin-top:40px}h3{margin-top:32px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}
+.result{font-size:18px}.big{font-size:30px;font-weight:900;color:#1d4ed8}.muted{color:#6b7280;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}
+.wrap{overflow-x:auto}a{color:#1d4ed8;font-weight:700}.faq p{margin:8px 0 26px}
+</style></head><body><main>
+<p class="muted">無料 · 登録不要 · 2027年1月1日時点</p>
+<h1>ふるさと納税 上限額計算機 — 年収と家族構成で試算</h1>
+<p>ふるさと納税は家計の<strong>節税</strong>として、「来年度の住民税を前払いする仕組み」と考えると分かりやすくなります。</p>
+<p>上限額の範囲内なら実質負担は<strong>2,000円</strong>です。2026年分のワンストップ特例申請は<strong>2027年1月10日（日）必着</strong>なので、申請漏れに注意してください。</p>
+
+<div class="card">
+<h2>給与収入と家族構成を入力してください</h2>
+<p class="muted">住宅ローン控除や医療費控除など他の控除を受けていない給与所得者の目安です。社会保険料控除は給与収入の15％と仮定した総務省の目安表を使います。</p>
+<label for="income">本人の給与収入（万円）</label>
+<input id="income" type="number" inputmode="numeric" value="500" min="0" max="1200" step="10">
+<label for="family">家族構成</label>
+<select id="family">
+<option value="0" selected>独身又は共働き（配偶者控除なし）</option>
+<option value="1">夫婦（配偶者に収入なし）</option>
+<option value="2">共働き＋子1人（高校生）</option>
+<option value="3">共働き＋子1人（大学生）</option>
+<option value="4">夫婦＋子1人（高校生）</option>
+<option value="5">共働き＋子2人（大学生と高校生）</option>
+<option value="6">夫婦＋子2人（大学生と高校生）</option>
+</select>
+<button id="calc" type="button">上限額の目安を計算する</button>
+<div class="result" id="out" aria-live="polite"></div>
+<p class="muted">入力内容はこのブラウザ内でのみ計算され、サーバーへ送信されません。中学生以下の子どもは上限額に影響しないため、家族構成には入れません。</p>
+</div>
+
+<h2>計算方法</h2>
+<p><strong>2027年1月1日時点</strong>で、総務省ふるさと納税ポータルサイトの「全額控除されるふるさと納税額（年間上限）の目安」表を使います。</p>
+<ol>
+<li>入力した給与収入を、目安表の年収区分（300万円〜1,200万円）に<strong>切り下げて</strong>当てはめます。たとえば520万円なら500万円の区分で計算する、保守的な目安です。</li>
+<li>家族構成の列から上限額の目安を読み取ります。</li>
+<li>上限額まで寄附した場合、控除額は<strong>上限額 − 2,000円</strong>、実質負担は<strong>2,000円</strong>です。</li>
+</ol>
+<p><strong>計算例 — 年収500万円・独身又は共働き</strong></p>
+<p>上限額の目安は <strong>61,000円</strong> です。61,000円寄附すると控除額は <strong>59,000円</strong> で、実質負担は <strong>2,000円</strong> になります。</p>
+<p>同じ年収500万円でも、配偶者に収入がない夫婦なら上限は <strong>49,000円</strong>、夫婦＋子1人（高校生）なら <strong>40,000円</strong> です。家族構成で節税できる枠が変わります。</p>
+<p class="muted">「共働き」は本人が配偶者（特別）控除を受けていないケース（配偶者の給与収入が201万円超）、「高校生」は16歳から18歳の扶養親族、「大学生」は19歳から22歳の特定扶養親族です。他の控除がある方・年金収入のみの方・事業者の方は目安表と異なります。</p>
+
+<h3>上限額 早見表（独身又は共働き・夫婦）</h3>
+<div class="wrap"><table>
+<tr><th>給与収入</th><th>上限額の目安</th></tr>
+<tr><td>年収300万円</td><td>独身又は共働き <strong>28,000円</strong>／夫婦 <strong>19,000円</strong></td></tr>
+<tr><td>年収400万円</td><td>独身又は共働き <strong>42,000円</strong>／夫婦 <strong>33,000円</strong></td></tr>
+<tr><td>年収500万円</td><td>独身又は共働き <strong>61,000円</strong>／夫婦 <strong>49,000円</strong></td></tr>
+<tr><td>年収600万円</td><td>独身又は共働き <strong>77,000円</strong>／夫婦 <strong>69,000円</strong></td></tr>
+<tr><td>年収700万円</td><td>独身又は共働き <strong>108,000円</strong>／夫婦 <strong>86,000円</strong></td></tr>
+<tr><td>年収800万円</td><td>独身又は共働き <strong>129,000円</strong>／夫婦 <strong>120,000円</strong></td></tr>
+<tr><td>年収1,000万円</td><td>独身又は共働き <strong>180,000円</strong>／夫婦 <strong>171,000円</strong></td></tr>
+</table></div>
+
+<h2 style="margin-top:56px">よくある質問</h2>
+<div class="faq">
+<h3>ワンストップ特例の期限はいつですか？</h3>
+<p>2026年分は2027年1月10日必着です。確定申告が不要な給与所得者等で、寄附先が5団体以内の方が対象です。申請書は寄附ごとに必要です。</p>
+<h3>上限額を超えて寄附したらどうなりますか？</h3>
+<p>超えた分は全額控除の対象にならず、実質負担が2,000円を超えます。節税の観点では、上限額の範囲内に収めることが大切です。</p>
+<h3>小学生の子どもがいる場合はどの家族構成ですか？</h3>
+<p>中学生以下の子どもは上限額に影響しません。夫婦＋小学生1人なら「夫婦」と同額として計算してください。</p>
+<h3>住宅ローン控除を受けている場合は？</h3>
+<p>目安表は他の控除を受けていない給与所得者のケースです。住宅ローン控除や医療費控除がある場合は上限が変わるため、お住まいの市区町村の住民税担当部署に確認してください。</p>
+</div>
+<p><a href="../../blog/posts/furusato-nozei-onestop-2027-ja.html">ワンストップ特例1月10日必着の詳しい解説を読む →</a></p>
+<p class="muted">出典：総務省「<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html" target="_blank" rel="noopener">ふるさと納税のしくみ｜税金の控除について</a>」、総務省ふるさと納税ポータルサイトの上限額目安表（松浦市「<a href="https://www.city-matsuura.jp/top/soshikikarasagasu/chiikikeizaikasseika/furusatonozei_miryokuhasshinshitsu/879.html" target="_blank" rel="noopener">ふるさと納税</a>」に引用掲載）。この計算機は目安の試算用であり、実際の控除額はお住まいの市区町村の案内が基準です。</p>
+<nav aria-label="他の記事・市場も見る" style="margin:36px 0 8px">
+<h2 style="margin-top:0">他の記事・市場も見る</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<a href="https://tkdhkclzk.github.io/web-tools/blog/ja/" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">他の金融記事を見る →</a>
+<a href="https://tkdhkclzk.github.io/market-live.html?lang=ja" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">リアルタイムチャート →</a>
+<a href="https://tkdhkclzk.github.io/markets-ja.html?lang=ja" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">今日の市場タブ →</a>
+<a href="https://hina-invest2.blogspot.com" style="display:block;padding:16px;border:1px solid #dbeafe;border-radius:14px;background:#eff6ff;text-decoration:none;text-align:center">ブログを見る →</a>
+</div>
+</nav>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+// 総務省目安表: [給与収入(万円), 独身又は共働き, 夫婦, 共働き+子1(高校生), 共働き+子1(大学生), 夫婦+子1(高校生), 共働き+子2, 夫婦+子2]
+const table=[
+[300,28000,19000,19000,15000,11000,7000,0],
+[350,34000,26000,26000,22000,18000,13000,5000],
+[400,42000,33000,33000,29000,25000,21000,12000],
+[450,52000,41000,41000,37000,33000,28000,20000],
+[500,61000,49000,49000,44000,40000,36000,28000],
+[550,69000,60000,60000,57000,48000,44000,35000],
+[600,77000,69000,69000,66000,60000,57000,43000],
+[650,97000,77000,77000,74000,68000,65000,53000],
+[700,108000,86000,86000,83000,78000,75000,66000],
+[750,118000,109000,109000,106000,87000,84000,76000],
+[800,129000,120000,120000,116000,110000,107000,85000],
+[850,140000,131000,131000,127000,121000,118000,108000],
+[900,152000,143000,141000,138000,132000,128000,119000],
+[950,166000,157000,154000,150000,144000,141000,131000],
+[1000,180000,171000,166000,163000,157000,153000,144000],
+[1100,218000,202000,194000,191000,185000,181000,172000],
+[1200,247000,247000,232000,229000,229000,219000,206000]
+];
+const famLabels=['独身又は共働き','夫婦（配偶者に収入なし）','共働き＋子1人（高校生）','共働き＋子1人（大学生）','夫婦＋子1人（高校生）','共働き＋子2人（大学生と高校生）','夫婦＋子2人（大学生と高校生）'];
+function calc(){
+ const income=+document.getElementById('income').value||0;
+ const fam=+document.getElementById('family').value;
+ const out=document.getElementById('out');
+ if(income<300){
+  out.innerHTML='<p class="big">目安表の範囲外です</p><p>総務省の目安表は給与収入<strong>300万円</strong>から掲載されています。300万円未満の方は上限額がさらに低くなるため、お住まいの市区町村の住民税担当部署に確認してください。</p>';
+  return;
+ }
+ let row=table[0];
+ for(const r of table){ if(income>=r[0]) row=r; }
+ const limit=row[1+fam];
+ if(limit<=0){
+  out.innerHTML='<p class="big">目安表では「－」です</p><p>給与収入'+row[0]+'万円・'+famLabels[fam]+'の場合、総務省の目安表では上限額が「－」とされています。実質負担2,000円で全額控除される枠は小さいと考え、市区町村に確認してください。</p>';
+  return;
+ }
+ const over=income>1200?'（目安表の最大区分1,200万円で計算しています。実際の上限はこれより高くなる場合があります）':'';
+ out.innerHTML=
+  '<p>給与収入'+income+'万円（目安表の'+row[0]+'万円区分）・'+famLabels[fam]+'の上限額の目安です。'+over+'</p>'
+  +'<p class="big">上限 約'+fmt(limit)+'</p>'
+  +'<p>上限額まで寄附すると控除額は <strong>'+fmt(limit-2000)+'</strong> で、実質負担は <strong>2,000円</strong> です。</p>'
+  +'<p>2026年分のワンストップ特例申請は<strong>2027年1月10日必着</strong>です。確定申告が不要な給与所得者等で寄附先が5団体以内の方が対象です。</p>'
+  +'<p class="muted">住宅ローン控除や医療費控除など他の控除がある場合は上限が変わります。実際の控除額はお住まいの市区町村の案内が基準です。</p>';
+}
+document.getElementById('calc').addEventListener('click',calc);
+document.getElementById('income').addEventListener('change',calc);
+document.getElementById('family').addEventListener('change',calc);
+calc();
+</script><script src="../../market-dock.js?v=20270101blog" defer></script>
+</body></html>
