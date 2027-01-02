@@ -11,7 +11,18 @@
   var pageLang = (document.documentElement.getAttribute('lang') || '').toLowerCase().slice(0, 2);
   var storedLang = null;
   try { storedLang = window.localStorage.getItem('hina-market-lang'); } catch (e) {}
-  var lang = okLang(storedLang) ? storedLang : (okLang(pageLang) ? pageLang : null);
+  /* An explicit language in the URL (?lang=, /en/, /ja/) beats the stored
+     choice, matching hina-lang-keep.js; stored only fills marker-less URLs. */
+  var explicitLang = null;
+  try {
+    var qLang = new URLSearchParams(location.search).get('lang');
+    if (okLang(qLang)) explicitLang = qLang;
+  } catch (e) {}
+  if (!explicitLang) {
+    var pm = location.pathname.replace(/index\.html$/, '').match(/\/(en|ja)\/$/);
+    if (pm) explicitLang = pm[1];
+  }
+  var lang = explicitLang || (okLang(storedLang) ? storedLang : (okLang(pageLang) ? pageLang : null));
   if (!lang) {
     var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     lang = 'en';
@@ -148,6 +159,7 @@
     show.setAttribute('aria-label', t.show);
   }
   function syncToPageLang() {
+    if (explicitLang) { applyLang(explicitLang); return; }
     var v = null;
     try { v = window.localStorage.getItem('hina-market-lang'); } catch (e) {}
     applyLang(okLang(v) ? v : lang);
@@ -192,8 +204,9 @@
        already on screen and look dead when clicked. Skip it on the
        language main itself; every other page keeps the button. */
     var here = location.pathname.replace(/index\.html$/, '');
-    if ((lang === 'en' && here === '/web-tools/en/') ||
-        (lang === 'ja' && here === '/web-tools/ja/')) return;
+    /* Skip by PATH, not by stored language: on the en/ja hub itself the
+       button would only link back to the page already on screen. */
+    if (here === '/web-tools/en/' || here === '/web-tools/ja/') return;
     var homeUrl = lang === 'en' ? 'https://tkdhkclzk.github.io/web-tools/en/'
       : lang === 'ja' ? 'https://tkdhkclzk.github.io/web-tools/ja/'
       : 'https://tkdhkclzk.github.io/?lang=ko';

@@ -1,6 +1,7 @@
 /* Hina Insight: keep the chosen language (ko/en/ja) across the whole site.
-   Priority: manual choice (language tab/link, stored) > explicit ?lang= in
-   the URL (entering such a URL updates the choice) > browser language on
+   Priority: explicit language in the URL (?lang=, /en/ or /ja/ path,
+   markets-en/-ja) wins and updates the choice; the stored manual choice
+   only applies on URLs with no language marker; then browser language on
    first visit. Pages with a counterpart in the chosen language redirect
    there; pages without one (country-specific blog posts, ko-only tools)
    stay put and only their common UI links/labels follow the choice.
@@ -59,18 +60,31 @@
     }
     return 'en'; /* fallback matches the market dock: non-ko/en/ja -> en */
   }
+  /* Language explicitly named by the URL itself, or null. Covers
+     ?lang=, /en/ and /ja/ path segments, markets-en/-ja.html and
+     blog posts ending -en/-ja/-ko.html. */
+  function explicitLang(path, query) {
+    if (ok(query)) return query;
+    var p = norm(path);
+    var m = p.match(/\/(en|ja)\/$/) || p.match(/markets-(en|ja)\.html$/);
+    if (m) return m[1];
+    m = p.match(/-(en|ja|ko)\.html$/);
+    if (m) return m[1];
+    return null;
+  }
   /* Decide the setting + redirect target. Pure, for tests. */
   function decide(o) {
     if (o.bot) return { setting: null, redirect: null };
     var setting;
-    if (ok(o.query) && o.internal && ok(o.stored) && o.query !== o.stored &&
-        (o.path === '/markets.html' || o.path === '/markets-en.html' ||
-         o.path === '/markets-ja.html' || o.path === '/market-live.html')) {
-      /* Internal link to a specific-language market/live page (e.g. the
-         KR Markets button): show that page, keep the stored choice. */
+    var explicit = explicitLang(o.path, o.query);
+    if (explicit === 'ko' && o.internal && ok(o.stored) && o.stored !== 'ko' &&
+        o.path === '/markets.html') {
+      /* Internal KR Markets button: show the Korean market page without
+         overwriting the visitor's chosen language. Every other explicit
+         URL (including /en/, /ja/ and ?lang=en/ja) wins and updates it. */
       return { setting: o.stored, redirect: null, keepStored: true };
     }
-    if (ok(o.query)) setting = o.query;              /* explicit URL wins + updates choice */
+    if (explicit) setting = explicit;                 /* explicit URL wins + updates choice */
     else if (ok(o.stored)) setting = o.stored;        /* manual choice */
     else setting = browserLang(o.langs || []);        /* first visit */
     var target = counterpart(o.path, setting);
@@ -86,7 +100,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { counterpart: counterpart, decide: decide, browserLang: browserLang };
+    module.exports = { counterpart: counterpart, decide: decide, browserLang: browserLang, explicitLang: explicitLang };
     return;
   }
 
@@ -105,7 +119,7 @@
     var d = decide({ path: location.pathname, query: q, stored: stored, langs: langs, bot: false, internal: internal });
     var setting = d.setting;
     try {
-      localStorage.setItem(KEY, setting);
+      if (!d.keepStored) localStorage.setItem(KEY, setting);
       localStorage.setItem(VISITED, '1');
     } catch (e) {}
     window.__hinaLangSetting = setting;
