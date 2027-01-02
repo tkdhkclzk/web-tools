@@ -199,14 +199,9 @@
      in <body> so it sits at the very top-left, above page content. */
   (function addHomeButton() {
     if (document.querySelector('.hina-home-btn')) return;
-    /* The English/Japanese main page IS this hub (/web-tools/en/ and
-       /web-tools/ja/), so a home button there would link to the page
-       already on screen and look dead when clicked. Skip it on the
-       language main itself; every other page keeps the button. */
-    var here = location.pathname.replace(/index\.html$/, '');
-    /* Skip by PATH, not by stored language: on the en/ja hub itself the
-       button would only link back to the page already on screen. */
-    if (here === '/web-tools/en/' || here === '/web-tools/ja/') return;
+    /* Show the home button on every page, including the English and
+       Japanese hubs themselves (user request 2027-01-02); it links to
+       the current language's main page. */
     var homeUrl = lang === 'en' ? 'https://tkdhkclzk.github.io/web-tools/en/'
       : lang === 'ja' ? 'https://tkdhkclzk.github.io/web-tools/ja/'
       : 'https://tkdhkclzk.github.io/?lang=ko';
