@@ -228,7 +228,9 @@
           return;
         }
         if (u.origin !== location.origin) return;
-        if (!isKr) {
+        if (a.classList && a.classList.contains('hina-home-btn')) {
+          a.setAttribute('href', setting === 'ko' ? '/' : '/' + setting + '/');
+        } else if (!isKr) {
           var target = counterpart(u.pathname, setting);
           if (target) a.setAttribute('href', target + (u.hash || ''));
         }

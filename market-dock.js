@@ -140,6 +140,9 @@
   }
   function applyLang(l) {
     if (!okLang(l)) return;
+    var hb = document.querySelector('.hina-home-btn');
+    if (hb) hb.setAttribute('href', l === 'en' ? 'https://tkdhkclzk.github.io/en/'
+      : l === 'ja' ? 'https://tkdhkclzk.github.io/ja/' : 'https://tkdhkclzk.github.io/');
     var t = labelsFor(l);
     var btns = dock.querySelectorAll('.mkt-dock-btn');
     dock.setAttribute('aria-label', t.aria);
@@ -203,9 +206,9 @@
     /* Show the home button on every page, including the English and
        Japanese hubs themselves (user request 2027-01-02); it links to
        the current language's main page. */
-    var homeUrl = lang === 'en' ? 'https://tkdhkclzk.github.io/web-tools/en/'
-      : lang === 'ja' ? 'https://tkdhkclzk.github.io/web-tools/ja/'
-      : 'https://tkdhkclzk.github.io/?lang=ko';
+    var homeUrl = lang === 'en' ? 'https://tkdhkclzk.github.io/en/'
+      : lang === 'ja' ? 'https://tkdhkclzk.github.io/ja/'
+      : 'https://tkdhkclzk.github.io/';
     var homeLabel = isEn ? '\u2190 Hina Insight Home'
       : (isJa ? '\u2190 \u30d2\u30ca\u30a4\u30f3\u30b5\u30a4\u30c8 \u30db\u30fc\u30e0'
       : '\u2190 \ud788\ub098 \uc778\uc0ac\uc774\ud2b8 \ud648');
