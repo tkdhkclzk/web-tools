@@ -35,7 +35,9 @@
   /* Counterpart of a path in language L, or null when none exists. */
   function counterpart(path, L) {
     var p = norm(path);
-    if (p === '/') return L === 'ko' ? '/' : '/web-tools/' + L + '/';
+    if (p === '/' || p === '/en/' || p === '/ja/') {
+      return L === 'ko' ? '/' : '/' + L + '/'; /* home pages */
+    }
     if (p === '/markets.html' || p === '/markets-en.html' || p === '/markets-ja.html') {
       return (L === 'en' ? '/markets-en.html' : L === 'ja' ? '/markets-ja.html' : '/markets.html') + '?lang=' + L;
     }
