@@ -4,13 +4,14 @@
 (function () {
   'use strict';
   if (document.querySelector('.mkt-dock') || document.getElementById('mkt-dock-css')) return;
-  /* Language follows the CURRENT PAGE, not a stored choice: a Korean page
-     always shows the Korean dock even if the visitor just viewed the live
-     chart in English/Japanese. Browser language is only a fallback for
-     pages with no usable lang attribute. */
+  /* Language follows the visitor's chosen language (hina-market-lang,
+     set by hina-lang-keep.js / language tabs) on every page; the current
+     page language and browser language are only fallbacks. */
   function okLang(v) { return v === 'ko' || v === 'en' || v === 'ja'; }
   var pageLang = (document.documentElement.getAttribute('lang') || '').toLowerCase().slice(0, 2);
-  var lang = okLang(pageLang) ? pageLang : null;
+  var storedLang = null;
+  try { storedLang = window.localStorage.getItem('hina-market-lang'); } catch (e) {}
+  var lang = okLang(storedLang) ? storedLang : (okLang(pageLang) ? pageLang : null);
   if (!lang) {
     var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     lang = 'en';
@@ -146,10 +147,14 @@
     if (hideBtn) hideBtn.setAttribute('aria-label', t.hide);
     show.setAttribute('aria-label', t.show);
   }
-  function syncToPageLang() { applyLang(lang); }
+  function syncToPageLang() {
+    var v = null;
+    try { v = window.localStorage.getItem('hina-market-lang'); } catch (e) {}
+    applyLang(okLang(v) ? v : lang);
+  }
   window.addEventListener('pageshow', syncToPageLang);
   window.addEventListener('storage', function (e) {
-    if (e.key === 'hina-market-lang') applyLang(lang);
+    if (e.key === 'hina-market-lang') applyLang(e.newValue);
   });
 
   var hide = dock.querySelector('.mkt-dock-hide');
@@ -178,11 +183,13 @@
 
 
   /* Top home button: back to the main page from any tool/post page.
-     Language follows the current page. Inserted as the first element
+     Language follows the chosen language. Inserted as the first element
      in <body> so it sits at the very top-left, above page content. */
   (function addHomeButton() {
     if (document.querySelector('.hina-home-btn')) return;
-    var homeUrl = 'https://tkdhkclzk.github.io/?lang=' + lang;
+    var homeUrl = lang === 'en' ? 'https://tkdhkclzk.github.io/web-tools/en/'
+      : lang === 'ja' ? 'https://tkdhkclzk.github.io/web-tools/ja/'
+      : 'https://tkdhkclzk.github.io/?lang=ko';
     var homeLabel = isEn ? '\u2190 Hina Insight Home'
       : (isJa ? '\u2190 \u30d2\u30ca\u30a4\u30f3\u30b5\u30a4\u30c8 \u30db\u30fc\u30e0'
       : '\u2190 \ud788\ub098 \uc778\uc0ac\uc774\ud2b8 \ud648');
