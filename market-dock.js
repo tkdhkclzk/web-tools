@@ -22,7 +22,8 @@
     var pm = location.pathname.replace(/index\.html$/, '').match(/\/(en|ja)\/$/);
     if (pm) explicitLang = pm[1];
   }
-  var lang = explicitLang || (okLang(storedLang) ? storedLang : (okLang(pageLang) ? pageLang : null));
+  var keepLang = okLang(window.__hinaLangSetting) ? window.__hinaLangSetting : null;
+  var lang = explicitLang || keepLang || (okLang(storedLang) ? storedLang : (okLang(pageLang) ? pageLang : null));
   if (!lang) {
     var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     lang = 'en';

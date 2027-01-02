@@ -1,8 +1,9 @@
 /* Hina Insight: keep the chosen language (ko/en/ja) across the whole site.
    Priority: explicit language in the URL (?lang=, /en/ or /ja/ path,
-   markets-en/-ja) wins and updates the choice; the stored manual choice
-   only applies on URLs with no language marker; then browser language on
-   first visit. Pages with a counterpart in the chosen language redirect
+   markets-en/-ja) wins and updates the choice; entering from outside
+   the site (e.g. Google search, or no internal referrer) applies the
+   browser language over the stored choice and updates it; moving
+   around inside the site keeps the stored manual choice. Pages with a counterpart in the chosen language redirect
    there; pages without one (country-specific blog posts, ko-only tools)
    stay put and only their common UI links/labels follow the choice.
    Crawlers are never bounced and nothing is stored for them. */
@@ -85,7 +86,8 @@
       return { setting: o.stored, redirect: null, keepStored: true };
     }
     if (explicit) setting = explicit;                 /* explicit URL wins + updates choice */
-    else if (ok(o.stored)) setting = o.stored;        /* manual choice */
+    else if (!o.internal) setting = browserLang(o.langs || []); /* external entry: browser language */
+    else if (ok(o.stored)) setting = o.stored;        /* internal move: manual choice */
     else setting = browserLang(o.langs || []);        /* first visit */
     var target = counterpart(o.path, setting);
     var redirect = null;
@@ -150,7 +152,7 @@
       { re: /^(🏠\s*)?(홈|Home|ホーム)$/, t: { ko: '🏠 홈', en: '🏠 Home', ja: '🏠 ホーム' } },
       { re: /^(🧮\s*)?(계산기|Calculators|計算機)$/, t: { ko: '🧮 계산기', en: '🧮 Calculators', ja: '🧮 計算機' } },
       { re: /^(🇰🇷\s*)?(시장 Markets|KR Markets|韓国マーケット|KR 시장 Markets)$/,
-        t: { ko: '🇰🇷 시장 Markets', en: '🇰🇷 KR Markets', ja: '🇰🇷 韓国マーケット' }, kr: true },
+        t: { ko: '🇰🇷 시장 Markets', en: 'KR Markets', ja: '韓国マーケット' }, kr: true },
       { re: /^(📈\s*)?(아침 시장|Morning Markets|朝のマーケット)$/,
         t: { ko: '📈 아침 시장', en: '📈 Morning Markets', ja: '📈 朝のマーケット' } },
       { re: /^(📈\s*)?(시장 Markets|Markets|マーケット)$/,
@@ -211,7 +213,7 @@
         var u;
         try { u = new URL(href, location.href); } catch (e) { return; }
         var text = (a.textContent || '').trim();
-        var isKr = /🇰🇷/.test(text);
+        var isKr = /🇰🇷/.test(text) || /^(KR Markets|韓国マーケット|시장 Markets)$/.test(text);
         if (/blogspot\.com$/.test(u.hostname)) {
           var cur = u.hostname.indexOf('hina-invest1') > -1 ? 'en'
             : u.hostname.indexOf('hina-invest2') > -1 ? 'ja' : 'ko';
