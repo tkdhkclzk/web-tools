@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>401(k) Max Calculator 2027 — Per-Paycheck Amount for $25,500 Limit | Hina Insight</title>
+<meta name="description" content="Enter salary, age, and pay frequency to calculate the per-paycheck 401(k) contribution to reach the 2027 IRS limit of $25,500 plus catch-up.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V76NEQD7BP");</script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fff;color:#222;line-height:1.75;font-size:16px}main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:29px;line-height:1.35}h2{margin-top:42px}p{margin:0 0 18px}table{width:100%;border-collapse:collapse}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}.wrap{overflow-x:auto;margin:18px 0}a{color:#1d4ed8;font-weight:700}.box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:18px}.muted{color:#6b7280;font-size:14px}.faq p{margin:8px 0 26px}.card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}.big{font-size:30px;font-weight:900;color:#1d4ed8}.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:36px 0}.nav a{display:block;text-align:center;padding:13px 8px;border:1px solid #d1d5db;border-radius:12px;text-decoration:none;background:#eff6ff}</style></head><body><main>
+
+<p class="muted">Free · No sign-up · As of January 2, 2027</p>
+<h1>401(k) Max Calculator 2027 — How Much Per Paycheck?</h1>
+<p>The 2027 employee limit is <strong>$25,500</strong>, plus <strong>$8,500</strong> catch-up at 50+ (<strong>$11,750</strong> at ages 60–63).</p>
+<div class="card"><h2>Enter your numbers</h2>
+<label for="salary">Annual salary ($)</label><input id="salary" type="number" value="90000">
+<label for="age">Your age at end of 2027</label><input id="age" type="number" value="40">
+<label for="pays">Paychecks per year</label><select id="pays"><option value="26" selected>26 (biweekly)</option><option value="24">24 (twice monthly)</option><option value="12">12 (monthly)</option><option value="52">52 (weekly)</option></select>
+<label for="done">Already deferred in 2027 ($)</label><input id="done" type="number" value="0">
+<button id="calc" type="button">Calculate per-paycheck amount</button>
+<div id="out" aria-live="polite" style="margin-top:18px"></div>
+<p class="muted">Inputs stay in your browser and are not sent to a server.</p></div>
+<h2>How it works</h2>
+<ol><li><strong>Your limit</strong> = $25,500, plus catch-up by age ($8,500 at 50+, $11,750 at 60–63).</li>
+<li><strong>Per paycheck</strong> = (limit − already deferred) ÷ paychecks per year.</li>
+<li><strong>% of pay</strong> = limit ÷ salary, so you can set a percentage election.</li></ol>
+<p><strong>Example</strong> — $90,000 salary, age 40, biweekly: $25,500 ÷ 26 = <strong>$981 per paycheck</strong>, about 28.3% of pay.</p>
+<div class="wrap"><table><tr><th>Age</th><th>2027 max → biweekly</th></tr>
+<tr><td>Under 50</td><td>$25,500 → <strong>$981</strong></td></tr>
+<tr><td>50+</td><td>$34,000 → <strong>$1,308</strong></td></tr>
+<tr><td>60–63</td><td>$37,250 → <strong>$1,433</strong></td></tr></table></div>
+<h2 style="margin-top:56px">Frequently asked questions</h2><div class="faq">
+<h3>Should I front-load early in the year?</h3><p>Only if your plan trues up the match. Otherwise spreading evenly protects per-paycheck matching.</p>
+<h3>Does this include Roth 401(k)?</h3><p>Yes. Pre-tax and Roth deferrals share the same $25,500 limit.</p>
+<h3>What about the IRA limit?</h3><p>Separate: $7,500 for 2027, plus $1,100 catch-up at 50+.</p></div>
+<p><strong>Try your own salary and age above.</strong> Then update your payroll election before the next paycheck.</p>
+<p class="muted">Official source: <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" target="_blank" rel="noopener">IRS IR-2026-136</a>. As of January 2, 2027. Estimate only.</p>
+<nav class="nav"><a href="../../blog/">More finance posts</a><a href="https://tkdhkclzk.github.io/web-tools/market-live.html">Live charts</a><a href="https://tkdhkclzk.github.io/web-tools/markets.html">Today's market</a><a href="https://hina-invest1.blogspot.com/">View blog</a></nav>
+</main><script>
+function usd(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function calc(){var s=parseFloat(document.getElementById('salary').value)||0;var age=parseInt(document.getElementById('age').value)||0;var pays=parseInt(document.getElementById('pays').value)||26;var done=parseFloat(document.getElementById('done').value)||0;
+var lim=25500+(age>=60&&age<=63?11750:(age>=50?8500:0));var left=Math.max(0,lim-done);
+document.getElementById('out').innerHTML='<p>Your 2027 limit is <strong>'+usd(lim)+'</strong>.</p><p>Save <span class="big">'+usd(left/pays)+'</span> per paycheck</p><p>That is about <strong>'+(s? (lim/s*100).toFixed(1):'—')+'%</strong> of pay. Spreading evenly helps protect per-paycheck employer matching.</p>';}
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>

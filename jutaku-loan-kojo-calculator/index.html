@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住宅ローン控除計算機 — 年末残高×0.7%で控除額を概算 | ヒナインサイト</title>
+<meta name="description" content="年末残高と住宅区分の借入限度額を入力すると、住宅ローン控除額（残高×0.7%）と所得税・住民税への配分目安を計算します。">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V76NEQD7BP"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V76NEQD7BP");</script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#fff;color:#222;line-height:1.75;font-size:16px}main{max-width:760px;margin:0 auto;padding:24px 18px 56px}h1{font-size:29px;line-height:1.35}h2{margin-top:42px}p{margin:0 0 18px}table{width:100%;border-collapse:collapse}th,td{width:50%;border:1px solid #d1d5db;padding:11px;text-align:left}th{background:#eff6ff}.wrap{overflow-x:auto;margin:18px 0}a{color:#1d4ed8;font-weight:700}.box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:18px}.muted{color:#6b7280;font-size:14px}.faq p{margin:8px 0 26px}.card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;padding:13px;font-size:17px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#111827}button{width:100%;padding:15px;margin-top:20px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer}.big{font-size:30px;font-weight:900;color:#1d4ed8}.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:36px 0}.nav a{display:block;text-align:center;padding:13px 8px;border:1px solid #d1d5db;border-radius:12px;text-decoration:none;background:#eff6ff}</style></head><body><main>
+
+<p class="muted">無料・登録不要・2027年1月2日基準</p>
+<h1>住宅ローン控除計算機 — 年末残高×0.7%、いくら戻る？</h1>
+<p>控除額は<strong>年末残高（借入限度額まで）×0.7%</strong>、100円未満切捨てが基本です。</p>
+<div class="card"><h2>数字を入力してください</h2>
+<label for="bal">年末残高（万円）</label><input id="bal" type="number" value="3000">
+<label for="cap">住宅区分の借入限度額（万円）</label><select id="cap"><option value="4500">4,500万円（認定住宅等・特例対象など）</option><option value="3500" selected>3,500万円</option><option value="3000">3,000万円</option><option value="2000">2,000万円（一般住宅など）</option></select>
+<label for="tax">所得税額（万円）</label><input id="tax" type="number" value="15">
+<button id="calc" type="button">控除額を計算する</button>
+<div id="out" aria-live="polite" style="margin-top:18px"></div>
+<p class="muted">入力値はこのブラウザ内でのみ計算され、サーバーへ送信されません。</p></div>
+<h2>計算方法</h2>
+<ol><li><strong>控除額</strong> = min(年末残高, 借入限度額) × 0.7%（100円未満切捨て）。</li>
+<li>まず所得税から引き、引ききれない分は翌年度住民税から（上限あり）。</li>
+<li>取得対価が残高より少ない場合は取得対価が基準になります。</li></ol>
+<p><strong>計算例</strong> — 残高3,000万円・限度3,500万円なら 3,000万円×0.7% = <strong>21万円</strong>。所得税15万円なら残り6万円分が住民税側へ回ります（上限の範囲内）。</p>
+<div class="wrap"><table><tr><th>年末残高</th><th>控除額（×0.7%）</th></tr>
+<tr><td>2,000万円</td><td><strong>14万円</strong></td></tr>
+<tr><td>3,000万円</td><td><strong>21万円</strong></td></tr>
+<tr><td>3,500万円</td><td><strong>24.5万円</strong></td></tr>
+<tr><td>4,500万円</td><td><strong>31.5万円</strong></td></tr></table></div>
+<h2 style="margin-top:56px">よくある質問</h2><div class="faq">
+<h3>借入限度額はどう確認しますか？</h3><p>住宅区分（認定・ZEH・省エネ・一般）と入居年、子育て世帯等の特例で変わります。契約書類と国税庁の表で確認してください。</p>
+<h3>控除期間は何年ですか？</h3><p>新築等は原則13年、中古等は10年の場合があります。入居年と区分で決まります。</p>
+<h3>1年目の申告を忘れたら？</h3><p>還付申告は5年間出せます。早めに申告してください。</p></div>
+<p><strong>残高を変えて再計算してみてください。</strong>申告前に書類5つの準備もお忘れなく。</p>
+<p class="muted">公式出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-3.htm" target="_blank" rel="noopener">国税庁 No.1211-3</a>。2027年1月2日基準。概算です。</p>
+<nav class="nav"><a href="../../blog/">他の金融記事</a><a href="https://tkdhkclzk.github.io/web-tools/market-live.html">リアルタイムチャート</a><a href="https://tkdhkclzk.github.io/web-tools/markets.html">今日の市場</a><a href="https://hina-invest2.blogspot.com/">ブログを見る</a></nav>
+</main><script>
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function calc(){var bal=(parseFloat(document.getElementById('bal').value)||0)*10000;var cap=(parseFloat(document.getElementById('cap').value)||0)*10000;var tax=(parseFloat(document.getElementById('tax').value)||0)*10000;
+var ded=Math.floor(Math.min(bal,cap)*0.007/100)*100;var fromTax=Math.min(ded,tax);var rest=ded-fromTax;
+document.getElementById('out').innerHTML='<p>控除額の目安は <span class="big">'+yen(ded)+'</span></p><p>所得税から <strong>'+yen(fromTax)+'</strong>'+(rest>0?'、残り <strong>'+yen(rest)+'</strong> は翌年度住民税から（上限あり）':'')+'</p>';}
+document.getElementById('calc').addEventListener('click',calc);calc();
+</script></body></html>
